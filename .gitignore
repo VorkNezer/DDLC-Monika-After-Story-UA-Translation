@@ -2,3 +2,5 @@
 *.rpa
 firstrun
 python-packages/
+
+.vscode/
