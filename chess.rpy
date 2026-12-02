@@ -1,4 +1,4 @@
-
+﻿
 default persistent._mas_chess_stats = {
     "wins": 0,
     "losses": 0,
@@ -56,7 +56,7 @@ init python in mas_chess:
 
     CHESS_MENU_WAIT_VALUE = "MATTE"
     CHESS_MENU_WAIT_ITEM = (
-        _("I can't make this decision right now..."),
+        _("Я не можу прийняти це рішення зараз..."),
         CHESS_MENU_WAIT_VALUE,
         False,
         False,
@@ -713,7 +713,7 @@ label game_chess:
 
         if persistent._mas_chess_skip_file_checks:
             $ loaded_game = quicksaved_game[1]
-            m "Let's continue our unfinished game."
+            m "Давай продовжимо нашу недограну гру."
 
             if loaded_game:
                 python:
@@ -780,9 +780,9 @@ label game_chess:
                         mas_loseAffection()
 
                     m 2wfw "[player]!"
-                    m 2wfx "You removed the save again."
+                    m 2wfx "Ти знову видалив(-ла) збереження."
                     pause 0.7
-                    m 2rfc "Let's just play chess at another time, then."
+                    m 2rfc "Тоді давай грати в шахи іншим разом."
                     return
 
 
@@ -846,12 +846,12 @@ label game_chess:
             if failed_to_load_save:
 
 
-                m 1eua "We still have an unfinished game in progress."
+                m 1eua "У нас ще є незавершена гра."
 
             label game_chess.load_check:
                 pass
 
-            m 1efb "Get ready!"
+            m 1efb "Готуйся!"
 
     if loaded_game:
         python:
@@ -871,60 +871,60 @@ label mas_chess_remenu:
         menu_contents = {
             "gamemode_select": {
                 "options": [
-                    ("Normal Chess", mas_chess.MODE_NORMAL, False, (chessmode == mas_chess.MODE_NORMAL)),
-                    ("Randomized Chess", mas_chess.MODE_BAD_CHESS, False, (chessmode == mas_chess.MODE_BAD_CHESS)),
-                    ("Chess 960", mas_chess.MODE_960, False, (chessmode == mas_chess.MODE_960)),
+                    ("Нормальні шахи", mas_chess.MODE_NORMAL, False, (chessmode == mas_chess.MODE_NORMAL)),
+                    ("Рандомізовані шахи", mas_chess.MODE_BAD_CHESS, False, (chessmode == mas_chess.MODE_BAD_CHESS)),
+                    ("Шахи 960", mas_chess.MODE_960, False, (chessmode == mas_chess.MODE_960)),
                     
-                    ("Can you explain these game-modes?", "explain_modes", False, False)
+                    ("Можеш пояснити ці ігрові режими?", "explain_modes", False, False)
                 ],
                 "final_items": [
-                    ("Ruleset", "ruleset_select", False, False, 20),
-                    ("Practice or Play", "mode_select", False, False, 0),
-                    ("Color", "color_select", False, False, 0),
-                    ("Let's play!", "confirm", False, False, 20),
-                    ("Nevermind.", -1, False, False, 0)
+                    ("Набори правил", "ruleset_select", False, False, 20),
+                    ("Тренування або гра", "mode_select", False, False, 0),
+                    ("Колір", "color_select", False, False, 0),
+                    ("Давай грати!", "confirm", False, False, 20),
+                    ("Нічого.", -1, False, False, 0)
                 ]
             },
             "ruleset_select": {
                 "options": [
-                    ("Casual Rules", True, False, casual_rules),
-                    ("Traditional Rules", False, False, not casual_rules),
+                    ("Прості правила", True, False, casual_rules),
+                    ("Традиційні правила", False, False, not casual_rules),
                     
-                    ("What's the difference?", 0, False, False)
+                    ("В чому різниця?", 0, False, False)
                 ],
                 "final_items": [
-                    ("Gamemode", "gamemode_select", False, False, 20),
-                    ("Practice or Play", "mode_select", False, False, 0),
-                    ("Color", "color_select", False, False, 0),
-                    ("Let's play!", "confirm", False, False, 20),
-                    ("Nevermind.", -1, False, False, 0)
+                    ("Режим гри", "gamemode_select", False, False, 20),
+                    ("Тренування або гра", "mode_select", False, False, 0),
+                    ("Колір", "color_select", False, False, 0),
+                    ("Давай грати!", "confirm", False, False, 20),
+                    ("Нічого.", -1, False, False, 0)
                 ]
             },
             "mode_select": {
                 "options": [
-                    ("Practice", True, False, practice_mode),
-                    ("Play", False, False, not practice_mode)
+                    ("Тренування", True, False, practice_mode),
+                    ("Грати", False, False, not practice_mode)
                 ],
                 "final_items": [
-                    ("Gamemode", "gamemode_select", False, False, 20),
-                    ("Ruleset", "ruleset_select", False, False, 0),
-                    ("Color", "color_select", False, False, 0),
-                    ("Let's play!", "confirm", False, False, 20),
-                    ("Nevermind.", -1, False, False, 0)
+                    ("Режим гри", "gamemode_select", False, False, 20),
+                    ("Набори правил", "ruleset_select", False, False, 0),
+                    ("Колір", "color_select", False, False, 0),
+                    ("Давай грати!", "confirm", False, False, 20),
+                    ("Нічого.", -1, False, False, 0)
                 ]
             },
             "color_select": {
                 "options": [
-                    ("White", True, False, is_player_white),
-                    ("Black", False, False, is_player_white is False),
-                    ("Let's draw lots!", 0, False, is_player_white is 0) 
+                    ("Білі", True, False, is_player_white),
+                    ("Чорні", False, False, is_player_white is False),
+                    ("Давай кинем жребій!", 0, False, is_player_white is 0) 
                 ],
                 "final_items": [
-                    ("Gamemode", "gamemode_select", False, False, 20),
-                    ("Ruleset", "ruleset_select", False, False, 0),
-                    ("Practice or Play", "mode_select", False, False, 0),
-                    ("Let's play!", "confirm", False, False, 20),
-                    ("Nevermind.", -1, False, False, 0)
+                    ("Режим гри", "gamemode_select", False, False, 20),
+                    ("Набори правил", "ruleset_select", False, False, 0),
+                    ("Тренування або гра", "mode_select", False, False, 0),
+                    ("Давай грати!", "confirm", False, False, 20),
+                    ("Нічого.", -1, False, False, 0)
                 ]
             }
         }
@@ -934,7 +934,7 @@ label mas_chess_remenu:
     $ menu_options = menu_contents[menu_category]["options"]
     $ final_items = menu_contents[menu_category]["final_items"]
 
-    m "How would you like to play?[('{fast}' if loopback else '')]" nointeract
+    m "Як ти хочеш грати?[('{fast}' if loopback else '')]" nointeract
 
 
     call screen mas_gen_scrollable_menu(menu_options, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, *final_items)
@@ -944,8 +944,8 @@ label mas_chess_remenu:
 
     if _return == -1:
         show monika at t11
-        m 1ekc "...Alright, [player].{w=0.3} I was really looking forward to playing with you."
-        m 1eka "We'll play another time though, right?"
+        m 1ekc "...Добре, [player].{w=0.3} Я дійсно сильно чекала на нашу гру."
+        m 1eka "Ми гратимемо іншим разом, так?"
         return
 
 
@@ -965,16 +965,16 @@ label mas_chess_remenu:
 
                 show monika at t11
 
-                m 1eub "Sure! {w=0.2}{nw}"
-                extend 1eua "Naturally, {i}Normal Chess{/i} means standard chess."
-                m 3eua "Then there's {i}Randomized Chess{/i}, a mode based on {i}Really Bad Chess{/i}."
-                m 3eub "We get completely random pieces which adds the factor of luck to make it fun for players of any skill level."
-                m 1eua "Alternatively, there's a more fair random chess mode called {i}Chess 960{/i}, also known as {i}Fischer Random Chess{/i}."
-                m 3eud "In this mode, the pieces in the back row are randomly shuffled while ensuring the bishops are placed on opposite color squares and the king is placed between two rooks."
-                m 4hua "There's 960 possible starting positions, so it was called {i}Chess 960{/i}."
-                m 1eua "{i}Chess 960{/i} allows players to avoid the complex opening theory while still testing their understanding of chess."
-                m 1etu "So which mode do you prefer? {w=0.3}{nw}"
-                extend 1hub "Ahaha~"
+                m 1eub "Звичайно! {w=0.2}{nw}"
+                extend 1eua "Звичайно, {i}Нормальні шахи{/i} означають стандартні шахи."
+                m 3eua "Тоді є {i}Рандомізовані шахи{/i}, режим, заснований на {i}Really Bad Chess{/i}."
+                m 3eub "Ми отримуємо повністю випадкові фігури, що додає елемент удачі і робить гру цікавою для гравців будь-якого рівня."
+                m 1eua "Альтернативно, існує більш справедливый режим випадкових шахів під назвою {i}Шахи 960{/i}, також відомий як {i}Шахи ФішераРандом{/i}."
+                m 3eud "У цьому режимі фігури в задньому рядку випадково перемішуються так, щоб слони стояли на полях різного кольору, а король знаходився між двома ладьями."
+                m 4hua "Існують 960 можливих початкових позицій, тому це назвали {i}Шахи 960{/i}."
+                m 1eua "{i}Шахи 960{/i} дозволяють гравцям уникнути складної теорії дебютів, проте все ще перевіряють їхнє розуміння шахів."
+                m 1etu "Так який режим тобі більше подобається? {w=0.3}{nw}"
+                extend 1hub "Ахаха~"
 
 
                 show monika at t21
@@ -985,8 +985,8 @@ label mas_chess_remenu:
         elif menu_category == "ruleset_select":
             if _return is 0:
                 show monika at t11
-                m 1eua "If we play with casual rules, we just won't count stalemates as draws.{w=0.2} {nw}"
-                extend 3eub "Essentially, the player who is not trapped is declared the winner."
+                m 1eua "Якщо ми граємо за простими правилами, ми просто не будуємо рахувати пат як нічию.{w=0.2} {nw}"
+                extend 3eub "Особливо, переможцем визначається той хто не в маті."
             else:
 
                 $ casual_rules = _return
@@ -1065,22 +1065,22 @@ label mas_chess_start_chess:
 
         if is_surrender:
             if num_turns < 5:
-                m 1ekc "Don't give up so easily..."
-                m 1eka "I'm sure if you keep trying, you can beat me."
+                m 1ekc "Не здавайся так легко..."
+                m 1eka "Я впевнена, якщо ти не перестанеш пробувати, ти зможеш мене перемогти."
                 m 1ekc "..."
-                m 1eka "I hope you don't get frustrated when you play with me."
-                m 3ekb "It really means a lot to me that you keep playing if you do~"
-                m 3hua "Let's play again soon, alright?"
+                m 1eka "Я надіюся, що ти не розлютишся, граючи зі мною."
+                m 3ekb "Було б дуже цінно для мене, якби ти продовжив(-ла) грати, навіть якщо це важко~"
+                m 3hua "Давай скоро знову пограємо, добре?"
             else:
 
-                m 1ekc "Giving up, [player]?"
-                m 1eub "Alright, but even if things aren't going too well, it's more fun to play to the end!"
-                m 3eka "In the end, I'm just happy to be spending time with you~"
-                m 1eua "Anyway..."
+                m 1ekc "Здаєшся, [player]?"
+                m 1eub "Добре, але навіть якщо справи йдуть не дуже добре, грати до кінця цікавіше!"
+                m 3eka "Нарешті, я просто щаслива провести з тобою час~"
+                m 1eua "Тодже..."
         else:
 
 
-            m 1sub "I won, yay!~"
+            m 1sub "Я виграла, ура!~"
 
 
             python:
@@ -1093,7 +1093,7 @@ label mas_chess_start_chess:
             else:
 
                 call mas_chess_dlg_game_monika_wins_sometimes
-                m 1eua "Anyway..."
+                m 1eua "Все одно..."
 
         if not is_surrender:
 
@@ -1107,19 +1107,19 @@ label mas_chess_start_chess:
 
     elif game_result == "1/2-1/2":
         if new_pgn_game.headers.get("DrawRequested"):
-            m 1eua "Sure, we'll call this game a draw."
-            m 3wuo "That was a pretty long game!"
-            $ line_start = "Great job though"
+            m 1eua "Домовилися, оголосимо цю партію нічиєю."
+            m 3wuo "Це була довга гра!"
+            $ line_start = "Молодець, але"
         else:
 
-            m 1eka "Aw, looks like we have a stalemate."
-            $ line_start = "But on the bright side"
+            m 1eka "Ой, виглядає так, якби у нас була нічия."
+            $ line_start = "Але на позитивний бік"
 
         if not persistent._mas_ever_won["chess"]:
-            m 3hub "[line_start], you're getting closer and closer to beating me, [player]~"
+            m 3hub "[line_start], ти все ближче і ближче до того, щоб перемогти мене, [player]~"
         else:
 
-            m 1hua "Nice work on getting this far, [player]~"
+            m 1hua "Гарна робота, що дійшов(-шла) так далеко, [player]~"
 
         $ persistent._mas_chess_stats["practice_draws" if practice_mode else "draws"] += 1
     else:
@@ -1127,12 +1127,12 @@ label mas_chess_start_chess:
 
         python:
             player_win_quips = [
-                _("I'm so proud of you, [player]!"),
-                _("I'm proud of you, [player]!~"),
-                _("Well played, [player]!"),
-                _("It makes me really happy to see you win~"),
-                _("I'm happy to see you win!"),
-                _("No matter the outcome, I'll always enjoy playing with you.")
+                _("Я так пишаюся тобою, [player]!"),
+                _("Я пишаюся тобою, [player]!~"),
+                _("Чудово зіграно, [player]!"),
+                _("Мені так приємно бачити твою перемогу~"),
+                _("Я щаслива, що ти виграв(-ла)!"),
+                _("Який би не був результат, мені завжди приємно грати з тобою.")
             ]
             persistent._mas_chess_stats["practice_wins" if practice_mode else "wins"] += 1
 
@@ -1142,34 +1142,34 @@ label mas_chess_start_chess:
 
 
         if practice_mode:
-            m 3hub "Congratulations [player], you won!"
+            m 3hub "Вітаю, [player], ти виграв(-ла)!"
 
             $ undo_count = new_pgn_game.headers.get("UndoCount", 0)
             if not undo_count:
-                m 1wuo "You didn't undo a single move!{w=0.2} {nw}"
-                extend 3hub "That's amazing!"
+                m 1wuo "Ти не скасував(-ла) жодного ходу!{w=0.2} {nw}"
+                extend 3hub "Це невероятно!"
 
             elif undo_count == 1:
-                m 1hua "You only undid once. {w=0.2}{nw}"
-                extend 3hub "Great job!"
+                m 1hua "Ти скасував(-ла) лише один раз. {w=0.2}{nw}"
+                extend 3hub "Добра робота!"
 
             elif undo_count <= 5:
-                m 1hua "You only undid [undo_count] times too, great job."
+                m 1hua "Ти скасував(-ла) лише [undo_count] разів, добре."
 
             elif undo_count <= 10:
-                m 1eua "[undo_count] undos, not bad at all. If we keep practicing together, I'm sure we can lower that~"
+                m 1eua "[undo_count] скасувань, взагалі не погано. Якщо ми будемо вчитися разом, я впевнений, ми зможемо зменшити це число~"
             else:
 
-                m 1eka "You undid [undo_count] moves though.{w=0.3} {nw}"
-                extend 3eua "But I'm sure if we keep practicing, we can get that number lower."
+                m 1eka "Ти все одно скасував(-ла) [undo_count] ходів.{w=0.3} {nw}"
+                extend 3eua "Але я впевнена, якщо ми будемо вчитися, ми зможемо зменшити це число."
 
             m 3hua "[renpy.substitute(random.choice(player_win_quips))]"
         else:
 
-            m 3eub "Great job, you won!"
+            m 3eub "Молодець, ти виграв(-ла)!"
             m 3hub "[renpy.substitute(random.choice(player_win_quips))]"
 
-        m 1eua "Anyway..."
+        m 1eua "Тож..."
 
         $ mas_chess._increment_chess_difficulty()
 
@@ -1184,52 +1184,52 @@ label mas_chess_start_chess:
 
 
     if num_turns > 4:
-        m 1eua "Would you like to save this game?{nw}"
+        m 1eua "Хочеш зберегти цю партію?{nw}"
         $ _history_list.pop()
         menu:
-            m "Would you like to save this game?{fast}"
-            "Yes.":
+            m "Хочеш зберегти цю партію?{fast}"
+            "Так.":
 
                 call mas_chess_savegame
-            "No.":
+            "Ні.":
 
                 pass
 
 
 
 label mas_chess_play_again_ask:
-    m 1eua "Would you like to play again?{nw}"
+    m 1eua "Хочеш зіграти ще раз?{nw}"
     $ _history_list.pop()
     menu:
-        m "Would you like to play again?{fast}"
-        "Yes.":
+        m "Хочеш зіграти ще раз?{fast}"
+        "Так.":
 
             $ mas_assignModifyEVLPropValue("mas_chess", "shown_count", "+=", 1)
             if drew_lots:
                 call mas_chess_draw_lots
 
             jump mas_chess_start_chess
-        "Yes, but with different rules.":
+        "Так, але з іншими правилами.":
 
             $ mas_assignModifyEVLPropValue("mas_chess", "shown_count", "+=", 1)
             jump mas_chess_remenu
-        "No.":
+        "Ні.":
 
-            m 1eua "Alright, let's play again soon."
+            m 1eua "Добре, давай ще скоро пограємо."
 
     return
 
 label mas_chess_draw_lots(begin=True):
     show monika at t11
     $ drew_lots = True
-    $ lets_begin = "{w=0.2} Let's begin." if begin else ""
+    $ lets_begin = "{w=0.2} Починаємо." if begin else ""
 
     if random.randint(0, 1) == 0:
         $ is_player_white = chess.WHITE
-        m 2eub "Oh look, I drew black![lets_begin]"
+        m 2eub "Ой поглянь, мені попали чорні![lets_begin]"
     else:
         $ is_player_white = chess.BLACK
-        m 2eub "Oh look, I drew white![lets_begin]"
+        m 2eub "Ой поглянь, мені попали білі![lets_begin]"
     return
 
 label mas_chess_savegame(silent=False, allow_return=True):
@@ -1257,7 +1257,7 @@ label mas_chess_savegame(silent=False, allow_return=True):
             save_name = ""
             while len(save_name) == 0:
                 save_name = mas_input(
-                    "Enter a name for this game:",
+                    "Введіть ім'я для цієї гри:",
                     allow=mas_chess.CHESS_SAVE_NAME,
                     length=15,
                     screen_kwargs={"use_return_button": allow_return}
@@ -1283,15 +1283,15 @@ label mas_chess_savegame(silent=False, allow_return=True):
 
 
         if is_file_exist:
-            m 1eka "We already have a game named '[save_name].'"
+            m 1eka "У нас вже є гра з ім'ям '[save_name]'."
 
-            m "Should I overwrite it?{nw}"
+            m "Перезаписати її?{nw}"
             $ _history_list.pop()
             menu:
-                m "Should I overwrite it?{fast}"
-                "Yes.":
+                m "Перезаписати її?{fast}"
+                "Так.":
                     pass
-                "No.":
+                "Ні.":
 
 
 
@@ -1312,35 +1312,35 @@ label mas_chess_savegame(silent=False, allow_return=True):
 
     if not silent:
         m 1dsc ".{w=0.5}.{w=0.5}.{nw}"
-        m 1hua "I've saved our game in '[display_file_path]'!"
+        m 1hua "Я зберегла нашу партію в '[display_file_path]'!"
 
         if not renpy.seen_label("mas_chess_savegame.pgn_explain"):
             label mas_chess_savegame.pgn_explain:
                 pass
 
-            m 1esa "It's in a format called 'Portable Game Notation.'{w=0.2} {nw}"
-            extend 1eua "You can find PGN analyzers online to open it and see where you made your mistakes."
-            m 3eub "Whether you win, lose, surrender, or draw, there's always something you could've done better, so loading these games up can really help you improve!"
+            m 1esa "Вона у форматі 'Portable Game Notation'.{w=0.2} {nw}"
+            extend 1eua "Ти можеш знайти онлайн-аналізатори PGN, щоб відкрити файл і подивитися, де ти припустився(-лася) помилок."
+            m 3eub "Незалежно від того, виграв(-ла) ти, програв(-ла), здався(-лася) чи зіграв(-ла) внічию, завжди є щось, що можна було зробити краще, тож розбір цих партій справді допоможе тобі вдосконалити гру!"
 
             if game_result == mas_chess.IS_ONGOING:
-                m 1lksdlb "It's possible to edit this file and change the outcome of the game...{w=0.5} {nw}"
-                extend 1tsu "but I'm sure you wouldn't do that."
+                m 1lksdlb "Цей файл можна відредагувати й змінити результат партії...{w=0.5} {nw}"
+                extend 1tsu "але я впевнена, що ти цього не зробиш."
 
-                m 1tku "Right, [player]?{nw}"
+                m 1tku "Правда ж, [player]?{nw}"
                 $ _history_list.pop()
                 menu:
-                    m "Right, [player]?{fast}"
-                    "Of course not.":
+                    m "Правда ж, [player]?{fast}"
+                    "Звісно, ні.":
 
-                        m 1hua "Yay~"
+                        m 1hua "Ура~"
 
         if game_result == mas_chess.IS_ONGOING:
-            m 1eub "Let's continue this game soon!"
+            m 1eub "Продовжмо цю партію якомога швидше!"
     return
 
 label mas_chess_locked_no_play:
-    m 1euc "No thanks, [player]."
-    m 1rsc "I don't really feel like playing chess right now."
+    m 1euc "Ні дякую, [player]."
+    m 1rsc "Зараз я не дуже хочу грати в шахи."
     return
 
 label mas_chess_cannot_work_embarrassing:
@@ -1348,28 +1348,28 @@ label mas_chess_cannot_work_embarrassing:
     $ quick_menu = True
     show monika at t11
     m 1rksdla "..."
-    m 3hksdlb "Well that's embarrassing, it seems I can't actually get chess to work on your system..."
-    m 1ekc "Sorry about that, [player]."
-    m 1eka "Maybe we can do something else instead?"
+    m 3hksdlb "Ой, як ніяково... Схоже, я не можу запустити шахи на твоїй системі..."
+    m 1ekc "Вибач за це, [player]."
+    m 1eka "Можливо, займемося чимось іншим?"
     return
 
 label mas_chess_dlg_game_monika_wins_often:
-    m 1eka "Sorry you didn't win this time, [player]..."
-    m 1ekc "I hope you'll at least keep trying though."
-    m 1eua "Let's play again soon, okay?"
+    m 1eka "Вибач, ти не виграв(-ла) цей раз, [player]..."
+    m 1ekc "Я надіюся, що ти хоча б не перестанеш спробувати."
+    m 1eua "Давай скоро знову пограємо, добре?"
 
     if not persistent._mas_ever_won["chess"]:
-        m 1hua "You'll beat me someday~"
+        m 1hua "Ти мене дойдеш одного разу~"
     return
 
 label mas_chess_dlg_game_monika_wins_sometimes:
-    m 1hub "That was really fun, [player]!"
-    m 3eka "No matter the outcome, I always enjoy playing chess with you~"
-    m 3hua "I bet if you keep practicing, you'll be even better than me someday!"
+    m 1hub "Це дійсно було весело, [player]!"
+    m 3eka "Незалежно від результату, я завжди насолоджуюсь грою в шахи з тобою~"
+    m 3hua "Ставлю, якщо ти будеш вчитися, ти будеш краще за мене одного разу!"
 
 
     if persistent._mas_chess_difficulty != (0, 1):
-        m 3eua "Until then though, I'll try and go a little easier on you."
+        m 3eua "До того ж, я спробую бути з тобою трохи м'якше."
     return
 
 
@@ -1416,16 +1416,16 @@ label mas_chess_save_migration:
 
         if game_count > 1:
             if renpy.seen_label("mas_chess_save_multi_dlg"):
-                $ pick_text = _("You still need to pick a game to keep.")
+                $ pick_text = _("Тобі все ще потрібно обрати одну партію, яку ми збережемо.")
             else:
 
                 label mas_chess_save_multi_dlg:
-                    m 1eua "So I've been thinking, [player]..."
-                    m 1euc "Most people who leave in the middle of a chess game don't come back to start a new one."
-                    m 3eud "...So it makes no sense for me to keep track of more than one unfinished game between us."
-                    m 1rka "And since we have [game_count] games in progress..."
-                    m 3euc "I have to ask you to pick only one to keep.{w=0.2} Sorry, [player]."
-                    $ pick_text = _("Pick a game you'd like to keep.")
+                    m 1eua "Знаєш, я тут подумала, [player]..."
+                    m 1euc "Більшість людей, які кидають шахову партію на півдорозі, не повертаються, щоб почати нову."
+                    m 3eud "...Тому мені немає сенсу зберігати більше однієї нашої незавершеної партії."
+                    m 1rka "А оскільки у нас зараз [game_count] незавершених партій..."
+                    m 3euc "Мені доведеться попросити тебе обрати лише одну, яку ми залишимо.{w=0.2} Вибач, [player]."
+                    $ pick_text = _("Обери партію, яку хочеш зберегти.")
 
             show monika 1euc at t21
             $ renpy.say(m, pick_text, interact=False)
@@ -1435,14 +1435,14 @@ label mas_chess_save_migration:
             show monika at t11
             if _return == mas_chess.CHESS_MENU_WAIT_VALUE:
 
-                m 2dsc "I see."
-                m 2eua "In that case, please take your time."
-                m 1eua "We'll play chess again once you've made your decision."
+                m 2dsc "Зрозуміло."
+                m 2eua "У такому разі не поспішай, подумай."
+                m 1eua "Ми знову зіграємо в шахи, щойно ти визначишся."
                 return False
             else:
 
 
-                m 1eua "Alright."
+                m 1eua "Гаразд."
                 python:
                     sel_game = actual_pgn_games.pop(_return)
                     for pgn_game in actual_pgn_games:
@@ -1469,29 +1469,29 @@ label mas_chess_dlg_quicksave_lost:
         persistent._mas_chess_dlg_actions[mas_chess.QS_LOST] += 1
         qs_gone_count = persistent._mas_chess_dlg_actions[mas_chess.QS_LOST]
 
-    m 2lksdlb "Uh, [player]...{w=0.5} I think I messed up in saving our last game, and now I can't open it anymore."
+    m 2lksdlb "Ой, [player]...{w=0.5} Здається, я щось наплутала під час збереження нашої минулої партії, і тепер не можу її відкрити."
 
     if qs_gone_count == 2:
-        m 1lksdld "I'm really, really sorry, [player]..."
+        m 1lksdld "Мені справді дуже-дуже шкода, [player]..."
         show monika 1ekc
         pause 1.0
-        m 1eka "But don't worry, I'll make it up to you...{w=0.3}{nw}"
-        extend 3hua "by starting a new game!"
-        m 3hub "Ahaha~"
+        m 1eka "Але не хвилюйся, я виправлюся...{w=0.3}{nw}"
+        extend 3hua "і почну нову партію!"
+        m 3hub "Ахаха~"
 
     elif qs_gone_count == 3:
-        m 1lksdlc "I'm so clumsy, [player]...{w=0.3} I'm sorry."
-        m 3eksdla "Let's start a new game instead."
+        m 1lksdlc "Я така незграба, [player]...{w=0.3} Вибач."
+        m 3eksdla "Давай краще почнемо нову партію."
 
     elif qs_gone_count % 5 == 0:
-        m 2esc "This has happened [qs_gone_count] times now..."
-        m 2tsc "I wonder if this is a side effect of {i}someone{/i} trying to edit the saves.{w=1}.{w=1}."
-        m 7rsc "Anyway..."
-        m 1esc "Let's start a new game."
+        m 2esc "Це сталося вже в [qs_gone_count]-й раз..."
+        m 2tsc "Цікаво, чи не побічний це ефект того, що {i}хтось{/i} намагався редагувати збереження.{w=1}.{w=1}."
+        m 7rsc "Хай там як..."
+        m 1esc "Почнімо нову партію."
     else:
 
-        m 1lksdlc "I'm sorry..."
-        m 3eka "Let's start a new game instead."
+        m 1lksdlc "Вибач..."
+        m 3eka "Давай краще почнемо нову партію."
 
     return None
 
@@ -1499,44 +1499,44 @@ label mas_chess_dlg_quicksave_lost:
 
 
 label mas_chess_dlg_quickfile_lost:
-    m 2lksdla "Well this is embarrassing..."
-    m 2ekc "I could have sworn that we had an unfinished game, but I can't find the save file."
+    m 2lksdla "Ой, як незручно..."
+    m 2ekc "Я могла б заприсягтися, що у нас була незавершена партія, але ніяк не можу знайти файл збереження."
 
-    m 2tkc "Did you mess with the saves, [player]?{nw}"
+    m 2tkc "Ти часом не чіпав(-ла) збереження, [player]?{nw}"
     $ _history_list.pop()
     menu:
-        m "Did you mess with the saves, [player]?{fast}"
-        "I deleted the save.":
+        m "Ти часом не чіпав(-ла) збереження, [player]?{fast}"
+        "Я видалив(-ла) збереження.":
 
             jump mas_chess_dlg_quickfile_lost_deleted
-        "It was an accident!":
+        "Це вийшло випадково!":
 
             jump mas_chess_dlg_quickfile_lost_accident
-        "Maybe...":
+        "Можливо...":
 
             jump mas_chess_dlg_quickfile_lost_maybe
-        "Of course not!":
+        "Звісно, ні!":
 
             jump mas_chess_dlg_quickfile_lost_ofcoursenot
 
 
 
 label mas_chess_dlg_quickfile_lost_deleted:
-    m 1eka "Thanks for being honest with me, [player]."
+    m 1eka "Дякую за чесність, [player]."
 
-    m 3ekd "Did you not want to continue that game?{nw}"
+    m 3ekd "Ти не хотів(-ла) продовжувати ту партію?{nw}"
     $ _history_list.pop()
     menu:
-        m "Did you not want to continue that game?{fast}"
-        "Yeah.":
+        m "Ти не хотів(-ла) продовжувати ту партію?{fast}"
+        "Так.":
 
-            m 1eka "I understand, [player]."
-            m 1hua "Let's start a new game~"
-        "No.":
+            m 1eka "Я розумію, [player]."
+            m 1hua "Давай почнемо нову партію~"
+        "Ні.":
 
-            m 1etc "Oh?"
-            m 1rsc "I guess you just deleted it by mistake then."
-            m 1eua "Let's just start a new game."
+            m 1etc "О?"
+            m 1rsc "Тоді, мабуть, ти видалив(-ла) її випадково."
+            m 1eua "Давай просто почнемо нову партію."
     return
 
 
@@ -1547,19 +1547,19 @@ label mas_chess_dlg_quickfile_lost_ofcoursenot:
 
     if qf_gone_count in [3,4]:
         m 2esc "..."
-        m "[player],{w=0.2} did you..."
-        m 2dsc "Nevermind."
-        m 1esc "Let's play a new game."
+        m "[player],{w=0.2} ти..."
+        m 2dsc "Нічого."
+        m 1esc "Давай почнемо нову партію."
 
     elif qf_gone_count == 5:
         $ mas_loseAffection()
         m 2esc "..."
-        m "[player],{w=0.2} this is happening way too much."
-        m 2dsc "I really don't believe you this time."
+        m "[player],{w=0.2} це стається занадто часто."
+        m 2dsc "Цього разу я тобі справді не вірю."
         pause 2.0
-        m 2esc "I hope you're not messing with me."
+        m 2esc "Сподіваюся, ти не граєшся зі мною."
         m "..."
-        m 1esc "Whatever.{w=0.5} Let's just play a new game."
+        m 1esc "Ну й гаразд.{w=0.5} Давай просто почнемо нову партію."
 
     elif qf_gone_count >= 6:
         python:
@@ -1572,17 +1572,17 @@ label mas_chess_dlg_quickfile_lost_ofcoursenot:
             persistent._mas_chess_timed_disable = True
 
         m 2dfc "..."
-        m 2efc "[player],{w=0.3} I don't believe you."
-        m 2efd "If you're just going to throw away our chess games like that..."
-        m 6wfw "Then I don't want to play chess with you anymore!"
+        m 2efc "[player],{w=0.3} я тобі не вірю."
+        m 2efd "Якщо ти отак просто викидаєш наші шахові партії..."
+        m 6wfw "Тоді я більше не хочу грати з тобою в шахи!"
         return True
     else:
 
-        m 1lksdlb "Ah, yeah. You wouldn't do that to me."
-        m "I must have misplaced the save file."
-        m 1lksdlc "Sorry, [player]."
-        m 1eka "I'll make it up to you...{w=0.3}{nw}"
-        extend 1eub "by starting a new game!"
+        m 1lksdlb "Ох, точно. Ти б ніколи так зі мною не вчинив(-ла)."
+        m "Мабуть, я сама випадково загубила файл збереження."
+        m 1lksdlc "Вибач, [player]."
+        m 1eka "Я загладжу свою провину...{w=0.3}{nw}"
+        extend 1eub "і почну нову партію!"
 
     return None
 
@@ -1594,23 +1594,23 @@ label mas_chess_dlg_quickfile_lost_maybe:
         qf_gone_count = persistent._mas_chess_dlg_actions[mas_chess.QF_LOST_MAYBE]
 
     if qf_gone_count == 1:
-        m 2ekd "[player]!{w=0.2} I should have known you were just messing with me!"
+        m 2ekd "[player]!{w=0.2} Так і знала, що ти просто розігруєш мене!"
         jump mas_chess_quickfile_lost_filechecker
 
     if qf_gone_count == 2:
-        m 2ekd "[player]!{w=0.2} Stop messing with me!"
+        m 2ekd "[player]!{w=0.2} Припини мене розігрувати!"
         jump mas_chess_quickfile_lost_filechecker
     else:
 
         $ persistent._mas_chess_skip_file_checks = True
 
-        m 2ekd "[player]! That's--"
+        m 2ekd "[player]! Це--"
         m 2dkc "..."
-        m 1esa "...not a problem at all."
-        m "I knew you were going to do this again..."
-        m 1hub "...so I kept a backup of our save!"
-        m 1kua "You can't trick me anymore, [player]."
-        m "Now let's continue our game."
+        m 1esa "...це зовсім не проблема."
+        m "Я знала, що ти знову так зробиш..."
+        m 1hub "...тому зберегла резервну копію!"
+        m 1kua "Більше ти мене не проведеш, [player]."
+        m "А тепер продовжмо нашу партію."
         return store.mas_chess.CHESS_GAME_BACKUP
 
 
@@ -1621,7 +1621,7 @@ label mas_chess_quickfile_lost_filechecker:
     if os.access(game_file, os.F_OK):
         jump mas_chess_dlg_quickfile_lost_maybe_save_found
 
-    m 1eka "Can you put the save back so we can play?"
+    m 1eka "Ти можеш повернути збереження, щоб ми могли грати?"
 
     show monika 1eua
 
@@ -1649,26 +1649,26 @@ label mas_chess_quickfile_lost_maybe_filechecker_loop:
     show screen mas_background_timed_jump(4, "mas_chess_quickfile_lost_maybe_filechecker_loop")
     $ seconds += 4
     menu:
-        "I deleted the save...":
+        "Я видалив збереження...":
             hide screen mas_background_timed_jump
             jump mas_chess_dlg_quickfile_lost_maybe_filechecker_no_file
 
 label mas_chess_dlg_quickfile_lost_maybe_filechecker_file_found:
-    m 1hua "Yay!{w=0.2} Thanks for putting it back, [player]."
-    m "Now we can continue our game."
+    m 1hua "Ура!{w=0.2} Дякую, що повернув(-ла) його, [player]."
+    m "Тепер ми можемо продовжити нашу гру."
     show monika 1eua
     return mas_chess.CHESS_GAME_CONT
 
 label mas_chess_dlg_quickfile_lost_maybe_filechecker_no_file:
     m 1ekd "[player]..."
-    m 1eka "That's okay. Let's just play a new game."
+    m 1eka "Це нормально. Давай просто почнемо нову гру."
     return None
 
 
 label mas_chess_dlg_quickfile_lost_maybe_save_found:
-    m 2eua "Oh!"
-    m 1hua "There's the save.{w=0.2} Thanks for putting it back, [player]."
-    m 1eua "Now we can continue our game."
+    m 2eua "О!"
+    m 1hua "Ось воно збереження.{w=0.2} Дякую, що повернув(-ла) його, [player]."
+    m 1eua "Тепер ми можемо продовжити нашу гру."
     return store.mas_chess.CHESS_GAME_CONT
 
 
@@ -1678,21 +1678,21 @@ label mas_chess_dlg_quickfile_lost_accident:
         qf_gone_count = persistent._mas_chess_dlg_actions[mas_chess.QF_LOST_ACDNT]
 
     if qf_gone_count == 2:
-        m 1eka "Again? Don't be so clumsy, [player]."
-        m 1hua "But that's okay."
-        m 1eua "We'll just play a new game instead."
+        m 1eka "Знову? Не будь таким(-ою) незграбним(-ою), [player]."
+        m 1hua "Але нічого страшного."
+        m 1eua "Ми просто почнемо нову партію."
 
     elif qf_gone_count >= 3:
         $ persistent._mas_chess_skip_file_checks = True
-        m 1eka "I had a feeling this would happen again."
-        m 3tub "So I kept a backup of our save!"
-        m 1hua "Now we can continue our game~"
+        m 1eka "Я так і відчувала, що це станеться знову."
+        m 3tub "Тому я зберегла резервну копію!"
+        m 1hua "Тепер ми можемо продовжити нашу партію~"
         return store.mas_chess.CHESS_GAME_BACKUP
     else:
 
         m 1ekc "[player]...{w=0.3} {nw}"
-        extend 1eka "That's okay.{w=0.3} Accidents happen."
-        m 1eua "Let's play a new game instead."
+        extend 1eka "Нічого страшного.{w=0.3} Усяке трапляється."
+        m 1eua "Давай просто почнемо нову партію."
     return None
 
 
@@ -1700,14 +1700,14 @@ label mas_chess_dlg_quickfile_lost_accident:
 label mas_chess_dlg_quickfile_edited:
     m 2lksdlc "[player]..."
 
-    m 2ekc "Did you edit the save file?{nw}"
+    m 2ekc "Ти редагував(-ла) файл збереження?{nw}"
     $ _history_list.pop()
     menu:
-        m "Did you edit the save file?{fast}"
-        "Yes.":
+        m "Ти редагував(-ла) файл збереження?{fast}"
+        "Так.":
 
             jump mas_chess_dlg_quickfile_edited_yes
-        "No.":
+        "Ні.":
 
             jump mas_chess_dlg_quickfile_edited_no
 
@@ -1719,18 +1719,18 @@ label mas_chess_dlg_quickfile_edited_yes:
         qf_edit_count = persistent._mas_chess_dlg_actions[mas_chess.QF_EDIT_YES]
 
     if qf_edit_count == 1:
-        m 1dsc "I'm disappointed in you."
-        m 1eka "But I'm glad that you were honest with me."
+        m 1dsc "Я розчарована в тобі."
+        m 1eka "Але я рада, що ти був(-ла) зі мною чесним(-ою)."
 
 
         show screen mas_background_timed_jump(5, "mas_chess_dlg_quickfile_edited_yes.game_ruined")
         menu:
-            "I'm sorry.":
+            "Вибач.":
                 hide screen mas_background_timed_jump
 
                 $ mas_gainAffection(modifier=0.5)
-                m 1hua "Apology accepted!"
-                m 1eua "Luckily, I still remember a little bit of the last game, so we can continue it from there."
+                m 1hua "Вибачення прийнято!"
+                m 1eua "На щастя, я ще трохи пам'ятаю нашу останню партію, тож ми можемо продовжити з того місця."
                 return store.mas_chess.CHESS_GAME_BACKUP
             "...":
 
@@ -1738,25 +1738,25 @@ label mas_chess_dlg_quickfile_edited_yes:
                     pass
 
                 hide screen mas_background_timed_jump
-                m 1lfc "Since that game's been ruined, let's just play a new game."
+                m 1lfc "Оскільки цю партію зіпсовано, давай просто почнемо нову."
 
     elif qf_edit_count == 2:
         python:
             persistent._mas_chess_timed_disable = datetime.datetime.now()
             mas_loseAffection()
 
-        m 2dfc "I am incredibly disappointed in you..."
-        m 2rfc "Let's play chess some other time.{w=0.2} I don't feel like playing right now."
+        m 2dfc "Я глибоко розчарована в тобі..."
+        m 2rfc "Зіграємо в шахи іншим разом.{w=0.2} Зараз я не хочу грати."
         return True
     else:
 
         $ mas_loseAffection()
         $ persistent._mas_chess_skip_file_checks = True
 
-        m 2dsc "I'm not surprised..."
-        m 2esc "But I am prepared."
-        m 7esc "I kept a backup of our game just in case you did this again."
-        m 1esa "Now let's finish this game."
+        m 2dsc "Я не здивована..."
+        m 2esc "Але я була до цього готова."
+        m 7esc "Я зберегла резервну копію нашої партії на випадок, якщо ти зробиш це знову."
+        m 1esa "Тепер давай дограємо цю партію."
         return store.mas_chess.CHESS_GAME_BACKUP
 
     return None
@@ -1771,33 +1771,33 @@ label mas_chess_dlg_quickfile_edited_no:
     if qf_edit_count == 1:
         $ mas_loseAffection()
 
-        m 1dsc "Hmm..."
-        m 1etc "The save file looks different from how I last remembered it,{w=0.2} {nw}"
-        extend 1rksdlc "{nw}but maybe that's just my memory failing me..."
-        m 1eua "Let's continue this game."
+        m 1dsc "Хм..."
+        m 1etc "Файл збереження виглядає інакше, ніж я пам'ятаю,{w=0.2} {nw}"
+        extend 1rksdlc "але, може, це просто мене підводить пам'ять..."
+        m 1eua "Давай продовжимо цю партію."
         return store.mas_chess.CHESS_GAME_FILE
 
     elif qf_edit_count == 2:
         $ mas_loseAffection(modifier=2)
 
-        m 1ekc "I see."
+        m 1ekc "Я розумію."
         m "..."
-        m "Let's just continue this game."
+        m "Давай просто продовжимо цю партію."
         return store.mas_chess.CHESS_GAME_FILE
     else:
 
         $ mas_loseAffection(modifier=3)
         m 2dfc "[player]..."
-        m 2dftdc "I kept a backup of our game.{w=0.5} I know you edited the save file."
-        m 6dktuc "I just-"
+        m 2dftdc "Я зберегла резервну копію нашої партії.{w=0.5} Я знаю, що ти редагував(-ла) файл збереження."
+        m 6dktuc "Я просто—"
         $ _history_list.pop()
-        m 6ektud "I just{fast} can't believe you would cheat and {i}lie{/i} to me..."
+        m 6ektud "Я просто{fast} не можу повірити, що ти збрехав(-ла) мені..."
         m 6dktuc "..."
 
 
         show screen mas_background_timed_jump(3, "mas_chess_dlg_quickfile_edited_no.menu_silent")
         menu:
-            "I'm sorry.":
+            "Вибач.":
                 hide screen mas_background_timed_jump
 
                 $ mas_gainAffection(modifier=0.5)
@@ -1809,7 +1809,7 @@ label mas_chess_dlg_quickfile_edited_no:
                 pause 1.0
                 show monika 2ektsc
                 pause 1.0
-                m 6ektpc "I forgive you, [player], but please don't do this to me again."
+                m 6ektpc "Я вибачаю тобі, [player], але, будь ласка, більше так зі мною не роби."
                 m 2dktdc "..."
                 return store.mas_chess.CHESS_GAME_BACKUP
             "...":
@@ -1825,8 +1825,8 @@ label mas_chess_dlg_quickfile_edited_no_quicksave:
         mas_loseAffection()
 
     m 2dfc "[player]..."
-    m 2tfc "I see you've edited my backup saves."
-    m 2lfd "If you want to be like that right now, then we'll play chess some other time."
+    m 2tfc "Я бачу, що ти редагував(-ла) мої резервні копії."
+    m 2lfd "Якщо ти вже так поводишся, то зіграємо в шахи іншим разом."
     return True
 
 
@@ -1836,8 +1836,8 @@ label mas_chess_dlg_pre_go_ham:
         persistent._mas_chess_mangle_all = True
         persistent.autoload = "mas_chess_go_ham_and_delete_everything"
 
-    m 6ektsc "I can't trust you anymore."
-    m 6dktsd "Goodbye, [player].{nw}"
+    m 6ektsc "Я більше не можу тобі довіряти."
+    m 6dktsd "До побачення, [player].{nw}"
 
 
 label mas_chess_go_ham_and_delete_everything:
@@ -1893,8 +1893,8 @@ screen mas_chess_confirm(prompt):
             xalign 0.5
             spacing 100
 
-            textbutton _("Yes") action Return(True)
-            textbutton _("No") action Return(False)
+            textbutton _("Так") action Return(True)
+            textbutton _("Ні") action Return(False)
 
 
 screen mas_chess_promote(q, r, n, b):
@@ -1913,7 +1913,7 @@ screen mas_chess_promote(q, r, n, b):
             yalign .5
             spacing 30
 
-        label _("Select piece to promote to"):
+        label _("Обери фігуру для перетворення"):
             style "confirm_prompt"
             text_color mas_globals.button_text_idle_color
             xalign 0.5
@@ -3231,7 +3231,7 @@ init python:
             
             
             self._button_save = MASButtonDisplayable.create_stb(
-                _("Save"),
+                _("Зберегти"),
                 True,
                 MASChessDisplayableBase.BUTTON_INDICATOR_X,
                 MASChessDisplayableBase.DRAWN_BUTTON_Y_TOP,
@@ -3242,7 +3242,7 @@ init python:
             )
             
             self._button_giveup = MASButtonDisplayable.create_stb(
-                _("Surrender"),
+                _("Здатися"),
                 True,
                 MASChessDisplayableBase.BUTTON_INDICATOR_X,
                 MASChessDisplayableBase.DRAWN_BUTTON_Y_MID,
@@ -3253,7 +3253,7 @@ init python:
             )
             
             self._button_draw = MASButtonDisplayable.create_stb(
-                _("Call Draw"),
+                _("Запросити нічію"),
                 True,
                 MASChessDisplayableBase.BUTTON_INDICATOR_X,
                 MASChessDisplayableBase.DRAWN_BUTTON_Y_MID_LOW,
@@ -3268,7 +3268,7 @@ init python:
             self._button_draw.disable()
             
             self._button_done = MASButtonDisplayable.create_stb(
-                _("Done"),
+                _("Готово"),
                 False,
                 MASChessDisplayableBase.BUTTON_INDICATOR_X,
                 MASChessDisplayableBase.DRAWN_BUTTON_Y_TOP,
@@ -3279,7 +3279,7 @@ init python:
             )
             
             self._button_undo = MASButtonDisplayable.create_stb(
-                _("Undo"),
+                _("Скасувати"),
                 True,
                 MASChessDisplayableBase.BUTTON_INDICATOR_X,
                 MASChessDisplayableBase.DRAWN_BUTTON_Y_BOT,
@@ -3297,30 +3297,30 @@ init python:
                 casual_rules,
                 player_move_prompts={
                     "generic": [
-                        "It's your turn, [player].",
-                        "Your move, [player]~",
-                        "What will you do, I wonder...",
-                        "Alright, your turn, [player]~",
-                        "You got this, [player]!"
+                        "Твоя черга, [player].",
+                        "Твій хід, [player]~",
+                        "Подивимося, що ти зробиш...",
+                        "Гаразд, твоя черга, [player]~",
+                        "У тебе вийде, [player]!"
                     ],
                     "check": [
-                        "[mas_quipExp('3tfb')]Check!",
-                        "[mas_quipExp('3huu')]I've got you now, [player]!",
-                        "[mas_quipExp('3hub')]Looks like you're in check!"
+                        "[mas_quipExp('3tfb')]Шах!",
+                        "[mas_quipExp('3huu')]Ось ти й попався(-лася), [player]!",
+                        "[mas_quipExp('3hub')]Схоже, тобі шах!"
                     ]
                 },
                 monika_move_quips={
                     "generic": [
-                        "Alright, let's see...",
-                        "Okay, my turn...",
-                        "Let's see what I can do.",
-                        "I think I'll try this...",
-                        "Okay, I'll move this here then."
+                        "Гаразд, подивимося...",
+                        "Добре, моя черга...",
+                        "Подивимося, що я можу зробити.",
+                        "Я спробую так...",
+                        "Гаразд, тоді я походжу сюди."
                     ],
                     "check": [
-                        "[mas_quipExp('1eusdlc')]Uh oh...",
-                        "[mas_quipExp('1rksdlc')]Hmm...{w=0.2}I need to get out of this...",
-                        "[mas_quipExp('1etc')]What's the right move here..."
+                        "[mas_quipExp('1eusdlc')]Ой...",
+                        "[mas_quipExp('1rksdlc')]Хм...{w=0.2} Треба якось із цього вибратися...",
+                        "[mas_quipExp('1etc')]Який тут правильний хід..."
                     ]
                 }
             )
@@ -3404,9 +3404,9 @@ init python:
                 except OSError as os_err:
                     if not renpy.windows:
                         renpy.show("monika 1etsdlc", at_list=[t11])
-                        renpy.say(m, "Hmm, that's odd. It seems some permissions were changed and I can't get chess running on your system.")
+                        renpy.say(m, "Хм, це дивно. Схоже, права доступу змінилися, і я не можу запустити шахи на твоїй системі.")
                         renpy.show("monika 3eua")
-                        renpy.say(m, "Hold on a second, [player]. I'm going to try something quickly.{w=0.3}.{w=0.3}.{w=0.3}{nw}")
+                        renpy.say(m, "Зачекай хвилинку, [player]. Я дещо швиденько спробую.{w=0.3}.{w=0.3}.{w=0.3}{nw}")
                         
                         store.mas_ptod.rst_cn()
                         local_ctx = {
@@ -3438,7 +3438,7 @@ init python:
                             )
                             
                             renpy.show("monika 3hua", at_list=[t11])
-                            renpy.say(m, "Yay! We should be able to play now~")
+                            rerenpy.say(m, "Ура! Тепер ми вже зможемо пограти~")
                             renpy.show("monika", at_list=[t21])
                             return stockfish_proc
                         
@@ -3505,7 +3505,7 @@ init python:
             
             elif self.is_player_turn():
                 if self._button_save.event(ev, x, y, st):
-                    wants_save = renpy.call_in_new_context("mas_chess_confirm_context", prompt=_("You'd like to continue later?"))
+                    wants_save = renpy.call_in_new_context("mas_chess_confirm_context", prompt=_("Ти хочеш продовжити пізніше?"))
                     if wants_save:
                         
                         self.quit_game = True
@@ -3520,7 +3520,7 @@ init python:
                     return self.undo_move()
                 
                 elif self._button_giveup.event(ev, x, y, st):
-                    wants_quit = renpy.call_in_new_context("mas_chess_confirm_context", prompt=_("Are you sure you want to give up?"))
+                    wants_quit = renpy.call_in_new_context("mas_chess_confirm_context", prompt=_("Ти впевнений, що хочеш здатися?"))
                     if wants_quit:
                         
                         self.quit_game = True
@@ -3762,4 +3762,3 @@ init python:
                 quit_reason == 1, 
                 self.board.fullmove_number
             )
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
