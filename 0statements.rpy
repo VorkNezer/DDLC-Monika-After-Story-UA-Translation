@@ -136,4 +136,3 @@ python early in mas_statements:
 
 
     renpy.store.mas_jump_with_args = mas_jump_with_args
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
