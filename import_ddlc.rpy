@@ -42,8 +42,8 @@ label import_ddlc_persistent:
 
     if persistent._mas_imported_saves:
         menu:
-            "Save data from Doki Doki Literature Club has been merged already. Aborting."
-            "Okay.":
+            "Дані збереження з Doki Doki Literature Club уже об'єднано. Скасування."
+            "Гаразд.":
 
                 pass
 
@@ -77,23 +77,23 @@ label import_ddlc_persistent:
 
     if ddlc_save_path:
         $ ddlc_save_path = ddlc_save_path[0]
-        "Save data for Doki Doki Literature Club was found at [ddlc_save_path]."
+        "Дані збереження Doki Doki Literature Club знайдено за шляхом [ddlc_save_path]."
         menu:
-            "Would you like to import Doki Doki Literature Club save data into [config.name]?\n(DDLC will not be affected)"
-            "Yes, import DDLC save data.":
+            "Бажаєте імпортувати дані збереження Doki Doki Literature Club у [config.name]?\n(Оригінальну DDLC це не зачепить)"
+            "Так, імпортувати дані збереження DDLC.":
 
                 pause 0.3
-            "No, do not import.":
+            "Ні, не імпортувати.":
 
                 pause 0.3
                 return
     else:
 
 
-        "Save data from Doki Doki Literature Club could not be found."
+        "Не вдалося знайти дані збереження Doki Doki Literature Club."
         menu:
-            "Save data will not be imported at this time."
-            "Okay.":
+            "Зараз дані збереження не будуть імпортовані."
+            "Гаразд.":
 
                 pause 0.3
                 return
@@ -120,8 +120,8 @@ label import_ddlc_persistent:
 
     if ddlc_persistent is None:
         menu:
-            "Couldn't read/decode save data from Doki Doki Literature Club. Aborting."
-            "Okay.":
+            "Не вдалося прочитати або розшифрувати дані збереження Doki Doki Literature Club. Скасування."
+            "Гаразд.":
 
                 pass
 
@@ -132,13 +132,13 @@ label import_ddlc_persistent:
     if not persistent.first_run:
         label import_ddlc_persistent.save_merge_or_replace:
         menu:
-            "Previous Monika After Story save data has also been found.\nWould you like to merge with DDLC save data?"
-            "Merge save data.":
+            "Також знайдено попередні дані збереження Monika After Story.\nБажаєте об'єднати їх із даними збереження DDLC?"
+            "Об'єднати дані збереження.":
 
                 pass
-            "Cancel.":
+            "Скасувати.":
 
-                "DDLC data can be imported later in the Settings menu."
+                "Дані DDLC можна буде імпортувати пізніше в меню «Налаштування»."
                 return
 
 
@@ -296,10 +296,9 @@ label import_ddlc_persistent:
 
 label merge_unmatched_names:
     menu:
-        "Player names do not match. Which would you like to keep?"
+        "Імена гравця не збігаються. Яке з них ви бажаєте залишити?"
         "[ddlc_persistent.playername]":
             $ persistent.playername = ddlc_persistent.playername
         "[persistent.playername]":
             $ persistent.playername
     return
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

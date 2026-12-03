@@ -333,4 +333,3 @@ init python:
         This does not do anything anymore. Around for compatibility purposes
         """
         return 0
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

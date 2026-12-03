@@ -70,4 +70,3 @@ style main_menu_text is gui_text:
 
 style main_menu_title is main_menu_text:
     size gui.title_text_size
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

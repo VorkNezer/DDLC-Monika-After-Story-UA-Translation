@@ -164,4 +164,3 @@ init python:
     build.documentation('*.md')
 
     build.include_old_themes = False
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

@@ -3296,7 +3296,7 @@ label prompt_menu:
             unseen_num = len(unseen_event_labels)
             mas_setEVLPropValues(
                 "mas_show_unseen",
-                prompt="I would like to see 'Unseen' ([unseen_num]) again"
+                prompt="Я хотів(ла) б знову бачити «Непрочитане» ([unseen_num])"
             )
         else:
             mas_hideEVL('mas_show_unseen','EVE',lock=True)
@@ -3318,20 +3318,20 @@ label prompt_menu:
         talk_menu = []
         if len(unseen_event_labels)>0 and not persistent._mas_unsee_unseen:
             
-            talk_menu.append((_("{b}Unseen{/b}"), "unseen"))
+            talk_menu.append((_("{b}Непрочитане{/b}"), "unseen"))
         if mas_hasBookmarks():
-            talk_menu.append((_("Bookmarks"),"bookmarks"))
-        talk_menu.append((_("Hey, [m_name]..."), "prompt"))
+            talk_menu.append((_("Закладки"),"bookmarks"))
+        talk_menu.append((_("Гей, [m_name]..."), "prompt"))
         if len(repeatable_events)>0:
-            talk_menu.append((_("Repeat conversation"), "repeat"))
+            talk_menu.append((_("Повторити розмову"), "repeat"))
         if _mas_getAffection() > -50:
             if mas_passedILY(pass_time=datetime.timedelta(0,10)):
-                talk_menu.append((_("I love you too!"),"love_too"))
+                talk_menu.append((_("Я теж тебе кохаю!"),"love_too"))
             else:
-                talk_menu.append((_("I love you!"), "love"))
-        talk_menu.append((_("I feel..."), "moods"))
-        talk_menu.append((_("Goodbye"), "goodbye"))
-        talk_menu.append((_("Nevermind"),"nevermind"))
+                talk_menu.append((_("Я тебе кохаю!"), "love"))
+        talk_menu.append((_("Я почуваюся..."), "moods"))
+        talk_menu.append((_("Бувай"), "goodbye"))
+        talk_menu.append((_("Неважливо"),"nevermind"))
 
         renpy.say(m, store.mas_affection.talk_quip()[1], interact=False)
         madechoice = renpy.display_menu(talk_menu, screen="talk_choice")
@@ -3390,8 +3390,8 @@ label show_prompt_list(sorted_event_labels):
         hide_unseen_event = mas_getEV("mas_hide_unseen")
 
         final_items = (
-            (_("I don't want to see this menu anymore"), "mas_hide_unseen", False, False, 20),
-            (_("Nevermind"), False, False, False, 0)
+            (_("Я більше не хочу бачити це меню"), "mas_hide_unseen", False, False, 20),
+            (_("Неважливо"), False, False, False, 0)
         )
 
     call screen mas_gen_scrollable_menu(prompt_menu_items, mas_ui.SCROLLABLE_MENU_LOW_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, *final_items)
@@ -3597,8 +3597,8 @@ label mas_bookmarks:
         bookmarks_items.sort()
 
         bk_menu_final_items = (
-            (_("I'd like to remove a bookmark"), "remove_bookmark", False, False, 20),
-            (_("Nevermind"), "nevermind", False, False, 0)
+            (_("Я хотів(ла) б видалити закладку"), "remove_bookmark", False, False, 20),
+            (_("Неважливо"), "nevermind", False, False, 0)
         )
 
 
@@ -3689,10 +3689,10 @@ label mas_bookmarks_unbookmark(bookmarks_items):
 
 
     if len(bookmarks_items) > 1:
-        $ renpy.say(m, "Which bookmarks do you want to remove?", interact=False)
+        $ renpy.say(m, "Які закладки ти хочеш видалити?", interact=False)
     else:
 
-        $ renpy.say(m, "Just select the bookmark if you're sure you want to remove it.", interact=False)
+        $ renpy.say(m, "Просто обери закладку, якщо ти впевнений(а), що хочеш її видалити.", interact=False)
 
     call screen mas_check_scrollable_menu(bookmarks_items, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, selected_button_prompt="Remove selected")
 
@@ -3711,8 +3711,7 @@ label mas_bookmarks_unbookmark(bookmarks_items):
             bookmarks_items = filter(lambda item: item[1] not in bookmarks_to_remove, bookmarks_items)
 
         show monika at t11
-        m 1dsa "Okay, [player].{w=0.2}.{w=0.2}.{w=0.2}{nw}"
-        m 3hua "All done!"
+        m 1dsa "Гаразд, [player].{w=0.2}.{w=0.2}.{w=0.2}{nw}"
+        m 3hua "Усе готово!"
 
     return bookmarks_items
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

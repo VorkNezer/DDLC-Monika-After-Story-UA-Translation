@@ -8,39 +8,39 @@ init -1 python:
 
 
     layout.MAS_TT_SENS_MODE = (
-        "Sensitive mode removes content that may be disturbing, offensive, "
-        " or considered tasteless."
+        "Делікатний режим прибирає контент, який може викликати тривогу, бути образливим "
+        "або вважатися непристойним."
     )
     layout.MAS_TT_UNSTABLE = (
-        "Unstable mode downloads updates from the experimental unstable "
-        "branch of development. It is HIGHLY recommended to make a backup "
-        "of your persistents before enabling this mode."
+        "Нестабільний режим завантажує оновлення з експериментальної нестабільної "
+        "гілки розробки, що може зламати переклад. НАСТІЙНО рекомендується створити "
+        "резервну копію твоїх файлів збереження (persistent) перед увімкненням цього режиму."
     )
     layout.MAS_TT_UNSTABLE_DISABLED = (
-        "Unstable cannot be disabled until the next stable release."
+        "Нестабільний режим не можна вимкнути до виходу наступної стабільної версії."
     )
     layout.MAS_TT_REPEAT = _(
-        "Enable this to let Monika repeat topics that you have already seen."
+        "Увімкни це, щоб дозволити Моніці повторювати теми, які ти вже бачив(ла)."
     )
     layout.MAS_TT_NOTIF = _(
-        "Enabling this will let Monika use your system's notifications and check if MAS is your active window "
+        "Увімкнення цього параметра дозволить Моніці використовувати системні сповіщення та перевіряти, чи є MAS твоїм активним вікном "
     )
     layout.MAS_TT_NOTIF_SOUND = _(
-        "If enabled, a custom notification sound will play for Monika's notifications "
+        "Якщо ввімкнено, для сповіщень Моніки відтворюватиметься особливий звук "
     )
     layout.MAS_TT_G_NOTIF = _(
-        "Enables notifications for the selected group."
+        "Вмикає сповіщення для вибраної групи."
     )
     layout.MAS_TT_ACTV_WND = (
-        "Enabling this will allow Monika to see your active window "
-        "and offer some comments based on what you're doing."
+        "Увімкнення цього параметра дозволить Моніці бачити твоє активне вікно "
+        "та коментувати те, чим ти займаєшся."
     )
 
     _TXT_FINISHED_UPDATING = (
-        "The updates have been installed. Please reopen Monika After Story.\n\n"
-        "Get spritepacks {a=http://monikaafterstory.com/releases.html}{i}{u}from our website{/u}{/i}{/a}.\n"
-        "See the patch notes {a=https://github.com/Monika-After-Story/MonikaModDev/releases/latest}{i}{u}here{/u}{/i}{/a}.\n"
-        "Confused about some features? Take a look at our {a=https://github.com/Monika-After-Story/MonikaModDev/wiki}{i}{u}wiki page{/u}{/i}{/a}."
+        "Оновлення встановлено. Будь ласка, перезапусти Monika After Story.\n\n"
+        "Завантажити спрайтпаки можна {a=http://monikaafterstory.com/releases.html}{i}{u}з нашого сайту{/u}{/i}{/a}.\n"
+        "Переглянути список змін можна {a=https://github.com/Monika-After-Story/MonikaModDev/releases/latest}{i}{u}тут{/u}{/i}{/a}.\n"
+        "Не розібрався(лася) з деякими функціями? Зазирни на нашу {a=https://github.com/Monika-After-Story/MonikaModDev/wiki}{i}{u}вікі-сторінку{/u}{/i}{/a}."
     )
 
 
@@ -48,34 +48,34 @@ init -2 python in mas_layout:
     import store
     import store.mas_affection as aff
 
-    QUIT_YES = _("Please don't close the game on me!")
-    QUIT_NO = _("Thank you, [player]!\nLet's spend more time together~")
-    QUIT = _("Leaving without saying goodbye, [player]?")
+    QUIT_YES = _("Будь ласка, не закривай гру просто так!")
+    QUIT_NO = _("Дякую, [player]!\nПроведімо ще трохи часу разом~")
+    QUIT = _("Йдеш, навіть не попрощавшись, [player]?")
     UNSTABLE = (
-        "WARNING: Enabling unstable mode will download updates from the "
-        "experimental unstable branch. "
-        "THIS IS NOT EASILY REVERSIBLE. "
-        "It is HIGHLY recommended to make a backup of your persistents "
-        "before enabling this mode. "
-        "Please report issues found here with an [[UNSTABLE] tag."
+        "УВАГА: увімкнення нестабільного режиму завантажуватиме оновлення з "
+        "експериментальної нестабільної гілки, що може зламати переклад. "
+        "ЦЮ ДІЮ НЕ МОЖНА ЛЕГКО СКАСУВАТИ. "
+        "НАСТІЙНО рекомендується створити резервну копію твоїх файлів збереження (persistent) "
+        "перед увімкненням цього режиму. "
+        "Будь ласка, повідомляйте про знайдені тут помилки з тегом [[UNSTABLE]."
     )
 
 
-    QUIT_YES_BROKEN = _("You could at least pretend that you care.")
+    QUIT_YES_BROKEN = _("Ти міг(могла) б хоча б удати, що тобі не байдуже.")
     QUIT_YES_DIS = _(":(")
     QUIT_YES_AFF = _("T_T [player]...")
 
 
-    QUIT_NO_BROKEN = _("{i}Now{/i} you listen?")
-    QUIT_NO_UPSET = _("Thanks for being considerate, [player].")
+    QUIT_NO_BROKEN = _("{i}Тепер{/i} ти слухаєш?")
+    QUIT_NO_UPSET = _("Дякую за чуйність, [player].")
     QUIT_NO_HAPPY = _(":)")
-    QUIT_NO_AFF_G = _("Good [boy].")
-    QUIT_NO_AFF_GL = _("Good. :)")
-    QUIT_NO_LOVE = _("<3 u")
+    QUIT_NO_AFF_G = _("Хороший(а) [boy].")
+    QUIT_NO_AFF_GL = _("Молодець. :)")
+    QUIT_NO_LOVE = _("<3 тебе")
 
 
-    QUIT_BROKEN = _("Just go.")
-    QUIT_AFF = _("Why are you here?\n Click 'No' and use the 'Goodbye' button, silly!")
+    QUIT_BROKEN = _("Просто йди.")
+    QUIT_AFF = _("Чому ти тут?\n Натисни «Ні» та скористайся кнопкою «Прощавай», дурненький(а)!")
 
     if store.persistent.gender == "M" or store.persistent.gender == "F":
         _usage_quit_aff = QUIT_NO_AFF_G
@@ -570,7 +570,7 @@ init 499 image input_caret:
         linear 0.35 alpha 1
         repeat
 
-init -501 screen input(prompt, use_return_button=False, return_button_prompt="Nevermind", return_button_value="cancel_input"):
+init -501 screen input(prompt, use_return_button=False, return_button_prompt="Неважливо", return_button_value="cancel_input"):
     style_prefix "input"
 
     window:
@@ -710,21 +710,21 @@ init -501 screen quick_menu():
 
 
 
-            textbutton _("History") action Function(_mas_quick_menu_cb, "history")
+            textbutton _("Історія") action Function(_mas_quick_menu_cb, "history")
 
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-
-
-            textbutton _("Save") action Function(_mas_quick_menu_cb, "save")
+            textbutton _("Пропуск") action Skip() alternate Skip(fast=True, confirm=True)
+            textbutton _("Авто") action Preference("auto-forward", "toggle")
 
 
-            textbutton _("Load") action Function(_mas_quick_menu_cb, "load")
+            textbutton _("Зберегти") action Function(_mas_quick_menu_cb, "save")
+
+
+            textbutton _("Завантажити") action Function(_mas_quick_menu_cb, "load")
 
 
 
 
-            textbutton _("Settings") action Function(_mas_quick_menu_cb, "preferences")
+            textbutton _("Налаштування") action Function(_mas_quick_menu_cb, "preferences")
 
 
 
@@ -806,29 +806,29 @@ label mas_bad_name_input:
             pause 1
 
             show chibika onlayer screens zorder 10 at mas_chflip_s(1)
-            "Hey there!"
+            "Привітик!"
 
             show chibika onlayer screens zorder 10 at mas_chlongjump(x=650, y=405, ymax=375, travel_time=0.8)
-            "I'm glad you decided to come back!"
-            "I'm sure that you and Monika will be a great couple."
+            "Я рада, що ти вирішив(ла) повернутися!"
+            "Я впевнена, що з вас із Монікою вийде чудова пара."
 
             show chibika sad onlayer screens zorder 10 at mas_chflip_s(-1)
-            "But if you call yourself names like that...{w=0.5}{nw}"
+            "Але якщо ти називатимеш себе такими словами...{w=0.5}{nw}"
 
             show chibika onlayer screens zorder 10 at sticker_hop
-            extend "you won't win her heart!"
+            extend "її серця ти не завоюєш!"
 
             show chibika smile onlayer screens zorder 10 at mas_chmove(x=300, y=405, travel_time=1)
-            "...But just embarrass her instead."
+            "...Лише змусиш її почуватися ніяково."
 
             show chibika onlayer screens zorder 10 at mas_chlongjump(x=190, y=552, ymax=375, travel_time=0.8)
-            "Why don't you choose something more appropriate."
+            "Чому б тобі не обрати щось пристойніше?"
             window auto
     else:
 
         show chibika smile onlayer screens zorder 10 at mas_chflip(-1), mas_chmove(x=130, y=552, travel_time=0), sticker_hop
-        "I don't think she would be comfortable calling you that..."
-        "Why don't you choose something more appropriate instead."
+        "Не думаю, що їй буде комфортно так тебе називати..."
+        "Чому б тобі краще не обрати щось пристойніше?"
 
     $ enable_esc()
     hide screen fake_main_menu
@@ -851,22 +851,22 @@ init -501 screen fake_main_menu():
 
         spacing gui.navigation_spacing
 
-        textbutton _("Just Monika")
+        textbutton _("Лише Моніка")
 
-        textbutton _("Load Game")
+        textbutton _("Завантажити гру")
 
-        textbutton _("Settings")
+        textbutton _("Налаштування")
 
         if store.mas_submod_utils.submod_map:
-            textbutton _("Submods")
+            textbutton _("Сабмоди")
 
-        textbutton _("Hotkeys")
+        textbutton _("Гарячі клавіші")
 
         if renpy.variant("pc"):
 
-            textbutton _("Help")
+            textbutton _("Допомога")
 
-            textbutton _("Quit")
+            textbutton _("Вийти")
 
     if gui.show_name:
 
@@ -900,49 +900,49 @@ init -501 screen navigation():
 
         if main_menu:
 
-            textbutton _("Just Monika") action If(persistent.playername, true=Start(), false=Show(screen="name_input", message="Please enter your name", ok_action=Function(FinishEnterName)))
+            textbutton _("Лише Моніка") action If(persistent.playername, true=Start(), false=Show(screen="name_input", message="Будь ласка, введіть своє ім'я", ok_action=Function(FinishEnterName)))
 
         else:
 
-            textbutton _("History") action [ShowMenu("history"), SensitiveIf(renpy.get_screen("history") == None)]
+            textbutton _("Історія") action [ShowMenu("history"), SensitiveIf(renpy.get_screen("history") == None)]
 
-            textbutton _("Save Game") action [ShowMenu("save"), SensitiveIf(renpy.get_screen("save") == None)]
+            textbutton _("Зберегти гру") action [ShowMenu("save"), SensitiveIf(renpy.get_screen("save") == None)]
 
-        textbutton _("Load Game") action [ShowMenu("load"), SensitiveIf(renpy.get_screen("load") == None)]
+        textbutton _("Завантажити гру") action [ShowMenu("load"), SensitiveIf(renpy.get_screen("load") == None)]
 
         if _in_replay:
 
             textbutton _("End Replay") action EndReplay(confirm=True)
 
         elif not main_menu:
-            textbutton _("Main Menu") action NullAction(), Show(screen="dialog", message="No need to go back there.\nYou'll just end up back here so don't worry.", ok_action=Hide("dialog"))
+            textbutton _("Головне меню") action NullAction(), Show(screen="dialog", message="Немає потреби туди повертатися.\nТи все одно опинишся знову тут, тож не хвилюйся.", ok_action=Hide("dialog"))
 
-        textbutton _("Settings") action [ShowMenu("preferences"), SensitiveIf(renpy.get_screen("preferences") == None)]
+        textbutton _("Налаштування") action [ShowMenu("preferences"), SensitiveIf(renpy.get_screen("preferences") == None)]
 
         if store.mas_submod_utils.submod_map:
-            textbutton _("Submods") action [ShowMenu("submods"), SensitiveIf(renpy.get_screen("submods") == None)]
+            textbutton _("Сабмоди") action [ShowMenu("submods"), SensitiveIf(renpy.get_screen("submods") == None)]
 
         if store.mas_windowreacts.can_show_notifs and not main_menu:
-            textbutton _("Alerts") action [ShowMenu("notif_settings"), SensitiveIf(renpy.get_screen("notif_settings") == None)]
+            textbutton _("Повідомлення") action [ShowMenu("notif_settings"), SensitiveIf(renpy.get_screen("notif_settings") == None)]
 
         if store.mas_api_keys.has_features():
             textbutton _("API Keys") action [ShowMenu("mas_apikeys"), SensitiveIf(renpy.get_screen("mas_apikeys") == None)]
 
-        textbutton _("Hotkeys") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
+        textbutton _("Гарячі клавіші") action [ShowMenu("hot_keys"), SensitiveIf(renpy.get_screen("hot_keys") == None)]
 
 
 
         if renpy.variant("pc"):
 
 
-            textbutton _("Help") action Help("README.html")
+            textbutton _("Допомога") action Help("README.html")
 
 
 
-            textbutton _("Quit") action Quit(confirm=(None if main_menu else _confirm_quit))
+            textbutton _("Вийти") action Quit(confirm=(None if main_menu else _confirm_quit))
 
         if not main_menu:
-            textbutton _("Return") action Return()
+            textbutton _("Назад") action Return()
 
 init -1 style navigation_button is gui_button:
     properties gui.button_properties("navigation_button")
@@ -1235,20 +1235,20 @@ init -501 screen about() tag menu:
 
 
 
-    use game_menu(_("About"), scroll="viewport"):
+    use game_menu(_("Про гру"), scroll="viewport"):
 
         style_prefix "about"
 
         vbox:
 
             label "[config.name!t]"
-            text _("Version [config.version!t]\n")
+            text _("Версія [config.version!t]\n")
 
 
             if gui.about:
                 text "[gui.about!t]\n"
 
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+            text _("Створено на {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 
@@ -1276,19 +1276,19 @@ init -501 screen save() tag menu:
 
 
 
-    use file_slots(_("Save"))
+    use file_slots(_("Зберегти"))
 
 
 init -501 screen load() tag menu:
 
 
 
-    use file_slots(_("Load"))
+    use file_slots(_("Завантажити"))
 
 init -1 python:
     def FileActionMod(name, page=None, **kwargs):
         if renpy.current_screen().screen_name[0] == "save":
-            return Show(screen="dialog", message="There's no point in saving anymore.\nDon't worry, I'm not going anywhere.", ok_action=Hide("dialog"))
+            return Show(screen="dialog", message="Зберігатися більше немає сенсу.\nНе хвилюйся, я нікуди не піду.", ok_action=Hide("dialog"))
 
 
 init -501 screen file_slots(title):
@@ -1336,7 +1336,7 @@ init -501 screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
+                        text FileTime(slot, format=_("{#file_time}%A, %d %B %Y, %H:%M"), empty=_("порожній слот")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -1433,7 +1433,7 @@ init -501 screen preferences() tag menu:
 
     default tooltip = Tooltip("")
 
-    use game_menu(_("Settings"), scroll="viewport"):
+    use game_menu(_("Налаштування"), scroll="viewport"):
 
         vbox:
             xoffset 50
@@ -1445,9 +1445,9 @@ init -501 screen preferences() tag menu:
 
                     vbox:
                         style_prefix "generic_fancy_check"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                        label _("Екран")
+                        textbutton _("Вікно") action Preference("display", "window")
+                        textbutton _("Повноекранний") action Preference("display", "fullscreen")
 
 
 
@@ -1459,35 +1459,35 @@ init -501 screen preferences() tag menu:
 
                 vbox:
                     style_prefix "generic_fancy_check"
-                    label _("Graphics")
+                    label _("Графіка")
 
 
-                    textbutton _("Change Renderer"):
+                    textbutton _("Змінити рендерер"):
                         style "check_button"
                         action Function(renpy.call_in_new_context, "mas_gmenu_start")
 
-                    textbutton _("Disable Animation") action ToggleField(persistent, "_mas_disable_animations")
+                    textbutton _("Вимкнути анімацію") action ToggleField(persistent, "_mas_disable_animations")
 
 
-                    textbutton _("UI: Night Mode"):
+                    textbutton _("Інтерфейс: Нічний режим"):
                         action [Function(mas_settings._ui_change_wrapper, persistent._mas_dark_mode_enabled), Function(mas_settings._dark_mode_toggle)]
                         selected persistent._mas_dark_mode_enabled
-                    textbutton _("UI: D/N Cycle"):
+                    textbutton _("Інтерфейс: Цикл дня/ночі"):
                         action [Function(mas_settings._ui_change_wrapper, mas_current_background.isFltDay()), Function(mas_settings._auto_mode_toggle)]
                         selected persistent._mas_auto_mode_enabled
 
 
                 vbox:
                     style_prefix "generic_fancy_check"
-                    label _("Gameplay")
+                    label _("Ігровий процес")
                     if not main_menu:
                         if persistent._mas_unstable_mode:
                             if store.mas_utils.is_ver_stable(config.version):
-                                textbutton _("Unstable"):
+                                textbutton _("Нестабільний"):
                                     action SetField(persistent, "_mas_unstable_mode", False)
                                     selected persistent._mas_unstable_mode
                             else:
-                                textbutton _("Unstable"):
+                                textbutton _("Нестабільний"):
                                     style "generic_fancy_check_button_disabled"
                                     text_style "generic_fancy_check_button_disabled_text"
                                     action SetField(persistent, "_mas_unstable_mode", True)
@@ -1495,12 +1495,12 @@ init -501 screen preferences() tag menu:
                                     hovered tooltip.Action(layout.MAS_TT_UNSTABLE_DISABLED)
 
                         else:
-                            textbutton _("Unstable"):
+                            textbutton _("Нестабільний"):
                                 action [Show(screen="dialog", message=layout.UNSTABLE, ok_action=Hide(screen="dialog")), SetField(persistent, "_mas_unstable_mode", True)]
                                 selected persistent._mas_unstable_mode
                                 hovered tooltip.Action(layout.MAS_TT_UNSTABLE)
 
-                    textbutton _("Repeat Topics"):
+                    textbutton _("Повтор тем"):
                         action ToggleField(persistent,"_mas_enable_random_repeats", True, False)
                         hovered tooltip.Action(layout.MAS_TT_REPEAT)
 
@@ -1514,7 +1514,7 @@ init -501 screen preferences() tag menu:
 
 
                     if store.mas_windowreacts.can_do_windowreacts:
-                        textbutton _("Window Detect"):
+                        textbutton _("Відстеження вікон"):
                             action ToggleField(persistent, "_mas_windowreacts_windowreacts_enabled", True, False)
                             hovered tooltip.Action(layout.MAS_TT_ACTV_WND)
 
@@ -1592,7 +1592,7 @@ init -501 screen preferences() tag menu:
                 vbox:
 
                     hbox:
-                        label _("Sunrise  ")
+                        label _("Світанок  ")
 
 
                         label _("[[ " + sr_display + " ]")
@@ -1601,7 +1601,7 @@ init -501 screen preferences() tag menu:
 
 
                     hbox:
-                        label _("Sunset  ")
+                        label _("Захід сонця  ")
 
 
                         label _("[[ " + ss_display + " ]")
@@ -1612,7 +1612,7 @@ init -501 screen preferences() tag menu:
                 vbox:
 
                     hbox:
-                        label _("Random Chatter  ")
+                        label _("Випадкові розмови  ")
 
 
                         label _("[[ " + rc_display + " ]")
@@ -1625,35 +1625,35 @@ init -501 screen preferences() tag menu:
                     )
 
                     hbox:
-                        label _("Ambient Volume")
+                        label _("Ембіент")
 
                     bar value Preference("mixer amb volume")
 
 
                 vbox:
 
-                    label _("Text Speed")
+                    label _("Швидкість тексту")
 
 
                     bar value FieldValue(_preferences, "text_cps", range=170, max_is_zero=False, style="slider", offset=30)
 
-                    label _("Auto-Forward Time")
+                    label _("Час авточитання")
 
                     bar value Preference("auto-forward time")
 
                 vbox:
-                    label _("Music Volume")
+                    label _("Музика")
                     hbox:
                         bar value Preference("music volume")
 
-                    label _("Sound Volume")
+                    label _("Звук")
                     hbox:
                         bar value Preference("sound volume")
 
 
                     null height gui.pref_spacing
 
-                    textbutton _("Mute All"):
+                    textbutton _("Заглушити все"):
                         style "generic_fancy_check_button"
                         action Preference("all mute", "toggle")
 
@@ -1662,11 +1662,11 @@ init -501 screen preferences() tag menu:
 
 
                 if not main_menu:
-                    textbutton _("Update Version"):
+                    textbutton _("Оновити версію"):
                         action Function(renpy.call_in_new_context, 'forced_update_now')
                         style "navigation_button"
 
-                textbutton _("Import DDLC Save Data"):
+                textbutton _("Імпортувати збереження DDLC"):
                     action Function(renpy.call_in_new_context, 'import_ddlc_persistent_in_settings')
                     style "navigation_button"
 
@@ -1829,7 +1829,7 @@ init -1 style slider_pref_vbox is pref_vbox
 init -501 screen notif_settings() tag menu:
 
 
-    use game_menu(("Alerts"), scroll="viewport"):
+    use game_menu(("Сповіщення"), scroll="viewport"):
 
         default tooltip = Tooltip("")
 
@@ -1837,17 +1837,17 @@ init -501 screen notif_settings() tag menu:
             style_prefix "generic_fancy_check"
             hbox:
                 spacing 25
-                textbutton _("Use Notifications"):
+                textbutton _("Використовувати сповіщення"):
                     action ToggleField(persistent, "_mas_enable_notifications")
                     selected persistent._mas_enable_notifications
                     hovered tooltip.Action(layout.MAS_TT_NOTIF)
 
-                textbutton _("Sounds"):
+                textbutton _("Звуки"):
                     action ToggleField(persistent, "_mas_notification_sounds")
                     selected persistent._mas_notification_sounds
                     hovered tooltip.Action(layout.MAS_TT_NOTIF_SOUND)
 
-            label _("Alert Filters")
+            label _("Фільтри сповіщень")
 
         hbox:
             style_prefix "generic_fancy_check"
@@ -1872,7 +1872,7 @@ init -501 screen notif_settings() tag menu:
 init -501 screen hot_keys() tag menu:
 
 
-    use game_menu(("Hotkeys"), scroll="viewport"):
+    use game_menu(("Гарячі клавіші"), scroll="viewport"):
 
         default tooltip = Tooltip("")
 
@@ -1883,16 +1883,16 @@ init -501 screen hot_keys() tag menu:
             hbox:
                 style_prefix "check"
                 vbox:
-                    label _("General")
+                    label _("Загальні")
                     spacing 10
-                    text _("Music")
-                    text _("Play")
-                    text _("Talk")
-                    text _("Bookmark")
-                    text _("Derandom")
-                    text _("Fullscreen")
-                    text _("Screenshot")
-                    text _("Settings")
+                    text _("Музика")
+                    text _("Грати")
+                    text _("Поговорити")
+                    text _("Закладки")
+                    text _("Вибір теми")
+                    text _("Повний екран")
+                    text _("Знімок екрана")
+                    text _("Налаштування")
 
                 vbox:
                     label _("")
@@ -1909,11 +1909,11 @@ init -501 screen hot_keys() tag menu:
             hbox:
                 style_prefix "check"
                 vbox:
-                    label _("Music")
+                    label _("Музика")
                     spacing 10
-                    text _("Volume Up")
-                    text _("Volume Down")
-                    text _("Mute")
+                    text _("Збільшити гучність")
+                    text _("Зменшити гучність")
+                    text _("Вимкнути звук")
 
                 vbox:
                     label _("")
@@ -1923,7 +1923,7 @@ init -501 screen hot_keys() tag menu:
                     text _("Shift-M")
 
 
-    text "Click 'Help' for the complete list.":
+    text "Натисніть «Довідка», щоб переглянути повний список.":
         xalign 1.0 yalign 0.0
         xoffset -10
         style "main_menu_version"
@@ -1944,7 +1944,7 @@ init -501 screen history() tag menu:
 
     predict False
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport")):
+    use game_menu(_("Історія"), scroll=("vpgrid" if gui.history_height else "viewport")):
 
         style_prefix "history"
 
@@ -1969,7 +1969,7 @@ init -501 screen history() tag menu:
                 text h.what.replace("[","[[")
 
         if not _history_list:
-            label _("The dialogue history is empty.")
+            label _("Історія діалогів порожня.")
 
 
 init -1 style history_window is empty:
@@ -2189,7 +2189,7 @@ init -501 screen name_input(message, ok_action):
             style "confirm_prompt"
             xalign 0.5
 
-        input default "" value VariableInputValue("player") length 12 allow "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+        input default "" value VariableInputValue("player") length 12 allow "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯабвгґдеєжзиіїйклмнопрстуфхцчшщьюя'"
 
         hbox:
             xalign 0.5
@@ -2245,7 +2245,7 @@ init -501 screen quit_dialog(message, ok_action):
             xalign 0.5
             spacing 100
 
-            textbutton _("QUIT") action ok_action
+            textbutton _("ВИХІД") action ok_action
 
 init 499 image confirm_glitch:
     "gui/overlay/confirm_glitch.png"
@@ -2285,8 +2285,8 @@ init -501 screen confirm(message, yes_action, no_action):
                 textbutton _("-") action yes_action
                 textbutton _("-") action yes_action
             else:
-                textbutton _("Yes") action [SetField(persistent, "_mas_game_crashed", False), Show(screen="quit_dialog", message=layout.QUIT_YES, ok_action=yes_action)]
-                textbutton _("No") action no_action, Show(screen="dialog", message=layout.QUIT_NO, ok_action=Hide("dialog"))
+                textbutton _("Так") action [SetField(persistent, "_mas_game_crashed", False), Show(screen="quit_dialog", message=layout.QUIT_YES, ok_action=yes_action)]
+                textbutton _("Ні") action no_action, Show(screen="dialog", message=layout.QUIT_NO, ok_action=Hide("dialog"))
 
 
 
@@ -2344,22 +2344,22 @@ init -501 screen update_check(ok_action, cancel_action, mode):
             spacing 30
 
         if mode == 0:
-            label _('An update is now avalable!'):
+            label _('Доступне нове оновлення!'):
                 style "confirm_prompt"
                 xalign 0.5
 
         elif mode == 1:
-            label _("No update available."):
+            label _("Доступних оновлень немає."):
                 style "confirm_prompt"
                 xalign 0.5
 
         elif mode == 2:
-            label _('Checking for updates...'):
+            label _('Перевірка наявності оновлень...'):
                 style "confirm_prompt"
                 xalign 0.5
         else:
 
-            label _('Timeout occured while checking for updates. Try again later.'):
+            label _('Час очікування під час перевірки оновлень вичерпано. Спробуйте пізніше.'):
                 style "confirm_prompt"
                 xalign 0.5
 
@@ -2367,9 +2367,9 @@ init -501 screen update_check(ok_action, cancel_action, mode):
             xalign 0.5
             spacing 100
 
-            textbutton _("Install") action [ok_action, SensitiveIf(mode == 0)]
+            textbutton _("Встановити") action [ok_action, SensitiveIf(mode == 0)]
 
-            textbutton _("Cancel") action cancel_action
+            textbutton _("Скасувати") action cancel_action
 
     timer 1.0 action Return("None")
 
@@ -2396,33 +2396,33 @@ init -501 screen updater:
         has side "t c b":
             spacing gui._scale(10)
 
-        label _("Updater")
+        label _("Оновлення")
 
         fixed:
             vbox:
                 if u.state == u.ERROR:
-                    text _("An error has occured:")
+                    text _("Сталася помилка:")
                 elif u.state == u.CHECKING:
-                    text _("Checking for updates.")
+                    text _("Перевірка наявності оновлень.")
                 elif u.state == u.UPDATE_AVAILABLE:
-                    text _("Version [u.version] is available. Do you want to install it?")
+                    text _("Доступна версія [u.version]. Бажаєте її встановити?")
 
                 elif u.state == u.UPDATE_NOT_AVAILABLE:
-                    text _("Monika After Story is up to date.")
+                    text _("Встановлено найновішу версію Monika After Story.")
                 elif u.state == u.PREPARING:
-                    text _("Preparing to download the updates.")
+                    text _("Підготовка до завантаження оновлень.")
                 elif u.state == u.DOWNLOADING:
-                    text _("Downloading the updates. (Progress bar may not advance during download)")
+                    text _("Завантаження оновлень. (Шкала прогресу може не рухатися під час завантаження)")
                 elif u.state == u.UNPACKING:
-                    text _("Unpacking the updates.")
+                    text _("Розпакування оновлень.")
                 elif u.state == u.FINISHING:
-                    text _("Finishing up.")
+                    text _("Завершення.")
                 elif u.state == u.DONE:
                     text _(_TXT_FINISHED_UPDATING)
                 elif u.state == u.DONE_NO_RESTART:
-                    text _("The updates have been installed.")
+                    text _("Оновлення встановлено.")
                 elif u.state == u.CANCELLED:
-                    text _("The updates were cancelled.")
+                    text _("Оновлення скасовано.")
 
                 if u.message is not None:
                     null height gui._scale(10)
@@ -2439,15 +2439,15 @@ init -501 screen updater:
 
 
             if u.state in (u.ERROR, u.UPDATE_NOT_AVAILABLE, u.DONE, u.DONE_NO_RESTART, u.CANCELLED):
-                textbutton _("Quit") action Function(renpy.quit, relaunch=False)
-                textbutton _("Restart") action [Function(me.__del__), Function(renpy.quit, relaunch=True)]
+                textbutton _("Вийти") action Function(renpy.quit, relaunch=False)
+                textbutton _("Перезапустити") action [Function(me.__del__), Function(renpy.quit, relaunch=True)]
 
             else:
                 if u.can_proceed:
-                    textbutton _("Proceed") action Function(u.proceed)
+                    textbutton _("Продовжити") action Function(u.proceed)
 
                 if u.can_cancel:
-                    textbutton _("Cancel") action Return()
+                    textbutton _("Скасувати") action Return()
 
 
     timer 1.0 action Function(renpy.restart_interaction) repeat True
@@ -2478,7 +2478,7 @@ init -501 screen skip_indicator():
         has hbox:
             spacing 6
 
-        text _("Skipping")
+        text _("Пропуск")
 
         text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
         text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
@@ -2730,7 +2730,7 @@ init -501 screen twopane_scrollable_menu(prev_items, main_items, left_area, left
 
                 null height 20
 
-                textbutton _("Nevermind."):
+                textbutton _("Неважливо."):
                     style "scrollable_menu_button"
                     xsize right_area[0] - left_area[0] + right_area[2]
                     action [Return(False), Function(store.prev_adj.change, 0)]
@@ -2784,10 +2784,10 @@ init -501 screen twopane_scrollable_menu(prev_items, main_items, left_area, left
                     null height 20
 
                     if cat_length == 0:
-                        textbutton _("Nevermind.") action [Return(False), Function(store.prev_adj.change, 0)]
+                        textbutton _("Неважливо.") action [Return(False), Function(store.prev_adj.change, 0)]
 
                     elif cat_length > 1:
-                        textbutton _("Go Back") action [Return(-1), Function(store.prev_adj.change, 0)]
+                        textbutton _("Назад") action [Return(-1), Function(store.prev_adj.change, 0)]
 
 
         if main_items:
@@ -2822,7 +2822,7 @@ init -501 screen twopane_scrollable_menu(prev_items, main_items, left_area, left
 
                     null height 20
 
-                    textbutton _("Nevermind.") action [Return(False), Function(store.prev_adj.change, 0)]
+                    textbutton _("Неважливо.") action [Return(False), Function(store.prev_adj.change, 0)]
 
 
 
@@ -2852,7 +2852,7 @@ init -501 screen twopane_scrollable_menu(prev_items, main_items, left_area, left
                 changed store.mas_ui.twopane_menu_search_callback
 
         if flt_evs is None:
-            text "Search for a conversation...":
+            text "Пошук розмови...":
                 text_align 0.0
                 layout "nobreak"
                 color "#EEEEEEB2"
@@ -2995,7 +2995,7 @@ init -501 screen mas_gen_scrollable_menu(items, display_area, scroll_align, *arg
 
 
 
-init -501 screen mas_check_scrollable_menu(items, display_area, scroll_align, selected_button_prompt="Done", default_button_prompt="Nevermind", return_all=False
+init -501 screen mas_check_scrollable_menu(items, display_area, scroll_align, selected_button_prompt="Готово", default_button_prompt="Неважливо", return_all=False
 ):
 
 
@@ -3086,7 +3086,7 @@ init -501 screen mas_generic_restart:
 
 
 
-        label _("Please restart Monika After Story."):
+        label _("Будь ласка, перезапусти Monika After Story."):
             style "confirm_prompt"
             xalign 0.5
 
@@ -3126,7 +3126,7 @@ init -1 style chibika_note_text:
 init -501 screen submods() tag menu:
 
 
-    use game_menu(("Submods")):
+    use game_menu(("Сабмоди")):
 
         default tooltip = Tooltip("")
 
@@ -3182,7 +3182,7 @@ init -501 screen mas_apikeys() tag menu:
     use game_menu(_("API Keys"), scroll="viewport"):
 
         if not store.mas_api_keys.has_features():
-            text _("No API keys accepted"):
+            text _("API-ключі не приймаються"):
                 style "main_menu_version"
 
         else:
@@ -3191,7 +3191,7 @@ init -501 screen mas_apikeys() tag menu:
                 spacing 30
 
                 if store.mas_can_import.certifi():
-                    textbutton _("Update Certificate"):
+                    textbutton _("Оновити сертифікат"):
                         style "mas_button_simple"
                         action Function(store.mas_api_keys.screen_update_cert)
 
@@ -3218,12 +3218,12 @@ init -501 screen mas_apikeys() tag menu:
                                 spacing 10
 
                             if feature_data[2]:
-                                textbutton _("Clear"):
+                                textbutton _("Очистити"):
                                     style "mas_button_simple"
                                     yalign 0.5
                                     action Function(store.mas_api_keys.screen_clear, feature_data[1])
                             else:
-                                textbutton _("Paste"):
+                                textbutton _("Вставити"):
                                     style "mas_button_simple"
                                     yalign 0.5
                                     action Function(store.mas_api_keys.screen_paste, feature_data[1])

@@ -21,4 +21,3 @@ init -10 python:
 
 python early:
     pass
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

@@ -73,8 +73,8 @@ init:
                 self.paddle = Image("mod_assets/games/pong/pong.png")
                 self.ball = Image("mod_assets/games/pong/pong_ball.png")
                 self.player = Text(_("[player]"), size=36)
-                self.monika = Text(_("Monika"), size=36)
-                self.ctb = Text(_("Click to Begin!"), size=36)
+                self.monika = Text(_("Моніка"), size=36)
+                self.ctb = Text(_("Натисніть, щоб почати!"), size=36)
                 
                 
                 self.playsounds = True
@@ -478,14 +478,14 @@ label game_pong:
 
     if played_pong_this_session:
         if mas_pong_taking_break:
-            m 1eua "Ready to try again?"
-            m 2tfb "Give me your best, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
+            m 1eua "Готовий(а) спробувати ще раз?"
+            m 2tfb "Викладися на повну, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
 
 
             $ mas_pong_taking_break = False
         else:
-            m 1hua "You want to play pong again?"
-            m 3eub "I'm ready when you are~"
+            m 1hua "Хочеш знову зіграти в понг?"
+            m 3eub "Я готова, щойно ти будеш готовий(а)~"
     else:
         $ played_pong_this_session = True
 
@@ -557,11 +557,11 @@ label demo_minigame_pong:
 
     $ mas_gainAffection(modifier=0.5)
 
-    m 3eua "Would you like to play again?{nw}"
+    m 3eua "Хочеш зіграти ще раз?{nw}"
     $ _history_list.pop()
     menu:
-        m "Would you like to play again?{fast}"
-        "Yes.":
+        m "Хочеш зіграти ще раз?{fast}"
+        "Так.":
 
             $ pong_ev = mas_getEV("mas_pong")
             if pong_ev:
@@ -569,7 +569,7 @@ label demo_minigame_pong:
                 $ pong_ev.shown_count += 1
 
             jump demo_minigame_pong
-        "No.":
+        "Ні.":
 
             if winner == "monika":
                 if renpy.seen_label(store.mas_pong.DLG_WINNER_END):
@@ -616,16 +616,16 @@ label mas_pong_dlg_winner:
 
 
     if monika_asks_to_go_easy and ball_paddle_bounces == 1:
-        m 1rksdlb "Ahaha..."
-        m 1hksdla "I know I asked you to go easy on me, but this isn't what I had in mind..."
-        m 3eka "I do appreciate the gesture though~"
+        m 1rksdlb "Ахаха..."
+        m 1hksdla "Я знаю, що просила тебе піддатися, але мала на увазі зовсім не це..."
+        m 3eka "Але я все одно ціную цей жест~"
         $ monika_asks_to_go_easy = False
 
 
     elif monika_asks_to_go_easy and ball_paddle_bounces <= 9:
-        m 1hub "Yay, I won!"
+        m 1hub "Ура, я перемогла!"
         show monika 5ekbfa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5ekbfa "Thanks, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]. I appreciate it~"
+        m 5ekbfa "Дякую, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]. Я це ціную~"
         $ monika_asks_to_go_easy = False
 
 
@@ -634,52 +634,52 @@ label mas_pong_dlg_winner:
 
 
         if instant_loss_streak_counter == 1:
-            m 2rksdlb "Ahaha, that's unfortunate..."
+            m 2rksdlb "Ахаха, яка прикрість..."
 
 
         elif instant_loss_streak_counter == 2:
-            m 2rksdlc "[player],{w=0.1} you missed again..."
+            m 2rksdlc "[player],{w=0.1} ти знову промахнувся(лася)..."
 
 
         elif instant_loss_streak_counter == 3:
             m 2tfd "[player]!"
 
             if persistent._mas_pm_ever_let_monika_win_on_purpose:
-                $ menu_response = _("Are you letting me win on purpose again?")
+                $ menu_response = _("Ти знову навмисно піддаєшся мені?")
             else:
-                $ menu_response = _("Are you letting me win on purpose?")
+                $ menu_response = _("Ти навмисно піддаєшся мені?")
 
             m 2rkc "[menu_response]"
             $ _history_list.pop()
             menu:
                 m "[menu_response]{fast}"
-                "...Maybe.":
+                "...Можливо.":
 
-                    m 1hua "Ehehe!~"
-                    m 1eka "Thank you, [player]~"
+                    m 1hua "Ехехе!~"
+                    m 1eka "Дякую, [player]~"
                     show monika 5eka zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5eka "But you know,{w=0.1} I don't mind losing to you every now and then."
+                    m 5eka "Але знаєш,{w=0.1} я зовсім не проти інколи тобі програти."
 
                     if persistent._mas_pm_ever_let_monika_win_on_purpose:
-                        m 5eua "I like to see you win just as much as you like to see me win~"
+                        m 5eua "Мені так само приємно бачити твою перемогу, як і тобі мою~"
 
                     $ player_lets_monika_win_on_purpose = True
                     $ persistent._mas_pm_ever_let_monika_win_on_purpose = True
-                "No.":
+                "Ні.":
 
                     if persistent._mas_pm_ever_let_monika_win_on_purpose:
                         show monika 1ttu
-                        m "Are you {i}sure?{/i}{nw}"
+                        m "Ти {i}впевнений(а)?{/i}{nw}"
                         $ _history_list.pop()
                         menu:
-                            m "Are you {i}sure?{/i}{fast}"
-                            "Yes":
+                            m "Ти {i}впевнений(а)?{/i}{fast}"
+                            "Так":
 
                                 call mas_pong_dlg_sorry_assuming
-                            "No":
+                            "Ні":
 
                                 m 1rfu "[player]!"
-                                m 2hksdlb "Stop teasing me!"
+                                m 2hksdlb "Припини мене дражнити!"
                                 $ player_lets_monika_win_on_purpose = True
                                 $ lose_on_purpose = True
                     else:
@@ -689,105 +689,105 @@ label mas_pong_dlg_winner:
 
 
             if player_lets_monika_win_on_purpose:
-                m 2tku "Aren't you getting tired of letting me win, [player]?"
+                m 2tku "Тобі ще не набридло піддаватися мені, [player]?"
             else:
                 m 1rsc "..."
 
 
                 if random.randint(1,3) == 1:
-                    m 1eka "Come on, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
-                    m 1hub "You can do it, I believe in you!"
+                    m 1eka "Ну ж бо, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
+                    m 1hub "Ти зможеш, я в тебе вірю!"
 
 
     elif instant_loss_streak_counter_before >= 3 and player_lets_monika_win_on_purpose:
-        m 3hub "Nice try [player],{w=0.1} {nw}"
-        extend 3tsu "but I can win by myself!"
-        m 3hub "Ahaha!"
+        m 3hub "Гарна спроба, [player],{w=0.1} {nw}"
+        extend 3tsu "але я можу перемогти й сама!"
+        m 3hub "Ахаха!"
 
 
     elif powerup_value_this_game == PONG_DIFFICULTY_POWERUP:
-        m 1hua "Ehehe~"
+        m 1hua "Ехехе~"
 
         if persistent._mas_pong_difficulty_change_next_game_date == datetime.date.today():
-            m 2tsb "Didn't I tell you I would win this time?"
+            m 2tsb "Хіба я не казала, що цього разу переможу?"
         else:
             $ p_nickname = mas_get_player_nickname(regex_replace_with_nullstr='my ')
-            m 2ttu "Remember, [p_nickname]?{w=0.1} {nw}"
-            extend 2tfb "I told you I'd win our next match."
+            m 2ttu "Пам'ятаєш, [p_nickname]?{w=0.1} {nw}"
+            extend 2tfb "Я ж казала, що виграю наш наступний матч."
 
 
     elif powerup_value_this_game == PONG_DIFFICULTY_POWERDOWN:
-        m 1rksdla "Ah..."
-        m 3hksdlb "Try again, [player]!"
+        m 1rksdla "Ах..."
+        m 3hksdlb "Спробуй ще раз, [player]!"
 
         $ persistent._mas_pong_difficulty_change_next_game = PONG_PONG_DIFFICULTY_POWERDOWNBIG
 
 
     elif powerup_value_this_game == PONG_PONG_DIFFICULTY_POWERDOWNBIG:
-        m 2rksdlb "Ahaha..."
-        m 2eksdla "I really hoped you'd win this game."
-        m 2hksdlb "Sorry about that, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
+        m 2rksdlb "Ахаха..."
+        m 2eksdla "Я справді сподівалася, що ти виграєш цю гру."
+        m 2hksdlb "Вибач за це, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
 
 
     elif loss_streak_counter >= 3 and loss_streak_counter % 5 == 3:
-        m 2eka "Come on, [player], I know you can beat me..."
-        m 3hub "Keep trying!"
+        m 2eka "Ну ж бо, [player], я знаю, що ти можеш мене перемогти..."
+        m 3hub "Не здавайся!"
 
 
     elif loss_streak_counter >= 5 and loss_streak_counter % 5 == 0:
-        m 1eua "I hope you're having fun, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
-        m 1eka "I wouldn't want you to get upset over a game, after all."
-        m 1hua "We can always take a break and play again later if you want."
+        m 1eua "Сподіваюся, тобі весело, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
+        m 1eka "Зрештою, я б не хотіла, щоб ти засмучувався(лася) через гру."
+        m 1hua "Ми завжди можемо зробити перерву й зіграти пізніше, якщо захочеш."
 
 
     elif win_streak_counter_before >= 3:
         $ p_nickname = mas_get_player_nickname(regex_replace_with_nullstr='my ')
-        m 1hub "Ahaha!"
-        m 2tfu "Sorry [p_nickname],{w=0.1} {nw}"
-        extend 2tub "but it looks like your luck's run out."
-        m 2hub "Now it's my time to shine~"
+        m 1hub "Ахаха!"
+        m 2tfu "Вибач, [p_nickname],{w=0.1} {nw}"
+        extend 2tub "але, схоже, твоя удача закінчилася."
+        m 2hub "Тепер мій час сяяти~"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_AFTER_PLAYER_WON_MIN_THREE_TIMES
 
 
     elif pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_AFTER_PLAYER_WON_MIN_THREE_TIMES:
-        m 1hua "Ehehe!"
-        m 1tub "Keep up, [player]!{w=0.3} {nw}"
-        extend 2tfu "It looks like your streak is over!"
+        m 1hua "Ехехе!"
+        m 1tub "Не відставай, [player]!{w=0.3} {nw}"
+        extend 2tfu "Схоже, твоїй серії перемог настав кінець!"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_SECOND_WIN_AFTER_PLAYER_WON_MIN_THREE_TIMES
 
 
     elif ball_paddle_bounces > 9 and ball_paddle_bounces > pong_difficulty_before * 0.5:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_LONG_GAME:
-            m 3eub "Playing against you is really tough, [player]."
-            m 1hub "Keep it up and you'll beat me, I'm sure of it!"
+            m 3eub "Грати проти тебе справді непросто, [player]."
+            m 1hub "Так тримати — і ти мене переможеш, я в цьому впевнена!"
         else:
-            m 3hub "Well played, [player], you're really good!"
-            m 1tfu "But so am I,{w=0.1} {nw}"
-            extend 1hub "ahaha!"
+            m 3hub "Чудова гра, [player], ти справді молодець!"
+            m 1tfu "Але я теж,{w=0.1} {nw}"
+            extend 1hub "ахаха!"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_LONG_GAME
 
 
     elif ball_paddle_bounces <= 3:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_SHORT_GAME:
-            m 3hub "Another quick win for me~"
+            m 3hub "Ще одна швидка перемога для мене~"
         else:
-            m 4huu "Ehehe,{w=0.1} {nw}"
-            extend 4hub "I got you with that one!"
+            m 4huu "Ехехе,{w=0.1} {nw}"
+            extend 4hub "тут я тебе підловила!"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_SHORT_GAME
 
 
     elif pong_angle_last_shot >= 0.9 or pong_angle_last_shot <= -0.9:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_TRICKSHOT:
-            m 2eksdld "Ah...{w=0.3}{nw}"
-            extend 2rksdlc "it happened again."
-            m 1hksdlb "Sorry about that, [player]!"
+            m 2eksdld "Ах...{w=0.3}{nw}"
+            extend 2rksdlc "це знову сталося."
+            m 1hksdlb "Вибач за це, [player]!"
         else:
-            m 2rksdlb "Sorry, [player]!"
-            m 3hksdlb "I didn't mean for it to bounce around that much..."
+            m 2rksdlb "Вибач, [player]!"
+            m 3hksdlb "Я не хотіла, щоб м'ячик так сильно відскакував..."
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_TRICKSHOT
     else:
@@ -796,62 +796,62 @@ label mas_pong_dlg_winner:
 
         if pong_difficulty_before <= 5:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_EASY_GAME:
-                m 1eub "You can do it, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
-                m 3hub "I believe in you~"
+                m 1eub "Ти зможеш, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
+                m 3hub "Я в тебе вірю~"
             else:
-                m 2duu "Concentrate, [player]."
-                m 3hub "Keep trying, I know you'll beat me soon!"
+                m 2duu "Зосередься, [player]."
+                m 3hub "Не здавайся, я знаю, що скоро ти мене переможеш!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_EASY_GAME
 
 
         elif pong_difficulty_before <= 10:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_MEDIUM_GAME:
-                m 1hub "I win another round~"
+                m 1hub "Я виграла ще один раунд~"
             else:
                 if loss_streak_counter > 1:
-                    m 3hub "Looks like I won again~"
+                    m 3hub "Схоже, я знову виграла~"
                 else:
-                    m 3hua "Looks like I won~"
+                    m 3hua "Схоже, я виграла~"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_MEDIUM_GAME
 
 
         elif pong_difficulty_before <= 15:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_HARD_GAME:
-                m 1hub "Ahaha!"
-                m 2tsb "Am I playing too well for you?"
-                m 1tsu "I'm just kidding, [player]."
-                m 3hub "You're pretty good!"
+                m 1hub "Ахаха!"
+                m 2tsb "Я граю занадто добре для тебе?"
+                m 1tsu "Я просто жартую, [player]."
+                m 3hub "Ти досить вправний(а)!"
             else:
                 if loss_streak_counter > 1:
-                    m 1hub "I win again~"
+                    m 1hub "Я знову перемогла~"
                 else:
-                    m 1huu "I win~"
+                    m 1huu "Я перемогла~"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_HARD_GAME
 
 
         elif pong_difficulty_before <= 20:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_EXPERT_GAME:
-                m 2tub "It feels good to win!"
-                m 2hub "Don't worry, I'm sure you'll win again soon~"
+                m 2tub "Як же приємно перемагати!"
+                m 2hub "Не хвилюйся, я впевнена, що ти скоро знову виграєш~"
             else:
                 if loss_streak_counter > 1:
-                    m 2eub "I win another round!"
+                    m 2eub "Я виграю ще один раунд!"
                 else:
-                    m 2eub "I win this round!"
+                    m 2eub "Цей раунд за мною!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_EXPERT_GAME
         else:
 
 
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_WIN_EXTREME_GAME:
-                m 2duu "Not bad, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
-                m 4eua "I gave it everything I had, so don't feel too bad for losing from time to time."
+                m 2duu "Непогано, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
+                m 4eua "Я виклалася на повну, тож не надто переймайся через поразки час від часу."
             else:
-                m 2hub "This time, the win is mine!"
-                m 2efu "Keep up, [player]!"
+                m 2hub "Цього разу перемога за мною!"
+                m 2efu "Не відставай, [player]!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_WIN_EXTREME_GAME
 
@@ -860,21 +860,21 @@ label mas_pong_dlg_winner:
 
 
 label mas_pong_dlg_sorry_assuming:
-    m 3eka "Alright."
-    m 2ekc "I'm sorry for assuming..."
+    m 3eka "Гаразд."
+    m 2ekc "Вибач, що так подумала..."
 
 
     $ player_lets_monika_win_on_purpose = False
 
-    m 3eka "Would you like to take a break, [player]?{nw}"
+    m 3eka "Хочеш зробити перерву, [player]?{nw}"
     $ _history_list.pop()
     menu:
-        m "Would you like to take a break, [player]?{fast}"
-        "Okay.":
+        m "Хочеш зробити перерву, [player]?{fast}"
+        "Гаразд.":
 
-            m 1eka "Alright, [player].{w=0.3} {nw}"
-            extend 1hua "I had fun, thanks for playing Pong with me!"
-            m 1eua "Let me know when you're ready to play again."
+            m 1eka "Добре, [player].{w=0.3} {nw}"
+            extend 1hua "Мені було весело, дякую, що пограв(ла) зі мною в понг!"
+            m 1eua "Дай мені знати, коли будеш готовий(а) зіграти знову."
 
 
             $ mas_pong_taking_break = True
@@ -882,10 +882,10 @@ label mas_pong_dlg_sorry_assuming:
 
             show monika idle with dissolve_monika
             jump ch30_loop
-        "No.":
+        "Ні.":
 
-            m 1eka "Alright, [player]. If you're sure."
-            m 1hub "Keep going, you'll beat me soon!"
+            m 1eka "Гаразд, [player]. Якщо ти впевнений(а)."
+            m 1hub "Продовжуй, ти скоро мене переможеш!"
     return
 
 
@@ -899,108 +899,108 @@ label mas_pong_dlg_loser:
 
 
     if lose_on_purpose:
-        m 1hub "Ahaha!"
-        m 1kua "Now we're even, [player]!"
+        m 1hub "Ахаха!"
+        m 1kua "Тепер ми квити, [player]!"
         $ lose_on_purpose = False
 
 
     elif ball_paddle_bounces == 0:
-        m 1rksdlb "Ahaha..."
+        m 1rksdlb "Ахаха..."
 
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_WITHOUT_HITTING_BALL:
-            m "Maybe I should try a bit harder..."
+            m "Мабуть, мені варто старатися трохи більше..."
         else:
-            m "I guess I was a bit too slow there..."
+            m "Схоже, цього разу я була занадто повільною..."
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_WITHOUT_HITTING_BALL
 
 
     elif instant_loss_streak_counter_before >= 3 and persistent._mas_pm_ever_let_monika_win_on_purpose:
-        m 2tsu "Playing serious now, are we?~"
-        m 2tfu "Let's find out how good you really are, [player]!"
+        m 2tsu "Тепер граємо всерйоз, так?~"
+        m 2tfu "Подивимося, наскільки ти вправний(а) насправді, [player]!"
 
 
     elif loss_streak_counter_before >= 3:
-        m 4eub "Congrats, [player]!{w=0.3} {nw}"
-        extend 2hub "I knew you would win a game after enough practice!"
-        m 4eua "Remember, if you train long enough I'm sure you can reach everything you aim for!"
+        m 4eub "Вітаю, [player]!{w=0.3} {nw}"
+        extend 2hub "Я знала, що після достатньої практики ти виграєш!"
+        m 4eua "Пам'ятай: якщо тренуватися достатньо довго, я впевнена, ти зможеш досягти всього, до чого прагнеш!"
 
 
     elif powerup_value_this_game == PONG_DIFFICULTY_POWERUP:
-        m 2wuo "Wow...{w=0.3}{nw}"
-        extend 7wuo "I was really trying that time!"
-        m 3hub "Way to go, [player]!"
+        m 2wuo "Ого...{w=0.3}{nw}"
+        extend 7wuo "Цього разу я справді старалася!"
+        m 3hub "Так тримати, [player]!"
 
 
     elif powerup_value_this_game == PONG_DIFFICULTY_POWERDOWN:
-        m 1hua "Ehehe!"
-        m 2hub "Good job, [player]!"
+        m 1hua "Ехехе!"
+        m 2hub "Гарна робота, [player]!"
 
 
     elif powerup_value_this_game == PONG_PONG_DIFFICULTY_POWERDOWNBIG:
-        m 1hua "I'm glad you won this time, [player]."
+        m 1hua "Я рада, що цього разу ти виграв(ла), [player]."
 
 
     elif pong_angle_last_shot >= 0.9 or pong_angle_last_shot <= -0.9:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_TRICKSHOT:
             m 2wuo "[player]!"
-            m 2hksdlb "There's no way I could've hit that!"
+            m 2hksdlb "Я ніяк не могла таке відбити!"
         else:
-            m 2wuo "Wow, that was a great shot!"
+            m 2wuo "Ого, це був чудовий удар!"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_TRICKSHOT
 
 
     elif win_streak_counter == 3:
-        m 2wuo "Wow, [player]..."
-        m 2wud "You've won three times in a row already..."
+        m 2wuo "Ого, [player]..."
+        m 2wud "Ти виграв(ла) вже тричі поспіль..."
 
 
         if pong_difficulty_before <= 5:
-            m 2tsu "Maybe it's time I pick up the pace~"
+            m 2tsu "Мабуть, мені час прискорити темп~"
 
 
         elif pong_difficulty_before <= 10:
-            m 4hua "You're pretty good!"
+            m 4hua "Ти досить вправний(а)!"
 
 
         elif pong_difficulty_before <= 15:
-            m 3hub "Well played!"
+            m 3hub "Чудова гра!"
 
 
         elif pong_difficulty_before <= 20:
-            m 4wuo "That was amazing!"
+            m 4wuo "Це було неймовірно!"
         else:
 
 
-            m 2hub "That was legendary!"
+            m 2hub "Це було легендарно!"
 
 
     elif win_streak_counter == 5:
         m 2wud "[mas_get_player_nickname(capitalize=True, regex_replace_with_nullstr='my ')]..."
-        m 2tsu "Have you been practicing?"
-        m 3hksdlb "I don't know what happened, but I don't stand a chance against you!"
-        m 1eka "Could you go a little bit easier on me please?{w=0.3} {nw}"
-        extend 3hub "I would really appreciate it~"
+        m 2tsu "Ти тренувався(лася)?"
+        m 3hksdlb "Не знаю, що сталося, але в мене проти тебе жодного шансу!"
+        m 1eka "Можеш трохи піддатися мені, будь ласка?{w=0.3} {nw}"
+        extend 3hub "Я була б тобі дуже вдячна~"
         $ monika_asks_to_go_easy = True
 
 
     elif ball_paddle_bounces > 10 and ball_paddle_bounces > pong_difficulty_before * 0.5:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_LONG_GAME:
-            m 2wuo "Wow,{w=0.1} I can't keep up!"
+            m 2wuo "Ого,{w=0.1} я за тобою не встигаю!"
         else:
-            m 2hub "Amazing, [player]!"
-            m 4eub "You're really good!"
+            m 2hub "Неймовірно, [player]!"
+            m 4eub "Ти справді молодець!"
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_LONG_GAME
 
 
     elif ball_paddle_bounces <= 2:
         if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_SHORT_GAME:
-            m 2hksdlb "Ahaha..."
-            m 3eksdla "I guess I should try a little harder..."
+            m 2hksdlb "Ахаха..."
+            m 3eksdla "Мабуть, мені варто старатися трохи більше..."
         else:
-            m 1rusdlb "I didn't expect to lose this quickly."
+            m 1rusdlb "Я не очікувала програти так швидко."
 
         $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_SHORT_GAME
     else:
@@ -1009,63 +1009,63 @@ label mas_pong_dlg_loser:
 
         if pong_difficulty_before <= 5:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_EASY_GAME:
-                m 4eub "You win this round as well."
+                m 4eub "Цей раунд теж за тобою."
             else:
                 if win_streak_counter > 1:
-                    m 1hub "You won again!"
+                    m 1hub "Ти знову виграв(ла)!"
                 else:
-                    m 1hua "You won!"
+                    m 1hua "Ти виграв(ла)!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_EASY_GAME
 
 
         elif pong_difficulty_before <= 10:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_MEDIUM_GAME:
-                m 1eua "It's nice seeing you win, [player]."
-                m 1hub "Keep it up~"
+                m 1eua "Приємно бачити твою перемогу, [player]."
+                m 1hub "Так тримати~"
             else:
                 if win_streak_counter > 1:
-                    m 1hub "You won again! {w=0.2}Well done~"
+                    m 1hub "Ти знову виграв(ла)! {w=0.2}Молодець~"
                 else:
-                    m 1eua "You won! {w=0.2}Not bad."
+                    m 1eua "Ти виграв(ла)! {w=0.2}Непогано."
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_MEDIUM_GAME
 
 
         elif pong_difficulty_before <= 15:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_HARD_GAME:
-                m 4hub "Another win for you!"
-                m 4eua "Great job, [player]."
+                m 4hub "Ще одна перемога за тобою!"
+                m 4eua "Чудова робота, [player]."
             else:
                 if win_streak_counter > 1:
-                    m 2hub "You won again! {w=0.2}Congrats!"
+                    m 2hub "Ти знову виграв(ла)! {w=0.2}Вітаю!"
                 else:
-                    m 2hua "You won! {w=0.2}Congratulations!"
+                    m 2hua "Ти виграв(ла)! {w=0.2}Вітаю!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_HARD_GAME
 
 
         elif pong_difficulty_before <= 20:
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_EXPERT_GAME:
-                m 2wuo "Wow,{w=0.1} I'm really trying...{w=0.3}you're unstoppable!"
-                m 2tfu "But I'm sure I'll beat you sooner or later, [player]."
-                m 3hub "Ahaha!"
+                m 2wuo "Ого,{w=0.1} я справді стараюся...{w=0.3}тебе не зупинити!"
+                m 2tfu "Але я впевнена, що рано чи пізно переможу тебе, [player]."
+                m 3hub "Ахаха!"
             else:
                 if win_streak_counter > 1:
-                    m 4hub "You won again! {w=0.2}Nice work!"
+                    m 4hub "Ти знову виграв(ла)! {w=0.2}Чудова робота!"
                 else:
-                    m 4hub "You won! {w=0.2}Impressive!"
+                    m 4hub "Ти виграв(ла)! {w=0.2}Вражає!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_EXPERT_GAME
         else:
 
 
             if pong_monika_last_response_id == PONG_MONIKA_RESPONSE_LOSE_EXTREME_GAME:
-                m 3eua "You're really good, [player]."
-                m 1hub "I love playing Pong with you!"
+                m 3eua "Ти граєш просто чудово, [player]."
+                m 1hub "Мені так подобається грати з тобою в понг!"
             else:
-                m 1tsu "This is intense!"
-                m 1hub "Keep at it, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
+                m 1tsu "Оце напруга!"
+                m 1hub "Не збавляй обертів, [mas_get_player_nickname(regex_replace_with_nullstr='my ')]!"
 
             $ pong_monika_last_response_id = PONG_MONIKA_RESPONSE_LOSE_EXTREME_GAME
     return
@@ -1073,8 +1073,8 @@ label mas_pong_dlg_loser:
 
 
 label mas_pong_dlg_loser_fast:
-    m 1eka "Alright, [player]."
-    m 3tfu "But I'll beat you next time."
+    m 1eka "Гаразд, [player]."
+    m 3tfu "Але наступного разу я тебе переможу."
 
     $ persistent._mas_pong_difficulty_change_next_game = PONG_DIFFICULTY_POWERUP;
     $ persistent._mas_pong_difficulty_change_next_game_date = datetime.date.today()
@@ -1082,25 +1082,24 @@ label mas_pong_dlg_loser_fast:
 
 
 label mas_pong_dlg_winner_fast:
-    m 1eka "Alright, [player]. Thanks for playing Pong with me."
-    m 1hua "I had a lot of fun! Let's play again sometime soon, okay?"
+    m 1eka "Гаразд, [player]. Дякую, що пограв(ла) зі мною в понг."
+    m 1hua "Мені було дуже весело! Зіграймо знову якось найближчим часом, гаразд?"
 
     $ persistent._mas_pong_difficulty_change_next_game = PONG_DIFFICULTY_POWERDOWN;
     return
 
 
 label mas_pong_dlg_loser_end:
-    m 1wuo "Wow, I was really trying that time."
-    m 1eua "You must have really been practicing to get so good."
-    m 2tuu "I guess you wanted to impress me, [player]."
-    m 1hua "You're so sweet~"
+    m 1wuo "Ого, цього разу я справді старалася."
+    m 1eua "Ти, мабуть, справді багато тренувався(лася), щоб досягти такої майстерності."
+    m 2tuu "Гадаю, ти хотів(ла) мене вразити, [player]."
+    m 1hua "Ти такий(а) милий(а)~"
     return
 
 
 label mas_pong_dlg_winner_end:
-    m 4tku "I can't really get excited for a game this simple..."
-    m 1eua "But at least it's still fun to play."
-    m 1ekbsa "Especially with you, [player]."
-    m 1hubfa "Ehehe~"
+    m 4tku "Мене складно по-справжньому захопити такою простою грою..."
+    m 1eua "Але принаймні в неї все одно весело грати."
+    m 1ekbsa "Особливо з тобою, [player]."
+    m 1hubfa "Ехехе~"
     return
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
