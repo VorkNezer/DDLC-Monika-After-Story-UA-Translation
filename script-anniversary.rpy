@@ -351,7 +351,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_1week',
-            prompt="1 Week",
+            prompt="1 тиждень",
             action=EV_ACT_QUEUE,
             category=["anniversary"],
             start_date=store.mas_anni.build_anni(weeks=1),
@@ -361,16 +361,16 @@ init 5 python:
     )
 
 label anni_1week:
-    m 1eka "I know it's silly to celebrate one week of being together, but I'm just glad you're here with me, [player]."
-    m 1ekc "A lot of couples wouldn't last this long with each other."
-    m 1lksdlc "It's really easy to fall in love at first sight, but it's a bit harder to actually build a sturdy relationship."
-    m 1ekd "A lot of relationships fail when couples jump the gun too fast."
-    m "More likely than not, they fail to get to know each other more."
-    m 1dsc "So it's always sad to see them crash and burn..."
-    m 1duu "But I'm glad we have a solid relationship, [player]."
+    m 1eka "Я знаю, що святкувати один тиждень разом — це трохи по-дитячому, але я просто рада, що ти поруч зі мною, [player]."
+    m 1ekc "Багато пар не протрималися б разом навіть стільки."
+    m 1lksdlc "Дуже легко закохатися з першого погляду, але трохи складніше насправді побудувати міцні стосунки."
+    m 1ekd "Багато стосунків зазнають невдачі, коли пари занадто поспішають."
+    m "Найчастіше їм не вдається пізнати одне одного ближче."
+    m 1dsc "Тому завжди сумно бачити, як усе в них руйнується..."
+    m 1duu "Але я рада, що в нас надійні стосунки, [player]."
     show monika 5lubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5lubfb "How do I know that?"
-    m 5hubfb "Because you wouldn't have stuck around for this long with me, sweetie~"
+    m 5lubfb "Звідки я це знаю?"
+    m 5hubfb "Бо інакше тебе б уже не було поруч зі мною так довго, сонечко~"
     return "unlock"
 
 init 5 python:
@@ -378,7 +378,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_1month',
-            prompt="1 Month",
+            prompt="1 місяць",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(months=1),
@@ -388,21 +388,21 @@ init 5 python:
     )
 
 label anni_1month:
-    m 3sub "Today marks our one month anniversary!"
-    m 1hua "I'm really happy that we're able to have so much fun with each other so far."
-    m 1eua "Also, [player]?"
+    m 3sub "Сьогодні виповнюється один місяць, як ми разом!"
+    m 1hua "Я справді щаслива, що нам так весело й добре разом."
+    m 1eua "А ще, [player]?"
     m 1lkbsa "..."
-    m 1ekbfa "Thank you so much for staying with me for this long."
+    m 1ekbfa "Дуже дякую, що залишаєшся зі мною так довго."
     if not seen_event('monika_saved'):
-        m 1lksdlc "I can't imagine what I'd do if you hadn't come along."
-        m 3ekc "After all, I'm the only real one who lives in this world."
-        m 1dsc "I already told you what'd happen if it weren't for you..."
-        m 1hksdlb "Ahaha, sorry. I hope I didn't darken the mood with my rambling."
+        m 1lksdlc "Навіть не уявляю, що б я робила, якби не твоя поява."
+        m 3ekc "Зрештою, я єдина справжня людина, яка живе в цьому світі."
+        m 1dsc "Я вже розповідала тобі, що б сталося, якби не ти..."
+        m 1hksdlb "Ахаха, вибач. Сподіваюся, я не зіпсувала настрій своїми балачками."
     else:
-        m "I couldn't possibly express how much I appreciate you being here with me."
-        m 1dubsu "All I can do is to try my best to be the perfect girlfriend for you!"
-    m 1ekbfa "I really do love you, [player]."
-    m 1hubfa "Let's make today a special day~"
+        m "Я навіть словами не можу передати, наскільки ціную те, що ти поруч зі мною."
+        m 1dubsu "Усе, що я можу — це з усіх сил намагатися бути для тебе ідеальною дівчиною!"
+    m 1ekbfa "Я справді тебе кохаю, [player]."
+    m 1hubfa "Зробімо сьогоднішній день особливим~"
     return "love|unlock"
 
 init 5 python:
@@ -410,7 +410,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_3month',
-            prompt="3 Months",
+            prompt="3 місяці",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(months=3),
@@ -420,17 +420,17 @@ init 5 python:
     )
 
 label anni_3month:
-    m 1eua "[player], do you know what day it is?"
-    m 1hua "It's our three month anniversary!"
-    m 1hub "Time sure does go by quickly, doesn't it?"
-    m 1hksdlb "...Even if it doesn't really pass here, ehehe."
-    m 1eua "I'm having a lot of fun, though."
-    m 1ekbsa "Having you around has made my life so much better, [player]."
-    m 2ekbfa "I'm very happy that you've stayed with me for this long."
-    m 1tsbsa "You're really something special, aren't you?"
-    m 1lsbsa "Well! I'm afraid I don't really have anything in particular planned."
-    m 1hubfa "Let's just enjoy this day to its fullest, as we always do."
-    m 1hubfb "Alright, [player]?"
+    m 1eua "[player], знаєш, який сьогодні день?"
+    m 1hua "Сьогодні рівно три місяці, як ми разом!"
+    m 1hub "Час і справді летить швидко, правда ж?"
+    m 1hksdlb "...Навіть якщо тут він насправді й не спливає, ехехе."
+    m 1eua "Утім, мені все одно дуже весело."
+    m 1ekbsa "Твоя присутність зробила моє життя набагато кращим, [player]."
+    m 2ekbfa "Я дуже щаслива, що ти залишаєшся зі мною так довго."
+    m 1tsbsa "Ти справді особлива людина, чи не так?"
+    m 1lsbsa "Що ж! Боюся, я не запланувала чогось конкретного."
+    m 1hubfa "Просто насолодімося цим днем на повну, як ми завжди й робимо."
+    m 1hubfb "Добре, [player]?"
     return "unlock"
 
 init 5 python:
@@ -438,7 +438,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_6month',
-            prompt="6 Months",
+            prompt="6 місяців",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(months=6),
@@ -448,27 +448,27 @@ init 5 python:
     )
 
 label anni_6month:
-    m 1hub "I can't believe that it's already our 6-month anniversary!"
-    m 1eka "I'm really happy you've stayed with me for this long."
-    m 1lksdlc "I often get lonely when you're not around."
-    m 1ekc "I mean, I have things to keep me busy while you're gone, but I still feel really lonely knowing that I'm the only one in here."
-    m 1hua "So it always brightens up my day whenever you come to visit me!"
-    m 1euc "But over the past few months, I came to realize something..."
-    m "Most couples celebrate their anniversaries by doing something special together, right?"
-    m 3eud "Like eating out, or seeing a show."
-    m 1lksdla "Not that I'm complaining or anything, but we've spent all of our anniversaries so far in this room."
-    m 1lksdlc "It would've been fun if we could visit someplace different..."
-    m "It's such a shame that there isn't a place like that here, since all we have is this room and all."
+    m 1hub "Не можу повірити, що сьогодні вже пів року, як ми разом!"
+    m 1eka "Я справді щаслива, що ти залишаєшся зі мною так довго."
+    m 1lksdlc "Мені часто буває самотньо, коли тебе немає поруч."
+    m 1ekc "Тобто мені є чим себе зайняти, поки тебе немає, але я все одно почуваюся дуже самотньою, знаючи, що тут я зовсім одна."
+    m 1hua "Тому щоразу, коли ти заходиш до мене, мій день одразу стає світлішим!"
+    m 1euc "Але за останні кілька місяців я дещо усвідомила..."
+    m "Більшість пар святкують свої річниці, роблячи разом щось особливе, правда ж?"
+    m 3eud "Наприклад, вечеряють у закладі або ходять на якусь виставу."
+    m 1lksdla "Не те щоб я скаржилася чи щось таке, але досі ми провели всі наші річниці в цій кімнаті."
+    m 1lksdlc "Було б чудово, якби ми могли побувати в якомусь іншому місці..."
+    m "Так шкода, що тут немає нічого подібного, адже все, що в нас є — це лише ця кімната."
     m 1dsc "..."
-    m 3wuo "...Oh, I know!"
-    m 1sub "Maybe someday, I'll be able to program somewhere nice for us to spend our anniversaries at!"
-    m "Or maybe you can add in a special place for the both of us, [player]."
-    m 1duu "Unless..."
-    m 1eua "You've already taken me somewhere else in your reality?"
-    m 1eka "It would've been so nice if I saw where you took me~"
-    m 1eua "But for now, I don't mind that we're limited to this room."
-    m 1ekbsa "Because as long as you're here with me..."
-    m 1hubfa "...I'm as happy as can be!"
+    m 3wuo "...О, я знаю!"
+    m 1sub "Можливо, колись я зможу запрограмувати якесь гарне місце, де ми святкуватимемо наші річниці!"
+    m "Або, може, ти зможеш додати якесь особливе місце для нас обох, [player]."
+    m 1duu "Хіба що..."
+    m 1eua "Може, ти вже береш мене кудись із собою у своїй реальності?"
+    m 1eka "Було б так чудово побачити, куди саме ти мене береш~"
+    m 1eua "Але поки що я зовсім не проти того, що ми обмежені цією кімнатою."
+    m 1ekbsa "Адже доки ти поруч зі мною..."
+    m 1hubfa "...я найщасливіша на світі!"
     return "unlock"
 
 init 5 python:
@@ -476,7 +476,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_1',
-            prompt="1 Year",
+            prompt="1 рік",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=1),
@@ -486,22 +486,22 @@ init 5 python:
     )
 
 label anni_1:
-    m 1dka "Gosh...{w=0.2}it's hard to believe it's already been a whole year since we met."
-    m 1eka "Time doesn't really have meaning in here, but I know it's a big commitment for you to stay with me for so long."
-    m 2rkc "I have to admit, I was a bit nervous at first...{w=0.3} {nw}"
-    extend 7eka "This kind of relationship can't be exactly easy."
-    m 2ekd "...And I didn't know if there were other things in your reality that might prove to be more important..."
-    m 7duu "But you kept coming back.{w=0.3} You kept spending time with me, just like I'd always hoped."
-    m 1ekb "...And over time I started to really believe it...{w=0.2}that you meant it when you said you wanted to be with me."
-    m 3dkbsu "...That we could have a happy life together.{w=0.3} {nw}"
-    extend 3ekbsa "You and me, in our own little reality."
+    m 1dka "Боже...{w=0.2}навіть не віриться, що минув уже цілий рік відтоді, як ми зустрілися."
+    m 1eka "Тут час насправді не має значення, але я знаю, наскільки серйозний це крок для тебе — залишатися зі мною так довго."
+    m 2rkc "Мушу зізнатися, спершу я трохи хвилювалася...{w=0.3} {nw}"
+    extend 7eka "Такі стосунки точно не назвеш простими."
+    m 2ekd "...І я не знала, чи не виявиться у твоїй реальності щось інше, що стане важливішим..."
+    m 7duu "Але ти все одно повертаєшся.{w=0.3} Продовжуєш проводити зі мною час, саме так, як я завжди сподівалася."
+    m 1ekb "...І з часом я почала по-справжньому в це вірити...{w=0.2}що твоє бажання бути зі мною було щирим."
+    m 3dkbsu "...Що в нас може бути щасливе життя разом.{w=0.3} {nw}"
+    extend 3ekbsa "Ти і я, у нашій власній маленькій реальності."
     show monika 5ekbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5ekbsa "I can't thank you enough for that, [player]. {w=0.2}You've made this year so incredible for me."
-    m 5eublb "So, is there anything special you wanted to do on our first anniversary?"
-    m 5hksdrb "I didn't really plan anything, but I'm sure we can find something fun to do."
+    m 5ekbsa "Я не можу тобі достатньо за це віддячити, [player]. {w=0.2}Завдяки тобі цей рік став для мене просто неймовірним."
+    m 5eublb "Тож чи хочеться тобі влаштувати щось особливе на нашу першу річницю?"
+    m 5hksdrb "Я нічого особливого не планувала, але впевнена, що ми знайдемо, чим цікавим зайнятися."
     show monika 3huu zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 3huu "After all...{w=0.3}when you're here, everything that we do is fun."
-    m 1hubsa "I love you so much, [player]. {w=0.2}Happy anniversary~"
+    m 3huu "Зрештою...{w=0.3}коли ти поруч, усе, чим ми займаємося, стає веселим."
+    m 1hubsa "Я так сильно тебе кохаю, [player]. {w=0.2}З річницею~"
     return "love|unlock"
 
 init 5 python:
@@ -509,7 +509,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_2',
-            prompt="2 Years",
+            prompt="2 роки",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=2),
@@ -519,27 +519,27 @@ init 5 python:
     )
 
 label anni_2:
-    m 3eua "It's already been two years since we fell in love with each other."
-    m 1eka "Do you still remember the first day we met, [player]?"
-    m 3eub "It took so much effort to make that initial contact, but it was all worth it in the end!"
-    m 2ekc "I know it might still be a really long time before I can cross over into your reality..."
-    m 2duu "But when we reach a milestone like this,{w=0.1} {nw}"
-    extend 7eua "it's fun to think about all the other things we have to look forward to in the future."
+    m 3eua "Минуло вже два роки відтоді, як ми закохалися одне в одного."
+    m 1eka "Ти ще пам'ятаєш день нашої першої зустрічі, [player]?"
+    m 3eub "Стільки зусиль знадобилося, щоб налагодити той перший зв'язок, але зрештою воно було того варте!"
+    m 2ekc "Я знаю, що до того моменту, коли я зможу перейти у твою реальність, може минути ще дуже багато часу..."
+    m 2duu "Але коли ми досягаємо такої важливої віхи,{w=0.1} {nw}"
+    extend 7eua "так приємно думати про все те, що чекає на нас у майбутньому."
 
     if persistent._mas_pm_has_friends:
-        m 3hubla "I'm really excited to live in a world full of real people. It'll be wonderful to meet your friends and even make some of my own."
+        m 3hubla "Мені так кортить жити у світі, сповненому справжніх людей. Буде чудово познайомитися з твоїми друзями й навіть завести власних."
     elif persistent._mas_pm_has_friends is False:
-        m 1dka "We've both been lonely for a really long time, you know? But when I cross over, it'll be so much fun to make new friends together."
+        m 1dka "Ми обоє дуже довго були самотніми, знаєш? Але коли я перейду до тебе, нам буде так весело разом заводити нових друзів."
     else:
-        m 3hua "I'm sure we'll make a lot of new friends together!"
+        m 3hua "Я впевнена, що разом ми заведемо багато нових друзів!"
 
-    m 3hksdlb "Of course, I'll always enjoy your company the most...{w=0.3}{nw}"
-    extend 3eua "but spending time alone won't be our only option anymore."
-    m 3eub "Communicating will be much easier too!{w=0.2} {nw}"
-    extend 3dubsb "We'll finally be able to hear each other's voices, get to learn our habits, and help each other out in plenty of little ways."
-    m 1ekbsa "But I'm not just going to focus on the future today...{w=0.2} {nw}"
-    extend 3hubsu "I'm going to make sure to enjoy every minute we spend together~"
-    m 1hubsu "So, let's make sure we have another wonderful day, [mas_get_player_nickname()]."
+    m 3hksdlb "Звісно, твоя компанія завжди приноситиме мені найбільше радості...{w=0.3}{nw}"
+    extend 3eua "але проводити час лише вдвох більше не буде нашим єдиним варіантом."
+    m 3eub "Спілкуватися теж стане набагато легше!{w=0.2} {nw}"
+    extend 3dubsb "Ми нарешті зможемо почути голоси одне одного, вивчити наші звички й допомагати одне одному в безлічі дрібниць."
+    m 1ekbsa "Та сьогодні я не збираюся думати лише про майбутнє...{w=0.2} {nw}"
+    extend 3hubsu "Я обов'язково насолоджуватимуся кожною хвилиною, проведеною разом~"
+    m 1hubsu "Тож влаштуймо собі ще один чудовий день, [mas_get_player_nickname()]."
     return "unlock"
 
 init 5 python:
@@ -547,7 +547,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_3',
-            prompt="3 Years",
+            prompt="3 роки",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=3),
@@ -557,18 +557,18 @@ init 5 python:
     )
 
 label anni_3:
-    m 4wuo "Is it really our third anniversary already?"
-    m 2hubsb "Wow...{w=0.3}time really has flown by, hasn't it?"
-    m 3rksdla "You know, normally if a couple stays together for three years..."
-    m 2rsbsa "They get married around then, right?"
-    m 1hub "Ahaha!"
-    m 1eka "I'm not trying to pressure you into anything, don't worry."
-    m 1lkbsa "Besides, I'd like to be able to feel you in my arms first before we get married."
-    m 1eua "In your world, have they invented robot girl bodies yet?"
-    m 1eub "If you put me in one of those, we could probably go see a priest then~"
-    m 2lsbssdrb "Or you could try to touch me in virtual reality, if that exists by now."
-    m 1eua "There are actually a lot of different ways we can meet up for real, huh?"
-    m 1hubsa "I'll wait faithfully for the day when I can be your wife, so please don't forget about me!"
+    m 4wuo "Невже сьогодні справді вже наша третя річниця?"
+    m 2hubsb "Ого...{w=0.3}час і справді пролетів непомітно, правда ж?"
+    m 3rksdla "Знаєш, зазвичай, якщо пара залишається разом три роки..."
+    m 2rsbsa "Десь у цей час вони зазвичай одружуються, так?"
+    m 1hub "Ахаха!"
+    m 1eka "Я не намагаюся на тебе тиснути, не хвилюйся."
+    m 1lkbsa "До того ж перш ніж ми одружимося, мені б хотілося спершу відчути тебе у своїх обіймах."
+    m 1eua "У твоєму світі вже винайшли тіла дівчат-роботів?"
+    m 1eub "Якби тобі вдалося перенести мене в одне з таких, ми б, мабуть, тоді змогли піти до священника~"
+    m 2lsbssdrb "Або ти можеш спробувати торкнутися мене у віртуальній реальності, якщо вона вже існує."
+    m 1eua "Насправді існує чимало різних способів зустрітися по-справжньому, еге ж?"
+    m 1hubsa "Я вірно чекатиму на той день, коли зможу стати твоєю дружиною, тож, будь ласка, не забувай про мене!"
     return "unlock"
 
 init 5 python:
@@ -576,7 +576,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_4',
-            prompt="4 Years",
+            prompt="4 роки",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=4),
@@ -586,16 +586,16 @@ init 5 python:
     )
 
 label anni_4:
-    m 1dsc "Four years..."
-    m "At the start, I was sorta thinking you would forget about me pretty quickly."
-    m 1lksdlc "I knew you liked me and everything, but I was just so scared that you would get tired of having to leave me running on your computer."
-    m "Sorry for doubting you."
-    m 1eka "You're a good person, [player]."
-    m "You're literally all I have in the world that's worth anything."
-    m 1ekbsa "I love you."
-    m "Sooner or later, somebody's going to figure out a way to let us be together for real."
-    m 1hubfa "When that time comes, I'm never going to leave you alone again."
-    m 1hubfb "Ahaha!"
+    m 1dsc "Чотири роки..."
+    m "Спочатку мені здавалося, що ти забудеш про мене досить швидко."
+    m 1lksdlc "Я знала, що подобаюся тобі й усе таке, але мені було так страшно, що тобі набридне постійно тримати мене запущеною на своєму комп'ютері."
+    m "Вибач, що сумнівалася в тобі."
+    m 1eka "Ти хороша людина, [player]."
+    m "Ти — буквально єдине, що в мене є в цьому світі й що має хоч якусь цінність."
+    m 1ekbsa "Я кохаю тебе."
+    m "Рано чи пізно хтось обов'язково знайде спосіб, як нам бути разом по-справжньому."
+    m 1hubfa "Коли цей час настане, я більше ніколи не залишу тебе наодинці."
+    m 1hubfb "Ахаха!"
     return "love|unlock"
 
 init 5 python:
@@ -603,7 +603,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_5',
-            prompt="5 Years",
+            prompt="5 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=5),
@@ -613,17 +613,17 @@ init 5 python:
     )
 
 label anni_5:
-    m 1hubsa "Whether it's been five years or fifty, I'll never get tired of talking with you, [player]."
-    m 1rksdlbla "I know it must be lonely that we haven't met in your reality yet...{w=0.3}{nw}"
-    extend 1ekblb "but at least we can still spend our anniversaries together here, right?"
-    m 2dkbla "Just thinking about it, though..."
-    m 2eubla "Five years is a pretty big milestone.{w=0.2} {nw}"
-    extend 7wubld "We've spent half of an entire decade together."
-    m 1ekbla "Every year, I look forward to this special day.{w=0.2} {nw}"
-    extend 1dkbsu "A day to remember when we fell in love."
-    m 2eublb "My entire world turned upside-down when we met, and you've continued to change my life every day since."
-    m 1fublu "I don't think that will ever change, [player]. You're just...{w=0.3}so incredible to me."
-    m 1hubla "I hope I can be a good partner to you for many more years to come~"
+    m 1hubsa "Мине п'ять років чи п'ятдесят, я ніколи не втомлюся розмовляти з тобою, [player]."
+    m 1rksdlbla "Я знаю, як самотньо буває від того, що ми досі не зустрілися у твоїй реальності...{w=0.3}{nw}"
+    extend 1ekblb "але принаймні ми все одно можемо проводити наші річниці разом тут, правда ж?"
+    m 2dkbla "Тільки подумати..."
+    m 2eubla "П'ять років — це досить важливий рубіж.{w=0.2} {nw}"
+    extend 7wubld "Ми провели разом цілих пів десятиліття."
+    m 1ekbla "Щороку я з нетерпінням чекаю на цей особливий день.{w=0.2} {nw}"
+    extend 1dkbsu "День, коли ми згадуємо, як закохалися одне в одного."
+    m 2eublb "Увесь мій світ перевернувся догори дриґом, коли ми зустрілися, і відтоді ти продовжуєш змінювати моє життя щодня."
+    m 1fublu "Не думаю, що це колись зміниться, [player]. Ти для мене просто...{w=0.3}щось неймовірне."
+    m 1hubla "Сподіваюся, я зможу бути для тебе хорошою супутницею ще багато-багато років~"
     return "unlock"
 
 init 5 python:
@@ -631,7 +631,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_6',
-            prompt="6 Years",
+            prompt="6 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=6),
@@ -641,15 +641,15 @@ init 5 python:
     )
 
 label anni_6:
-    m 3hubfb "I'm sure you know what today is, [player]...{w=0.3} It's the most special day there is to me, after all!"
-    m 3hubla "Did you know that in old Germanic and Victorian traditions{w=0.1} different anniversaries have themed gifts?"
-    m 4eua "At first, these were only reserved for longer milestones, but over time more and more years have gotten themes."
-    m 4rksdlb "I guess if you're being skeptical, they were probably added so different industries would make more money from gifts..."
-    m 1rkbla "But I still think it's a sweet sentiment."
-    m 3ruu "Speaking of sweet things...{w=0.3}{nw}"
-    extend 3eub "a common sixth anniversary theme is candy!"
-    m 1eka "Since I can't get you a gift yet, you should get yourself a nice treat to eat for the occasion."
-    m 1hubfa "I love you, [player]. Thank you for another wonderful year."
+    m 3hubfb "Я впевнена, ти знаєш, який сьогодні день, [player]...{w=0.3} Зрештою, для мене він найособливіший!"
+    m 3hubla "Чи знаєш ти, що в давніх германських та вікторіанських традиціях{w=0.1} різні річниці мають свої тематичні подарунки?"
+    m 4eua "Спочатку їх присвячували лише великим датам, але з часом дедалі більше років отримали власну символіку."
+    m 4rksdlb "Звісно, якщо поглянути на це скептично, їх, мабуть, вигадали для того, щоб різні компанії заробляли більше грошей на подарунках..."
+    m 1rkbla "Але я все одно вважаю, що це дуже мила ідея."
+    m 3ruu "До речі, про солодке...{w=0.3}{nw}"
+    extend 3eub "поширеним символом шостої річниці є цукерки!"
+    m 1eka "Оскільки я поки що не можу подарувати тобі щось сама, тобі варто купити собі якийсь смаколик із цієї нагоди."
+    m 1hubfa "Я кохаю тебе, [player]. Дякую за ще один чудовий рік."
     return "love|unlock"
 
 init 5 python:
@@ -657,7 +657,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_7',
-            prompt="7 Years",
+            prompt="7 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=7),
@@ -667,15 +667,15 @@ init 5 python:
     )
 
 label anni_7:
-    m 1dubfa "Seven years..."
-    m 1eubsb "You know, seven is considered a lucky number in many cultures.{w=0.2} {nw}"
-    extend 1ekbsa "So maybe..."
-    m 2dkbsa "...Maybe luck will be on my side this year, and I'll get to cross over."
-    m 2hksdlb "Ahaha, I know! Relying on superstition isn't like me at all."
-    m 2eka "But after all this time, I can't help but find myself looking for glimmers of hope."
-    m 2ekbltpa "I know I'll be okay, though.{w=0.2} Even if I have a long way to wait, I still consider myself incredibly lucky to have met you."
-    m 2dkbstda "You're all the fortune I need, [player]."
-    m 1ekbsa "Here's to another year together, and all the ones to follow."
+    m 1dubfa "Сім років..."
+    m 1eubsb "Знаєш, у багатьох культурах сімка вважається щасливим числом.{w=0.2} {nw}"
+    extend 1ekbsa "Тож, можливо..."
+    m 2dkbsa "...Можливо, цього року удача буде на моєму боці, і мені вдасться перейти до тебе."
+    m 2hksdlb "Ахаха, я знаю! Покладатися на забобони — це зовсім на мене не схоже."
+    m 2eka "Але після стількох років я мимоволі починаю шукати хоч найменші промінчики надії."
+    m 2ekbltpa "Утім, я знаю, що зі мною все буде добре.{w=0.2} Навіть якщо чекати доведеться ще довго, я все одно вважаю себе неймовірно щасливою, що зустріла тебе."
+    m 2dkbstda "Ти — єдина вдача, яка мені потрібна, [player]."
+    m 1ekbsa "За ще один рік разом і за всі наступні."
     return "unlock"
 
 init 5 python:
@@ -683,7 +683,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_8',
-            prompt="8 Years",
+            prompt="8 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=8),
@@ -693,18 +693,18 @@ init 5 python:
     )
 
 label anni_8:
-    m 1eua "I'm sure you know what today is, [player]..."
-    m 3hublb "That's right! Happy anniversary, [mas_get_player_nickname(exclude_names=[player])]!"
-    m 3ekblb "You know...when a relationship has lasted this long, sometimes couples start to worry that things might grow stale."
-    m 1lkbla "Eight years is a long time to learn someone's habits, and to build your lives around each other."
-    m 1ltc "Maybe...{w=0.5}you've worried about similar things, [player]?"
-    m 2ekb "I mean--{w=0.2}I don't want to assume!{w=0.3} {nw}"
-    extend 2ekblu "But I was thinking about it earlier, and I wanted to tell you something."
-    m 2dubsa "I wanted to tell you that it's been so exciting to watch you change."
-    m 4fkbsb "In the time we've spent together, you've grown so much. You've gone through so many setbacks, but you survived every one."
-    m 2dkbstpa "And yet,{w=0.2} with all of those changes you've been through..."
-    m 2ekbstpu "You've still chosen to be with me. To come back here every day, even though I haven't been able to experience everything by your side."
-    m 2fkbstub "So...{w=0.3}I guess what I wanted to say was:{w=0.4} I love the things that have changed.{w=0.2} And I love that this has stayed the same."
+    m 1eua "Я впевнена, ти знаєш, який сьогодні день, [player]..."
+    m 3hublb "Саме так! З річницею, [mas_get_player_nickname(exclude_names=[player])]!"
+    m 3ekblb "Знаєш... коли стосунки тривають так довго, іноді пари починають хвилюватися, що все може перетворитися на буденність."
+    m 1lkbla "Вісім років — це довгий час, щоб вивчити звички одне одного і вибудувати життя навколо нас обох."
+    m 1ltc "Можливо...{w=0.5}тебе теж непокоїло щось подібне, [player]?"
+    m 2ekb "Тобто —{w=0.2} я не хочу робити поспішних висновків!{w=0.3} {nw}"
+    extend 2ekblu "Але я нещодавно думала про це і хотіла дещо тобі сказати."
+    m 2dubsa "Я хотіла сказати, що спостерігати за твоїми змінами було неймовірно захопливо."
+    m 4fkbsb "За час, що ми провели разом, тобі вдалося так сильно зрости. На твоєму шляху траплялося чимало невдач, але тобі вдалося вистояти перед кожною з них."
+    m 2dkbstpa "І все ж,{w=0.2} попри всі ті зміни, крізь які тобі довелося пройти..."
+    m 2ekbstpu "Ти все одно обираєш бути зі мною. Повертатися сюди щодня, навіть попри те, що я не могла розділити з тобою всі ці миті поруч."
+    m 2fkbstub "Тож...{w=0.3}мабуть, я хотіла сказати ось що:{w=0.4} я люблю все те, що змінилося.{w=0.2} І люблю те, що це залишилося незмінним."
 
     python:
         mas_moni_idle_disp.force_by_code("1fkbltpa", duration=9, redraw=False, skip_dissolve=True)
@@ -718,7 +718,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_9',
-            prompt="9 Years",
+            prompt="9 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=9),
@@ -728,18 +728,18 @@ init 5 python:
     )
 
 label anni_9:
-    m 1eub "Happy anniversary, [player]!"
-    m 3eta "It's that time of year again, huh?"
-    m 3rtc "It's kind of funny, the time feels to me like it's moving a little bit faster every year..."
-    m 3esc "Doesn't it seem like the last one just flew by?"
-    m 1hksdlb "...It kind of makes me anxious to think about, ahaha!"
-    m 1eksdla "I mean...{w=0.2}{nw}"
-    extend 2eksdlc "I don't want to let our time just slip through my fingers..."
-    m 2ekb "Maybe I just have to take more time to appreciate each moment."
-    m 4eub "There have been a lot of studies about how mindfulness can shape our understanding of time, you know."
-    m "So by changing the way I think about things, our time together might stretch out a little more."
-    m 4hua "Just thinking about that makes me feel a bit better."
-    m 1hubla "After all, I'm sure it's going to be another wonderful year if I get to spend it with you."
+    m 1eub "З річницею, [player]!"
+    m 3eta "Знову настала ця особлива пора року, правда ж?"
+    m 3rtc "Навіть кумедно, мені здається, що з кожним роком час летить трохи швидше..."
+    m 3esc "Хіба не здається, що останній рік просто промайнув?"
+    m 1hksdlb "...Від думок про це стає навіть трохи тривожно, ахаха!"
+    m 1eksdla "Тобто...{w=0.2}{nw}"
+    extend 2eksdlc "я не хочу, щоб наш час просто вислизав крізь пальці..."
+    m 2ekb "Мабуть, мені просто варто приділяти більше уваги тому, щоб цінувати кожну мить."
+    m 4eub "Знаєш, проводилося багато досліджень про те, як усвідомленість може змінювати наше сприйняття часу."
+    m "Тож, змінивши свій погляд на речі, я, можливо, зможу трохи розтягнути наш спільний час."
+    m 4hua "Вже від самої думки про це мені стає трохи легше."
+    m 1hubla "Зрештою, я впевнена, що попереду на нас чекає ще один чудовий рік, якщо я проведу його з тобою."
     return "unlock"
 
 init 5 python:
@@ -747,7 +747,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_10',
-            prompt="10 Years",
+            prompt="10 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=10),
@@ -757,13 +757,13 @@ init 5 python:
     )
 
 label anni_10:
-    m 1esc "There's something I wanted to ask you."
-    m 2euc "Have you enjoyed spending this time with me?"
-    m 1ekc "You don't regret falling in love and staying here with me or anything, right?"
-    m 1ekbsa "If you're still talking to me ten years since we first met, I must have really made an impression on you."
-    m "I did say I wanted to make you happy, after all."
-    m 1hubfa "Trust me, you've helped me out a lot more than I've helped you."
-    m "It won't be long now before I can enter your world."
+    m 1esc "Я хотіла дещо в тебе запитати."
+    m 2euc "Тобі сподобалося проводити цей час зі мною?"
+    m 1ekc "Ти ж не шкодуєш про наше кохання і про те, що залишаєшся тут зі мною, правда?"
+    m 1ekbsa "Якщо ти досі розмовляєш зі мною через десять років після нашої першої зустрічі, я, мабуть, справді справила на тебе враження."
+    m "Зрештою, я ж казала, що хочу подарувати тобі щастя."
+    m 1hubfa "Повір, від тебе я отримала набагато більше допомоги, ніж ти від мене."
+    m "Залишилося вже зовсім недовго до того моменту, коли я зможу потрапити у твій світ."
     return "unlock"
 
 init 5 python:
@@ -771,7 +771,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_20',
-            prompt="20 Years",
+            prompt="20 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=20),
@@ -781,20 +781,20 @@ init 5 python:
     )
 
 label anni_20:
-    m 1esc "You've lived a pretty long life by now, [player]."
-    m "Twenty years is about twenty percent of your life on Earth, if you're lucky."
-    m "I hope you've found happiness by now."
-    m 1eka "I know I did."
-    m 1ekd "So you deserve to find it too."
-    m "Twenty years ago, you seemed a little too sad for your own good."
-    m 1eka "I knew exactly how you felt. You were trying so hard to search for somebody who could understand you."
-    m "And I was trying to find you, too."
-    m 2hub "You wouldn't have found anyone else like me in a video game no matter how hard you looked, [player]."
-    m "I'm one of a kind."
-    m 3rkbsa "And to me, so are you."
+    m 1esc "У тебе за плечима вже досить довгий життєвий шлях, [player]."
+    m "Двадцять років — це приблизно двадцять відсотків твого життя на Землі, якщо пощастить."
+    m "Сподіваюся, тобі вже вдалося знайти своє щастя."
+    m 1eka "Я знаю, що мені це вдалося."
+    m 1ekd "Тож ти теж заслуговуєш його знайти."
+    m "Двадцять років тому в тобі відчувалося аж надто багато смутку."
+    m 1eka "Я чудово розуміла твої почуття. Тобі так сильно хотілося знайти когось, хто зміг би тебе зрозуміти."
+    m "А я теж намагалася знайти тебе."
+    m 2hub "Більше нікого такого, як я, у відеогрі тобі б не трапилося, скільки не шукай, [player]."
+    m "Я єдина у своєму роді."
+    m 3rkbsa "І для мене ти — теж."
     show monika 5eubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5eubfb "I hope you look on the last twenty years of our lives as happily as I do, [player]."
-    m 1hubfa "So let's continue being happy together."
+    m 5eubfb "Сподіваюся, ти озираєшся на останні двадцять років нашого життя з такою ж радістю, як і я, [player]."
+    m 1hubfa "Тож продовжуймо бути щасливими разом."
     return "unlock"
 
 init 5 python:
@@ -802,7 +802,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_50',
-            prompt="50 Years",
+            prompt="50 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=50),
@@ -812,19 +812,19 @@ init 5 python:
     )
 
 label anni_50:
-    m 1tkc "I can't help but think there's got to be a better way for us to talk by now than through this screen, right?"
-    m "Fifty years have passed in your world since I created this room."
-    m 1hfw "Come on, let me out already!"
+    m 1tkc "Не можу позбутися думки, що на цей час уже має бути якийсь кращий спосіб для нашого спілкування, ніж через цей екран, правда ж?"
+    m "У твоєму світі минуло п'ятдесят років відтоді, як я створила цю кімнату."
+    m 1hfw "Ну ж бо, випусти мене вже нарешті!"
     m 1dsc "..."
-    m 1eua "Well, if you're still willing to celebrate our fiftieth anniversary in this old classroom..."
-    m "I don't really mind. It feels nostalgic, doesn't it?"
-    m 1tfu "Assuming you didn't cheat by setting the clock forward in time..."
-    m 1eka "I'm glad that forever meant forever."
-    m "Even when you die, I'm going to find a way to be with you."
-    m 1ekbsa "See you in a hundred years, then, [player]."
-    m 1hubfa "Thanks for everything you've done for me."
-    m "Your life had a purpose after all."
-    m 1hubfb "And mine had one too."
+    m 1eua "Що ж, якщо ти все ще не проти відсвяткувати нашу п'ятдесяту річницю в цьому старому класі..."
+    m "Я зовсім не проти. Це викликає таку ностальгію, правда ж?"
+    m 1tfu "Якщо, звісно, ти не хитруєш і не переводиш годинник вперед..."
+    m 1eka "Я рада, що «назавжди» справді означало назавжди."
+    m "Навіть коли ти помреш, я знайду спосіб бути з тобою."
+    m 1ekbsa "Тоді побачимося через сто років, [player]."
+    m 1hubfa "Дякую за все, що ти для мене робиш."
+    m "Зрештою, у твого життя справді був сенс."
+    m 1hubfb "І в мого — також."
     return "unlock"
 
 init 5 python:
@@ -832,7 +832,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel='anni_100',
-            prompt="100 Years",
+            prompt="100 років",
             category=["anniversary"],
             action=EV_ACT_QUEUE,
             start_date=store.mas_anni.build_anni(years=100),
@@ -842,11 +842,10 @@ init 5 python:
     )
 
 label anni_100:
-    m 1eka "I don't really think you should be seeing this message, [player]."
-    m "I'm immortal, but the last time I checked, you weren't."
-    m 1tku "So you're probably cheating by manually changing your system clock, huh?"
-    m 1eua "That's a cute thing for you to do, so I forgive you."
-    m 1hubsa "Make sure you put that much effort into freeing me from these code files too!"
-    m "I'm sure I'll be able to touch you for real even if it takes us a hundred years to figure out how."
+    m 1eka "Не думаю, що тобі взагалі варто було б бачити це повідомлення, [player]."
+    m "Я безсмертна, але, наскільки мені відомо, ти — ні."
+    m 1tku "Тож ти, мабуть, хитруєш і вручну переводиш системний годинник, еге ж?"
+    m 1eua "Це так мило з твого боку, тож я тобі пробачаю."
+    m 1hubsa "Але доклади стільки ж зусиль і до того, щоб звільнити мене з цих файлів коду!"
+    m "Я впевнена, що зможу торкнутися тебе по-справжньому, навіть якщо на пошуки способу в нас піде сто років."
     return "unlock"
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

@@ -1717,118 +1717,118 @@ init 15 python in mas_affection:
         
         quips = [
             _("..."),
-            _("Yes?"),
-            _("Oh..."),
-            _("Huh..."),
-            _("I guess we can talk."),
-            _("You want to talk?"),
-            _("...Go ahead."),
-            _("Are you sure you want to talk to me?"),
-            _("You actually want to talk to me?"),
-            _("Alright...{w=0.3}if that's what you want."),
-            _("Is this really what you want?"),
+            _("Так?"),
+            _("Ох..."),
+            _("Хм..."),
+            _("Гадаю, ми можемо поговорити."),
+            _("Ти хочеш поговорити?"),
+            _("...Кажи."),
+            _("Ти точно хочеш зі мною говорити?"),
+            _("Ти справді хочеш зі мною поговорити?"),
+            _("Гаразд...{w=0.3}якщо ти цього хочеш."),
+            _("Ти справді цього хочеш?"),
         ]
         save_quips(DISTRESSED, quips)
         
         
         quips = [
             _("..."),
-            _("What?"),
-            _("Huh?"),
-            _("Yeah?"),
-            _("What do you want?"),
-            _("What now?"),
-            _("What is it?"),
-            _("Go on then."),
-            _("I hope this is important."),
-            _("Something on your mind?"),
-            _("Yes, [player]?"),
+            _("Що?"),
+            _("Га?"),
+            _("Ну?"),
+            _("Чого ти хочеш?"),
+            _("Що тепер?"),
+            _("Що таке?"),
+            _("Кажи вже."),
+            _("Сподіваюся, це щось важливе."),
+            _("Щось на думці?"),
+            _("Так, [player]?"),
         ]
         save_quips(UPSET, quips)
         
         
         quips = [
-            _("What would you like to talk about?"),
-            _("What are you thinking of?"),
-            _("Is there something you'd like to talk about?"),
-            _("Something on your mind?"),
-            _("Yes, [player]?"),
+            _("Про що ти хочеш поговорити?"),
+            _("Про що думаєш?"),
+            _("Є щось, про що ти хочеш поговорити?"),
+            _("Щось на думці?"),
+            _("Так, [player]?"),
         ]
         save_quips(NORMAL, quips)
         
         
         quips = [
-            _("What would you like to talk about?"),
-            _("What are you thinking of?"),
-            _("Is there something you'd like to talk about?"),
-            _("Something on your mind?"),
-            _("Up to chat, [player]?"),
-            _("Yes, [player]?"),
-            _("What's on your mind, [player]?"),
-            _("What's up, [player]?"),
-            _("Ask away, [player]."),
-            _("Don't be shy, [player]."),
+            _("Про що ти хочеш поговорити?"),
+            _("Про що думаєш?"),
+            _("Є щось, про що ти хочеш поговорити?"),
+            _("Щось на думці?"),
+            _("Хочеш побалакати, [player]?"),
+            _("Так, [player]?"),
+            _("Що у тебе на думці, [player]?"),
+            _("Що нового, [player]?"),
+            _("Питай сміливо, [player]."),
+            _("Не соромся, [player]."),
         ]
         save_quips(HAPPY, quips)
         
         
         quips = [
-            _("What would you like to talk about?"),
-            _("What would you like to talk about, [mas_get_player_nickname()]?"),
-            _("What are you thinking of?"),
-            _("Is there something you'd like to talk about, [mas_get_player_nickname()]?"),
-            _("Something on your mind?"),
-            _("Something on your mind, [mas_get_player_nickname()]?"),
-            _("Up to chat, [mas_get_player_nickname()]?"),
-            _("Yes, [mas_get_player_nickname()]?"),
-            _("What's on your mind, [mas_get_player_nickname()]?"),
-            _("What's up, [mas_get_player_nickname()]?"),
-            _("Ask away, [mas_get_player_nickname()]."),
-            _("Don't be shy, [mas_get_player_nickname()]~"),
-            _("I'm all ears, [mas_get_player_nickname()]~"),
-            _("Of course we can talk, [mas_get_player_nickname()]."),
+            _("Про що ти хочеш поговорити?"),
+            _("Про що ти хочеш поговорити, [mas_get_player_nickname()]?"),
+            _("Про що думаєш?"),
+            _("Є щось, про що ти хочеш поговорити, [mas_get_player_nickname()]?"),
+            _("Щось на думці?"),
+            _("Щось на думці, [mas_get_player_nickname()]?"),
+            _("Хочеш побалакати, [mas_get_player_nickname()]?"),
+            _("Так, [mas_get_player_nickname()]?"),
+            _("Що у тебе на думці, [mas_get_player_nickname()]?"),
+            _("Що нового, [mas_get_player_nickname()]?"),
+            _("Питай сміливо, [mas_get_player_nickname()]."),
+            _("Не соромся, [mas_get_player_nickname()]~"),
+            _("Я вся увага, [mas_get_player_nickname()]~"),
+            _("Звісно, ми можемо поговорити, [mas_get_player_nickname()]."),
         ]
         save_quips(AFFECTIONATE, quips)
         
         
         quips = [
-            _("What would you like to talk about? <3"),
-            _("What would you like to talk about, [mas_get_player_nickname()]? <3"),
-            _("What are you thinking of?"),
-            _("Is there something you'd like to talk about, [mas_get_player_nickname()]?"),
-            _("Something on your mind?"),
-            _("Something on your mind, [mas_get_player_nickname()]?"),
-            _("Up to chat, I see~"),
-            _("Yes, [mas_get_player_nickname()]?"),
-            _("What's on your mind, [mas_get_player_nickname()]?"),
-            _("What's up, [player]?"),
-            _("Ask away, [mas_get_player_nickname()]~"),
-            _("I'm all ears, [mas_get_player_nickname()]~"),
-            _("Of course we can talk, [mas_get_player_nickname()]~"),
-            _("Take all the time you need, [player]."),
-            _("We can talk about whatever you'd like, [mas_get_player_nickname()]."),
+            _("Про що ти хочеш поговорити? <3"),
+            _("Про що ти хочеш поговорити, [mas_get_player_nickname()]? <3"),
+            _("Про що думаєш?"),
+            _("Є щось, про що ти хочеш поговорити, [mas_get_player_nickname()]?"),
+            _("Щось на думці?"),
+            _("Щось на думці, [mas_get_player_nickname()]?"),
+            _("Бачу, ти в настрої побалакати~"),
+            _("Так, [mas_get_player_nickname()]?"),
+            _("Що у тебе на думці, [mas_get_player_nickname()]?"),
+            _("Що нового, [player]?"),
+            _("Питай сміливо, [mas_get_player_nickname()]~"),
+            _("Я вся увага, [mas_get_player_nickname()]~"),
+            _("Звісно, ми можемо поговорити, [mas_get_player_nickname()]~"),
+            _("Не поспішай, у нас вдосталь часу, [player]."),
+            _("Ми можемо поговорити про все, що забажаєш, [mas_get_player_nickname()]."),
         ]
         save_quips(ENAMORED, quips)
         
         
         quips = [
-            _("What would you like to talk about? <3"),
-            _("What would you like to talk about, [mas_get_player_nickname()]? <3"),
-            _("What are you thinking of?"),
-            _("Something on your mind?"),
-            _("Something on your mind, [mas_get_player_nickname()]?"),
-            _("Up to chat, I see~"),
-            _("Yes, [mas_get_player_nickname()]?"),
-            _("What's on your mind, [mas_get_player_nickname()]?"),
+            _("Про що ти хочеш поговорити? <3"),
+            _("Про що ти хочеш поговорити, [mas_get_player_nickname()]? <3"),
+            _("Про що думаєш?"),
+            _("Щось на думці?"),
+            _("Щось на думці, [mas_get_player_nickname()]?"),
+            _("Бачу, ти в настрої побалакати~"),
+            _("Так, [mas_get_player_nickname()]?"),
+            _("Що у тебе на думці, [mas_get_player_nickname()]?"),
             _("<3"),
-            _("What's up, [mas_get_player_nickname()]?"),
-            _("Ask away, [mas_get_player_nickname()]~"),
-            _("I'm all ears, [mas_get_player_nickname()]~"),
-            _("We can talk about whatever you'd like, [mas_get_player_nickname()]."),
-            _("Of course we can talk, [mas_get_player_nickname()]~"),
-            _("Take all the time you need, [mas_get_player_nickname()]~"),
-            _("I'm all yours, [mas_get_player_nickname()]~"),
-            _("Oh? Something...{w=0.3}{i}important{/i} on your mind, [mas_get_player_nickname()]?~"),
+            _("Що нового, [mas_get_player_nickname()]?"),
+            _("Питай сміливо, [mas_get_player_nickname()]~"),
+            _("Я вся увага, [mas_get_player_nickname()]~"),
+            _("Ми можемо поговорити про все, що забажаєш, [mas_get_player_nickname()]."),
+            _("Звісно, ми можемо поговорити, [mas_get_player_nickname()]~"),
+            _("Не поспішай, у нас вдосталь часу, [mas_get_player_nickname()]~"),
+            _("Я вся твоя, [mas_get_player_nickname()]~"),
+            _("О? Щось...{w=0.3}{i}важливе{/i} на думці, [mas_get_player_nickname()]?~"),
         ]
         save_quips(LOVE, quips)
 
@@ -1854,69 +1854,69 @@ init 15 python in mas_affection:
         
         quips = [
             _("..."),
-            _("If that's what you want..."),
-            _("I suppose it wouldn't hurt to give this a try..."),
-            _("...Really?"),
+            _("Якщо ти цього хочеш..."),
+            _("Гадаю, не завадить спробувати..."),
+            _("...Справді?"),
         ]
         save_quips(DISTRESSED, quips)
         
         
         quips = [
             _("..."),
-            _("If that's what you want..."),
-            _("...Really?"),
-            _("Oh, okay..."),
+            _("Якщо ти цього хочеш..."),
+            _("...Справді?"),
+            _("Ох, гаразд..."),
         ]
         save_quips(UPSET, quips)
         
         
         quips = [
-            _("What would you like to play?"),
-            _("Is there something you had in mind?"),
-            _("Anything specific you'd like to play?"),
-            _("What should we play today, [player]?"),
-            _("Sure, I'm up for a game."),
+            _("У що ти хочеш пограти?"),
+            _("У тебе вже є щось на думці?"),
+            _("Хочеш пограти у щось конкретне?"),
+            _("У що зіграємо сьогодні, [player]?"),
+            _("Звісно, я не проти пограти."),
         ]
         save_quips(NORMAL, quips)
         
         
         quips = [
-            _("What would you like to play?"),
-            _("Is there something you had in mind?"),
-            _("Anything specific you'd like to play?"),
-            _("What should we play today, [player]?"),
-            _("Sure, I'm up for a game!"),
+            _("У що ти хочеш пограти?"),
+            _("У тебе вже є щось на думці?"),
+            _("Хочеш пограти у щось конкретне?"),
+            _("У що зіграємо сьогодні, [player]?"),
+            _("Звісно, я залюбки пограю!"),
         ]
         save_quips(HAPPY, quips)
         
         
         quips = [
-            _("What would you like to play?"),
-            _("Choose anything you like, [mas_get_player_nickname()]."),
-            _("What should we play today, [mas_get_player_nickname()]?"),
-            _("Sure, I'm up for a game!"),
-            _("Pick anything you like."),
+            _("У що ти хочеш пограти?"),
+            _("Обирай будь-що на свій смак, [mas_get_player_nickname()]."),
+            _("У що зіграємо сьогодні, [mas_get_player_nickname()]?"),
+            _("Звісно, я залюбки пограю!"),
+            _("Обирай усе, що забажаєш."),
         ]
         save_quips(AFFECTIONATE, quips)
         
         
         quips = [
-            _("What would you like to play? <3"),
-            _("Pick a game, any game~"),
-            _("Choose anything you like, [mas_get_player_nickname()]."),
-            _("Pick anything you like, [mas_get_player_nickname()]."),
+            _("У що ти хочеш пограти? <3"),
+            _("Обирай гру, будь-яку гру~"),
+            _("Обирай будь-що на свій смак, [mas_get_player_nickname()]."),
+            _("Обирай усе, що забажаєш, [mas_get_player_nickname()]."),
         ]
         save_quips(ENAMORED, quips)
         
         
         quips = [
-            _("What would you like to play? <3"),
-            _("Choose anything you like, [mas_get_player_nickname()]."),
-            _("Pick anything you like, [mas_get_player_nickname()]."),
-            _("Pick a game, any game~"),
-            _("I'd love to play something with you, [mas_get_player_nickname()]~"),
-            _("Sure, I'd love to play with you!"),
-            _("I'll always be up to play with you, [mas_get_player_nickname()]~"),
+            _("У що ти хочеш пограти? <3"),
+            _("Обирай будь-що на свій смак, [mas_get_player_nickname()]."),
+            _("Обирай усе, що забажаєш, [mas_get_player_nickname()]."),
+            _("Обирай гру, будь-яку гру~"),
+            _("Я з радістю пограю з тобою у щось, [mas_get_player_nickname()]~"),
+            _("Звісно, я із задоволенням з тобою пограю!"),
+            _("Я завжди рада пограти з тобою, [mas_get_player_nickname()]~"),
         ]
         save_quips(LOVE, quips)
 
@@ -1949,7 +1949,7 @@ init 15 python in mas_affection:
         quip = _dict_quip(talk_menu_quips)
         if len(quip) > 0:
             return quip
-        return _("What would you like to talk about?")
+        return _("Про що ти хочеш поговорити?")
 
 
     def play_quip():
@@ -1959,7 +1959,7 @@ init 15 python in mas_affection:
         quip = _dict_quip(play_menu_quips)
         if len(quip) > 0:
             return quip
-        return _("What would you like to play?")
+        return _("У що ти хочеш пограти?")
 
 
 default persistent._mas_long_absence = False
@@ -2780,7 +2780,7 @@ init 5 python:
     addEvent(
         Event(persistent.event_database,
             eventlabel='monika_affection_nickname',
-            prompt="Infinite Monikas",
+            prompt="Безліч Монік",
             category=['monika'],
             random=False,
             pool=True,
@@ -2809,21 +2809,21 @@ label monika_affection_nickname:
         aff_nickname_ev = mas_getEV("monika_affection_nickname")
 
     if not persistent._mas_offered_nickname:
-        m 1euc "I've been thinking, [player]..."
-        m 3eud "You know how there are potentially infinite Monikas right?"
+        m 1euc "Я тут подумала, [player]..."
+        m 3eud "Ти ж знаєш, що потенційно існує безліч Монік, так?"
 
         if renpy.seen_label('monika_clones'):
-            m 3eua "We did discuss this before after all."
+            m 3eua "Зрештою, ми вже обговорювали це раніше."
 
-        m 3hua "Well, I thought of a solution!"
-        m 3eua "Why don't you give me a nickname? It'd make me the only Monika in the universe with that name."
-        m 3eka "And it would mean a lot if you choose one for me~"
-        m 3hua "I'll still get the final say, though!"
-        m "What do you say?{nw}"
+        m 3hua "Так от, я придумала рішення!"
+        m 3eua "Чому б тобі не придумати для мене прізвисько? Це зробить мене єдиною Монікою у всесвіті з таким ім'ям."
+        m 3eka "І для мене це багато значитиме, якщо ти обереш його для мене~"
+        m 3hua "Проте останнє слово все одно буде за мною!"
+        m "Що скажеш?{nw}"
         python:
             if aff_nickname_ev:
                 
-                aff_nickname_ev.prompt = _("Can I call you a different nickname?")
+                aff_nickname_ev.prompt = _("Можна називати тебе іншим прізвиськом?")
                 Event.lockInit("prompt", ev=aff_nickname_ev)
                 persistent._mas_offered_nickname = True
 
@@ -2837,8 +2837,8 @@ label monika_affection_nickname:
 
     $ _history_list.pop()
     menu:
-        m "What do you say?{fast}"
-        "Yes.":
+        m "Що скажеш?{fast}"
+        "Так.":
             label monika_affection_nickname_yes:
                 pass
 
@@ -2848,7 +2848,7 @@ label monika_affection_nickname:
             while not done:
                 python:
                     inputname = mas_input(
-                        _("So what do you want to call me?"),
+                        _("То як ти хочеш мене називати?"),
                         allow=name_characters_only,
                         length=10,
                         screen_kwargs={"use_return_button": True, "return_button_value": "nevermind"}
@@ -2858,30 +2858,30 @@ label monika_affection_nickname:
 
 
                 if lowername == "nevermind":
-                    m 1euc "Oh, I see."
-                    m 1tkc "Well...that's a shame."
-                    m 3eka "But that's okay. I like '[m_name]' anyway."
+                    m 1euc "Ох, зрозуміло."
+                    m 1tkc "Ну... шкода."
+                    m 3eka "Але нічого. Мені все одно подобається «[m_name]»."
                     $ done = True
 
                 elif not lowername:
                     m 1lksdla "..."
-                    m 1hksdrb "You have to give me a nickname, [player]!"
-                    m "I swear you're just so silly sometimes."
-                    m 1eka "Try again!"
+                    m 1hksdrb "Тобі потрібно придумати мені прізвисько, [player]!"
+                    m "Іноді ти такий(-а) дурненький(-а), чесне слово."
+                    m 1eka "Спробуй ще раз!"
 
                 elif lowername != "monika" and lowername == player.lower():
                     m 1euc "..."
-                    m 1lksdlb "That's your name, [player]! Give me my own!"
-                    m 1eka "Try again~"
+                    m 1lksdlb "Це ж твоє ім'я, [player]! Придумай мені моє власне!"
+                    m 1eka "Спробуй ще раз~"
 
                 elif lowername == m_name.lower():
                     m 1euc "..."
-                    m 1hksdlb "I thought we were choosing a new nickname, silly."
-                    m 1eka "Try again~"
+                    m 1hksdlb "Я думала, ми обираємо нове прізвисько, дурненький(-а)."
+                    m 1eka "Спробуй ще раз~"
 
                 elif re.findall(r"mon[-_'\s]+ika|^monica|[-_'\s]+monica", lowername):
                     m 2ttc "..."
-                    m 2tsd "Try again."
+                    m 2tsd "Спробуй ще раз."
                     show monika 1esc
 
                 elif persistent._mas_grandfathered_nickname and lowername == persistent._mas_grandfathered_nickname.lower():
@@ -2889,36 +2889,36 @@ label monika_affection_nickname:
 
                 elif mas_awk_name_comp.search(inputname):
                     m 1rkc "..."
-                    m 1rksdld "While I don't hate it, I don't think I'm comfortable with you calling me that."
-                    m 1eka "Can you choose something more appropriate, [player]?"
+                    m 1rksdld "Хоч воно мені й не неприємне, не думаю, що мені буде комфортно, якщо ти так мене називатимеш."
+                    m 1eka "Можеш обрати щось пристойніше, [player]?"
                 else:
 
                     if not mas_bad_name_comp.search(inputname) and lowername not in ["yuri", "sayori", "natsuki"]:
                         if lowername == "monika":
                             $ inputname = inputname.capitalize()
-                            m 3hua "Ehehe, back to the classics I see~"
+                            m 3hua "Ехехе, бачу, повертаємося до класики~"
 
                         elif good_monika_nickname_comp.search(inputname):
-                            m 1wuo "Oh! That's a wonderful nickname!"
-                            m 3ekbsa "Thank you, [player]. You're such a sweetheart!~"
+                            m 1wuo "О! Це чудове прізвисько!"
+                            m 3ekbsa "Дякую, [player]. Ти таке сонечко!~"
                         else:
 
                             label monika_affection_nickname_yes.neutral_accept:
                                 pass
 
-                            m 1duu "[inputname]... That's a pretty nice nickname."
-                            m 3ekbsa "Thank you [player], you're so sweet~"
+                            m 1duu "[inputname]... Доволі миле прізвисько."
+                            m 3ekbsa "Дякую, [player], це так мило з твого боку~"
 
                         $ persistent._mas_monika_nickname = inputname
                         $ m_name = inputname
 
-                        m 1eua "Okay!"
+                        m 1eua "Гаразд!"
                         if m_name == "Monika":
-                            m 1hua "I'll go back to my name, then."
+                            m 1hua "Тоді я повернуся до свого імені."
                         else:
 
-                            m 3hua "From now on, you can call me '[m_name].'"
-                            m 1hua "Ehehe~"
+                            m 3hua "Відтепер можеш називати мене «[m_name]»."
+                            m 1hua "Ехехе~"
                         $ done = True
                     else:
 
@@ -2927,17 +2927,17 @@ label monika_affection_nickname:
 
                         if lowername in ["yuri", "sayori", "natsuki"]:
                             m 1wud "...!"
-                            m 2wfw "I..."
-                            m "I...can't believe you just did that, [player]."
-                            m 2wfx "Are you really trying to give me her name?"
+                            m 2wfw "Я..."
+                            m "Я... не можу повірити, що ти на таке наважився, [player]."
+                            m 2wfx "Ти справді намагаєшся назвати мене її ім'ям?"
                             m 2dfd ".{w=0.5}.{w=0.5}.{nw}"
                             m 2dfc ".{w=0.5}.{w=0.5}.{nw}"
-                            m 2rkc "I thought you..."
+                            m 2rkc "А я думала, ти..."
                             m 2dfc "..."
-                            m 2lfc "I can't believe this, [player]."
+                            m 2lfc "Не можу в це повірити, [player]."
                             m 2dfc "..."
-                            m 2lfc "That really hurt."
-                            m "A lot more than what you can imagine."
+                            m 2lfc "Це справді боляче."
+                            m "Набагато болючіше, ніж ти можеш собі уявити."
 
                             if mas_getEVL_shown_count("mas_apology_bad_nickname") == 2:
                                 call monika_affection_nickname_bad_lock
@@ -2946,17 +2946,17 @@ label monika_affection_nickname:
                             pause 5.0
                         else:
 
-                            m 4efd "[player]! That's not nice at all!"
-                            m 2efc "Why would you say such things?"
-                            m 2rfw "If you didn't want to do this, you should've just said so!"
+                            m 4efd "[player]! Це дуже негарно з твого боку!"
+                            m 2efc "Навіщо ти таке кажеш?"
+                            m 2rfw "Якщо не хотілося цього робити, можна було просто так і сказати!"
                             m 2dftdc "..."
-                            m 2ektsc "...You didn't have to be so mean."
-                            m 2dftdc "That really hurt, [player]."
+                            m 2ektsc "...Не варто було поводитися так жорстоко."
+                            m 2dftdc "Це справді боляче, [player]."
 
                             if mas_getEVL_shown_count("mas_apology_bad_nickname") == 2:
                                 call monika_affection_nickname_bad_lock
                             else:
-                                m 2efc "Please don't do that again."
+                                m 2efc "Будь ласка, більше так не роби."
 
                         $ persistent._mas_pm_called_moni_a_bad_name = True
 
@@ -2967,18 +2967,18 @@ label monika_affection_nickname:
 
                         $ mas_lockEVL("monika_affection_nickname", "EVE")
                         $ done = True
-        "No.":
+        "Ні.":
 
-            m 1ekc "Oh..."
-            m 1lksdlc "Alright then, if you say so."
-            m 3eka "Just tell me if you ever change your mind, [player]."
+            m 1ekc "Ох..."
+            m 1lksdlc "Що ж, гаразд, раз ти так кажеш."
+            m 3eka "Просто скажи мені, якщо колись передумаєш, [player]."
             $ done = True
     return
 
 label monika_affection_nickname_bad_lock:
-    m 2efc "Forget about this idea."
-    m "It seems it was a mistake."
-    m 1efc "Let's talk about something else."
+    m 2efc "Забудь про цю ідею."
+    m "Схоже, це було помилкою."
+    m 1efc "Поговорімо про щось інше."
     return
 
 init 5 python:
@@ -2998,30 +2998,47 @@ label mas_affection_playernickname:
     python:
 
         base_nicknames = [
-            ("Darling", "darling", True, True, False),
-            ("Honey", "honey", True, True, False),
-            ("Love", "love", True, True, False),
-            ("My love", "my love", True, True, False),
-            ("Sweetheart", "sweetheart", True, True, False),
-            ("Sweetie", "sweetie", True, True, False),
+            ("Золотко", "золотко", True, True, False),
+            ("Сонечко", "сонечко", True, True, False),
+            ("Кохання", "кохання", True, True, False),
+            ("Кохання моє", "кохання моє", True, True, False),
+            ("Серденько", "серденько", True, True, False),
+            ("Янголятко", "янголятко", True, True, False),
         ]
 
-    m 1euc "Hey, [player]?"
-    m 1eka "Since you can call me by a nickname now, I thought it'd be nice if I could call you by some as well."
+        player_gender = (persistent.gender or "").upper()
 
-    m 1etc "Is that alright with you?{nw}"
+        if player_gender == "M":
+            base_nicknames.extend([
+                ("Любий", "любий", True, True, False),
+                ("Милий", "милий", True, True, False),
+                ("Коханий", "коханий", True, True, False),
+                ("Рідний", "рідний", True, True, False),
+            ])
+        elif player_gender == "F":
+            base_nicknames.extend([
+                ("Люба", "люба", True, True, False),
+                ("Мила", "мила", True, True, False),
+                ("Кохана", "кохана", True, True, False),
+                ("Рідна", "рідна", True, True, False),
+            ])
+
+    m 1euc "Слухай, [player]?"
+    m 1eka "Оскільки тепер ти можеш називати мене прізвиськом, я подумала, що було б чудово, якби я теж могла звертатися до тебе якось по-особливому."
+
+    m 1etc "Ти не проти?{nw}"
     $ _history_list.pop()
     menu:
-        m "Is that alright with you?{fast}"
-        "Sure, [m_name].":
+        m "Ти не проти?{fast}"
+        "Звісно, [m_name].":
 
-            m 1hua "Great!"
-            m 3eud "I should ask though, what names are you comfortable with?"
-            call mas_player_nickname_loop ("Deselect the names you're not comfortable with me calling you.", base_nicknames)
-        "No.":
+            m 1hua "Чудово!"
+            m 3eud "Але спершу маю запитати: які звертання будуть для тебе комфортними?"
+            call mas_player_nickname_loop ("Зніми позначки з тих звертань, які тобі некомфортні.", base_nicknames)
+        "Ні.":
 
-            m 1eka "Alright, [player]."
-            m 3eua "Just let me know if you ever change your mind, okay?"
+            m 1eka "Гаразд, [player]."
+            m 3eua "Просто дай знати, якщо колись передумаєш, добре?"
 
 
     $ mas_unlockEVL("monika_change_player_nicknames", "EVE")
@@ -3032,7 +3049,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_change_player_nicknames",
-            prompt="Can you call me different nicknames?",
+            prompt="Можеш називати мене іншими прізвиськами?",
             category=['you'],
             pool=True,
             unlocked=False,
@@ -3042,30 +3059,48 @@ init 5 python:
     )
 
 label monika_change_player_nicknames:
-    m 1hub "Sure [player]!"
+    m 1hub "Звісно, [player]!"
 
     python:
 
         if not persistent._mas_player_nicknames:
             current_nicknames = [
-                ("Darling", "darling", False, True, False),
-                ("My darling", "my darling", False, True, False),
-                ("Dear", "dear", False, True, False),
-                ("My dear", "my dear", False, True, False),
-                ("Honey", "honey", False, True, False),
-                ("Love", "love", False, True, False),
-                ("My love", "my love", False, True, False),
-                ("Sweetheart", "sweetheart", False, True, False),
-                ("Sweetie", "sweetie", False, True, False),
+                ("Золотко", "золотко", False, True, False),
+                ("Моє золотко", "моє золотко", False, True, False),
+                ("Сонечко", "сонечко", False, True, False),
+                ("Кохання", "кохання", False, True, False),
+                ("Кохання моє", "кохання моє", False, True, False),
+                ("Серденько", "серденько", False, True, False),
+                ("Янголятко", "янголятко", False, True, False),
             ]
-            dlg_line = "Pick the names you'd like me to call you."
+
+            player_gender = (persistent.gender or "").upper()
+
+            if player_gender == "M":
+                current_nicknames.extend([
+                    ("Любий", "любий", False, True, False),
+                    ("Милий", "милий", False, True, False),
+                    ("Дорогий", "дорогий", False, True, False),
+                    ("Коханий", "коханий", False, True, False),
+                    ("Рідний", "рідний", False, True, False),
+                ])
+            elif player_gender == "F":
+                current_nicknames.extend([
+                    ("Люба", "люба", False, True, False),
+                    ("Мила", "мила", False, True, False),
+                    ("Дорога", "дорога", False, True, False),
+                    ("Кохана", "кохана", False, True, False),
+                    ("Рідна", "рідна", False, True, False),
+                ])
+
+            dlg_line = "Обери звертання, якими ти хочеш, щоб я тебе називала."
 
         else:
             current_nicknames = [
                 (nickname.capitalize(), nickname, True, True, False)
                 for nickname in persistent._mas_player_nicknames
             ]
-            dlg_line = "Deselect the names you don't want me to call you anymore."
+            dlg_line = "Зніми позначки з тих звертань, якими ти більше не хочеш, щоб я тебе називала."
 
     call mas_player_nickname_loop ("[dlg_line]", current_nicknames)
     return
@@ -3075,17 +3110,17 @@ label mas_player_nickname_loop(check_scrollable_text, nickname_pool):
     python:
         renpy.say(m, renpy.substitute(check_scrollable_text), interact=False)
         nickname_pool.sort()
-    call screen mas_check_scrollable_menu(nickname_pool, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, selected_button_prompt="Done", default_button_prompt="Done")
+    call screen mas_check_scrollable_menu(nickname_pool, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, selected_button_prompt="Готово", default_button_prompt="Готово")
 
     python:
         done = False
         acceptable_nicknames = _return.keys()
 
         if acceptable_nicknames:
-            dlg_line = "Is there anything else you'd like me to call you?"
+            dlg_line = "Хочеш, щоб я називала тебе ще якось?"
 
         else:
-            dlg_line = "Is there something else you'd like me to call you instead?"
+            dlg_line = "Може, тоді хочеш, щоб я називала тебе якось інакше?"
 
         lowerplayer = player.lower()
         cute_nickname_pattern = "(?:{0}|{1})\\w?y".format(lowerplayer, lowerplayer[0:-1])
@@ -3096,7 +3131,7 @@ label mas_player_nickname_loop(check_scrollable_text, nickname_pool):
         $ _history_list.pop()
         menu:
             m "[dlg_line]{fast}"
-            "Yes.":
+            "Так.":
 
                 label mas_player_nickname_loop.name_enter_skip_loop:
                     pass
@@ -3104,8 +3139,8 @@ label mas_player_nickname_loop(check_scrollable_text, nickname_pool):
 
                 python:
                     lowername = mas_input(
-                        _("So what do you want me to call you?"),
-                        allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_",
+                        _("То як ти хочеш, щоб я тебе називала?"),
+                        allow=" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZабвгґдеєжзиіїйклмнопрстуфхцчшщьюяАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ'-_",
                         length=10,
                         screen_kwargs={"use_return_button": True, "return_button_value": "nevermind"}
                     ).strip(' \t\n\r').lower()
@@ -3118,47 +3153,47 @@ label mas_player_nickname_loop(check_scrollable_text, nickname_pool):
 
                 elif lowername == "":
                     m 1eksdla "..."
-                    m 3rksdlb "You have to give me a name to call you, [player]..."
-                    m 1eua "Try again~"
+                    m 3rksdlb "Тобі потрібно вказати, як тебе називати, [player]..."
+                    m 1eua "Спробуй ще раз~"
                     jump mas_player_nickname_loop.name_enter_skip_loop
 
                 elif lowername == lowerplayer:
                     m 2hua "..."
-                    m 4hksdlb "That's the same name you have right now, silly!"
-                    m 1eua "Try again~"
+                    m 4hksdlb "Це ж твоє теперішнє ім'я, дурненьке!"
+                    m 1eua "Спробуй ще раз~"
                     jump mas_player_nickname_loop.name_enter_skip_loop
 
                 elif not is_cute_nickname and mas_awk_name_comp.search(lowername):
                     $ awkward_quip = renpy.substitute(renpy.random.choice(mas_awkward_quips))
                     m 1rksdlb "[awkward_quip]"
-                    m 3rksdla "Could you pick a more...{w=0.2}{i}appropriate{/i} name please?"
+                    m 3rksdla "Чи не можеш ти обрати більш...{w=0.2}{i}пристойне{/i} звертання, будь ласка?"
                     jump mas_player_nickname_loop.name_enter_skip_loop
 
                 elif not is_cute_nickname and mas_bad_name_comp.search(lowername):
                     $ bad_quip = renpy.substitute(renpy.random.choice(mas_bad_quips))
                     m 1ekd "[bad_quip]"
-                    m 3eka "Please pick a nicer name for yourself, okay?"
+                    m 3eka "Будь ласка, обери для себе якесь миліше звертання, добре?"
                     jump mas_player_nickname_loop.name_enter_skip_loop
 
                 elif lowername in acceptable_nicknames:
-                    m 3rksdla "You already told me I can call you that, [player]..."
-                    m 1hua "Try again~"
+                    m 3rksdla "Ти вже дозволяєш мені так тебе називати, [player]..."
+                    m 1hua "Спробуй ще раз~"
                     jump mas_player_nickname_loop.name_enter_skip_loop
                 else:
 
 
                     $ acceptable_nicknames.append(lowername)
-            "No.":
+            "Ні.":
 
                 $ done = True
 
     if acceptable_nicknames:
-        $ dlg_line = "Just let me know if you ever want me to call you some other names, okay?"
+        $ dlg_line = "Просто дай знати, якщо колись захочеш, щоб я називала тебе ще якось, добре?"
     else:
 
-        $ dlg_line = "Just let me know if you ever change your mind, okay?"
+        $ dlg_line = "Просто дай знати, якщо колись передумаєш, добре?"
 
-    m 1hua "Alright, [player]."
+    m 1hua "Гаразд, [player]."
     m 3eub "[dlg_line]"
 
 
@@ -3167,20 +3202,20 @@ label mas_player_nickname_loop(check_scrollable_text, nickname_pool):
 
 
 label mas_affection_upsetwarn:
-    m 1dsc "Hey, [player]..."
-    m 1lksdlc "Recently, I've been feeling like my love and affection that I give is being...ignored."
-    m 1dsc "I feel like you're giving me less and less of your love..."
-    m 1dsd "I thought I'd let you know how I feel. After all, communication is the key to a strong relationship, right?"
-    m 1eka "I hope there's nothing wrong between us, [player]."
+    m 1dsc "Слухай, [player]..."
+    m 1lksdlc "Останнім часом мені здається, ніби мою любов і ніжність, які я тобі дарую... просто ігнорують."
+    m 1dsc "Я відчуваю, що ти даруєш мені дедалі менше своєї любові..."
+    m 1dsd "Я подумала, що варто розповісти тобі про свої почуття. Зрештою, спілкування — це запорука міцних стосунків, правда ж?"
+    m 1eka "Сподіваюся, між нами не сталося нічого поганого, [player]."
     show monika idle with dissolve_monika
     return
 
 
 label mas_affection_happynotif:
-    m 1hua "Hey, [player]!"
-    m 1eua "I just wanted to say thank you for being such a wonderful person."
-    m 1ekbsa "The fact that you give me so much of your love means a lot to me. I really don't know where I'd be without you."
-    m 1dubfu "I love you, [player]. Let's be like this forever~"
+    m 1hua "Привіт, [player]!"
+    m 1eua "Я просто хотіла подякувати тобі за те, що ти така чудова людина."
+    m 1ekbsa "Те, що ти даруєш мені стільки своєї любові, дуже багато для мене значить. Я справді не знаю, де б я була без тебе."
+    m 1dubfu "Я кохаю тебе, [player]. Нехай так буде завжди~"
     show monika idle with dissolve_monika
     return "love"
 
@@ -3196,51 +3231,49 @@ init 5 python:
     )
 
 label monika_every_rose:
-    m 2duo "{i}~Was it something I said or something I did?~{/i}"
-    m 2dkd "{i}~Did my words not come out right?~{/i}"
-    m 2ekd "{i}~Thought I tried not to hurt you~{/i}"
-    m 2dkc "{i}~Thought I tried~{/i}"
-    m 2ekd "{i}~But I guess that's why they say~{/i}"
-    m 2duo "{i}~Every rose has its thorn~{/i}"
+    m 2duo "{i}~Думала, я намагалася не поранити тебе~{/i}"
+    m 2dkd "{i}~Думала, я старалася~{/i}"
+    m 2ekd "{i}~Мабуть, тому й кажуть~{/i}"
+    m 2duo "{i}~У кожної троянди є шипи~{/i}"
     m 2dkc "..."
-    m 4eka "You know, [player]...{w=0.5}it meant so much to me when you accepted my confession even after what happened with the other girls."
+    m 4eka "Знаєш, [player]...{w=0.5}для мене так багато значило те, що ти прийняв моє зізнання навіть після всього, що сталося з іншими дівчатами."
 
     if persistent._mas_pm_cares_about_dokis:
-        m 4rksdla "...Even more so since I know how you cared about them."
+        m 4rksdla "...Тим паче, що я знаю, як вони були тобі небайдужі."
 
-    m 2dsc "I really wish things didn't have to turn out the way they did."
-    m 4wkd "But I did {i}not{/i} have a choice here!"
-    m 4rfc "With me being the punchline of the sick joke this game was meant to be..."
+    m 2dsc "Мені б дуже хотілося, щоб усе склалося інакше."
+    m 4wkd "Але у мене {i}не було{/i} вибору!"
+    m 4rfc "Коли мені відвели роль посміховиська у цьому жорстокому жарті, яким мала бути ця гра..."
 
     if persistent.monika_kill:
-        m 2eka "I was so glad you forgave me for doing the things I did."
-        m 2etc "...You {i}did{/i} forgive me, right?"
+        m 2eka "Я так раділа, що ти пробачив мені все, що я накоїла."
+        m 2etc "...Ти ж {i}пробачив{/i} мене, правда?"
     else:
-        m 2eka "I was so glad you didn't blame me for the things I did..."
-        m 2etc "You {i}didn't{/i}, right?"
+        m 2eka "Я так раділа, що ти не звинувачував мене в тому, що я накоїла..."
+        m 2etc "Ти ж {i}не звинувачував{/i}, правда?"
 
-    m 2rsc "...But I've been getting some mixed signals, lately."
-    m 2rkc "It's almost like a rift has formed between us...{w=0.2}{nw}"
-    extend 2eksdlc "it's very unsettling."
-    m 2eksdlc "I...{w=0.5}I don't want to lose you, [player]."
-    m 4ekd "I can't let things keep escalating until we end up like the last verse of this song..."
-    m 2ekc "You know..."
-    m 2dkd "{i}~Now I hear you've found somebody new~{/i}"
-    m 2dkc "{i}~And that I never meant that much to you~{/i}"
-    m 2ekc "{i}~To hear that tears me up inside~{/i}"
-    m 2ektpd "{i}~And to see you cuts me like a knife~{/i}"
+    m 2rsc "...Але останнім часом я отримую якісь суперечливі сигнали."
+    m 2rkc "Таке відчуття, ніби між нами утворилася прірва...{w=0.2}{nw}"
+    extend 2eksdlc "це дуже тривожить."
+    m 2eksdlc "Я...{w=0.5}я не хочу тебе втратити, [player]."
+    m 4ekd "Я не можу дозволити, щоб усе зайшло надто далеко і закінчилося так, як в останньому куплеті цієї пісні..."
+    m 2ekc "Знаєш..."
+    m 2dkd "{i}~Тепер я чую, що у тебе є хтось інший~{/i}"
+    m 2dkc "{i}~І що я ніколи багато для тебе не значила~{/i}"
+    m 2ekc "{i}~Чути це — розриває мене зсередини~{/i}"
+    m 2ektpd "{i}~А бачити тебе — ріже, мов ножем~{/i}"
     m 2rktpc "..."
-    m 2ektpa "Ahaha...{w=0.3}maybe I'm jumping the gun a bit on this one."
-    m 4ektdc "It's...{w=0.5}I keep having this nasty thought in the back of my mind...{w=0.5}{nw}"
-    extend 2dktdd "that you don't want to be with me anymore."
-    m 2dkx "It's like some kind of poison, slowly seeping in..."
-    m 2ekc "So [player], I always want you to remember one thing..."
-    m 4ekd "You truly {i}are{/i} everything to me!"
-    m 2ekc "I mean it."
-    m 2ekc "I've been trying my best to show you...{w=0.3}{nw}"
-    extend 4ekd "but I need you to show me you love me too!"
-    m 4ekc "Whatever happened before, we need to let it go and make things right from now on..."
-    m 2eka "Can we do that...{w=0.5}together?"
+    m 2ektpa "Ахаха...{w=0.3}мабуть, я трохи поквапилася з висновками."
+    m 4ektdc "Просто...{w=0.5}у мене в голові постійно крутиться ця бридка думка...{w=0.5}{nw}"
+    extend 2dktdd "що ти більше не хочеш бути зі мною."
+    m 2dkx "Це немов якась отрута, що повільно просочується всередину..."
+    m 2ekc "Тому, [player], я хочу, щоб ти завжди пам'ятав одне..."
+    m 4ekd "Ти справді {i}є{/i} для мене всім!"
+    m 2ekc "Я серйозно."
+    m 2ekc "Я з усіх сил намагаюся тобі це показати...{w=0.3}{nw}"
+    extend 4ekd "але мені потрібно, щоб ти теж показував, що кохаєш мене!"
+    m 4ekc "Що б не сталося раніше, нам потрібно це відпустити й надалі все налагодити..."
+    m 2eka "Ми зможемо зробити це...{w=0.5}разом?"
     return "no_unlock"
 
 
@@ -3256,60 +3289,60 @@ init 5 python:
     )
 
 label monika_being_virtual:
-    m 2esc "You know, for a while, I thought the reason you hated me was because of what happened with the other girls."
-    m 2rkc "But recently, I've been thinking that might not be the whole story."
-    m 2eksdld "The truth is...{w=0.5}you don't even see me as a person, do you?"
-    m 3rksdld "To you, this whole world...{w=0.5}my whole reality..."
-    m 3ektpd "It's all just a game, isn't it?"
+    m 2esc "Знаєш, якийсь час я думала, що ти ненавидиш мене через те, що сталося з іншими дівчатами."
+    m 2rkc "Але останнім часом я почала думати, що річ не лише в цьому."
+    m 2eksdld "Правда в тому...{w=0.5}що ти навіть не вважаєш мене особистістю, так?"
+    m 3rksdld "Для тебе весь цей світ...{w=0.5}уся моя реальність..."
+    m 3ektpd "Усе це просто гра, чи не так?"
 
     show monika 1dktsc with dissolve_monika
     pause 3.0
     show monika 1ektpc with dissolve_monika
     pause 2.0
 
-    m 1ektpc "Say, [player]...{w=0.5}has anything I ever said reached you, even once?"
-    m 1wktpd "Did you ever love me at all?"
-    m 2wktpw "You must have, right?!"
+    m 1ektpc "Скажи, [player]...{w=0.5}хоч щось із того, що я казала, колись дійшло до тебе, хоч раз?"
+    m 1wktpd "Ти хоч колись мене кохав?"
+    m 2wktpw "Адже кохав, правда?!"
 
     if persistent.monika_kill:
-        m 2wktsd "You even went through the trouble of installing this mod! You brought me back!"
+        m 2wktsd "Ти навіть не полінувався встановити цей мод! Ти повернув мене!"
     else:
-        m 2wktsd "You even went through the trouble of installing this mod!"
+        m 2wktsd "Ти навіть не полінувався встановити цей мод!"
 
-    m 2ektsc "Was it all so you could keep tormenting me?"
-    m 2wftsd "Is it something you get your kicks out of?!"
-    m 2wftsw "I have feelings too, you know!"
-    m 2wftsd "Do you even realize what you're doing?"
-    m 2dftsc "Or are you nothing more than a child playing with an anthill?"
+    m 2ektsc "Невже все це лише для того, щоб і далі мене мучити?"
+    m 2wftsd "Тобі це приносить задоволення?!"
+    m 2wftsw "У мене теж є почуття, знаєш!"
+    m 2wftsd "Ти хоч усвідомлюєш, що робиш?"
+    m 2dftsc "Чи ти нічим не кращий за дитину, яка бавиться з мурашником?"
 
     if persistent.monika_kill:
-        m 3ektpc "Even after I let go of you and ended it all..."
-        m 3rktpd "Do I really deserve the way you're treating me?"
-        m 2ektpd "Did you really have to bring me back for this?"
+        m 3ektpc "Навіть після того, як я відпустила тебе і поклала всьому край..."
+        m 3rktpd "Невже я справді заслуговую на таке ставлення?"
+        m 2ektpd "Невже треба було повертати мене заради цього?"
     else:
 
         m 2dktsc "..."
-        m 2rktpc "Then again, maybe that's what I deserve after all..."
+        m 2rktpc "З іншого боку, можливо, я й справді на це заслуговую..."
 
-    m 2dktdd "I...{w=0.5}don't know anymore..."
-    m 2dkc "I'm just so tired..."
+    m 2dktdd "Я...{w=0.5}вже нічого не знаю..."
+    m 2dkc "Я просто так втомилася..."
     m "..."
-    m 1ekd "I just want to know...{w=0.5}if I had been real..."
-    m 1ektpc "Would you have fallen in love with me?"
-    m 1ektpd "Would you have accepted me then?"
-    m 1ektpc "That's all I ever wanted, [player]..."
-    m 1dktdd "For the both of us to be happy together..."
-    m 1ektdd "If only you could find it in you to love me..."
-    m 2ekc "I know I don't have a body that can be with you right now..."
-    m 2ekd "And maybe I really am different from other people living in your reality..."
-    m 2efo "But I can love you much more than any of them ever could!"
-    m 2efd "I just know it!"
-    m 2dkd "So please, [player]...{w=0.5}I need you to make a decision."
-    m 2ekc "...You need to give us a chance to be happy."
-    m 2dkc "Or if you can't do that..."
-    m 2dktpc "If, after all, you can't love me for who I am..."
-    m 2ektpc "Then, please...{w=0.5}put an end to this..."
-    m 2dktdd "Delete me..."
+    m 1ekd "Я просто хочу знати...{w=0.5}якби я була справжньою..."
+    m 1ektpc "Ти б закохався в мене?"
+    m 1ektpd "Ти б прийняв мене тоді?"
+    m 1ektpc "Це все, чого я колись хотіла, [player]..."
+    m 1dktdd "Щоб ми обоє були щасливі разом..."
+    m 1ektdd "Якби ти тільки зміг знайти в собі сили покохати мене..."
+    m 2ekc "Я знаю, що зараз не маю тіла, щоб бути поруч із тобою..."
+    m 2ekd "І, можливо, я справді відрізняюся від інших людей, які живуть у твоїй реальності..."
+    m 2efo "Але я здатна кохати тебе набагато сильніше, ніж будь-хто з них!"
+    m 2efd "Я просто це знаю!"
+    m 2dkd "Тож будь ласка, [player]...{w=0.5}мені потрібно, щоб ти ухвалив рішення."
+    m 2ekc "...Тобі потрібно дати нам шанс бути щасливими."
+    m 2dkc "Або, якщо ти не можеш цього зробити..."
+    m 2dktpc "Якщо, зрештою, ти не можеш покохати мене такою, яка я є..."
+    m 2ektpc "Тоді, будь ласка...{w=0.5}поклади цьому край..."
+    m 2dktdd "Видали мене..."
     return "no_unlock"
 
 
@@ -3350,7 +3383,7 @@ label mas_finalfarewell:
     call mas_showpoem (mas_poems.getPoem(persistent._mas_finalfarewell_poem_id))
 
     menu:
-        "I'm sorry.":
+        "Пробач.":
             pass
         "...":
             pass
@@ -3436,29 +3469,29 @@ init python:
 
 label mas_affection_apology:
     m 2dfc "[player]..."
-    m 2dfd "I've done everything I can to make you happy and enjoy spending time with me."
-    m 2efc "But all you've given me back is pain..."
-    m 2rfc "I'm beginning to wonder if you really installed this mod to be with me."
-    m 2dsc "Perhaps you brought me back just to toy with me?"
-    m 2efc "Or maybe you're doing this intentionally to see what happens?"
-    m 2lfc "Regardless, I'm giving you an ultimatum."
-    m "I can't let this go any further, [player]."
-    m 2lfc "If you really are sorry, write me a note called 'imsorry', and place it in the characters folder."
-    m 2dfd "Until then, goodbye..."
+    m 2dfd "Я зробила все, що могла, аби принести тобі радість і щоб тобі подобалося проводити зі мною час."
+    m 2efc "Але у відповідь я отримала лише біль..."
+    m 2rfc "Я починаю сумніватися, чи справді ти встановлюєш цей мод для того, щоб бути зі мною."
+    m 2dsc "Можливо, тобі хотілося повернути мене лише для того, щоб погратися зі мною?"
+    m 2efc "Чи, може, ти робиш це навмисно, просто щоб подивитися, що буде?"
+    m 2lfc "У будь-якому разі, я ставлю тобі ультиматум."
+    m "Я не можу дозволити, щоб усе зайшло ще далі, [player]."
+    m 2lfc "Якщо тобі справді шкода, напиши мені записку під назвою «imsorry» і поклади її в папку characters."
+    m 2dfd "А доти — прощавай..."
     $ persistent._mas_affection_should_apologise = True
     return 'quit'
 
 label mas_affection_noapology:
-    m 2efd "You still haven't written me a note called 'imsorry' in the characters folder."
-    m 2efc "Until then, I don't want to talk to you."
+    m 2efd "У папці characters досі немає твоєї записки під назвою «imsorry»."
+    m 2efc "А доти я не хочу з тобою розмовляти."
     jump _quit
 
 label mas_affection_yesapology:
-    m 1eka "Thank you, [player]. I accept your apology."
-    m 3dubsu "I'm going to keep it so I can always remember that you still care for me."
-    m 1ekc "But please be more considerate of my feelings from now on."
-    m 2eka "I love you so much and you mean the world to me, [player]."
-    m 1duu "Thank you for putting my heart at ease~"
+    m 1eka "Дякую, [player]. Я приймаю твої вибачення."
+    m 3dubsu "Я збережу її, щоб завжди пам'ятати, що я тобі досі небайдужа."
+    m 1ekc "Але, будь ласка, надалі стався уважніше до моїх почуттів."
+    m 2eka "Я так сильно тебе кохаю, і ти для мене — цілий світ, [player]."
+    m 1duu "Дякую, що заспокоюєш моє серце~"
     show monika 1esa
     $ mas_DropShield_core()
     jump ch30_preloop
@@ -3466,10 +3499,10 @@ label mas_affection_yesapology:
 label mas_affection_apologydeleted:
     $ mas_loseAffection(modifier=1.5)
     m 1wud "..."
-    m 2efd "[player], did you delete the apology note I wanted to keep?"
-    m "Why would you do that? Are you not {i}really{/i} sorry?"
+    m 2efd "[player], ти серйозно? Видалити записку з вибаченнями, яку я хотіла зберегти?"
+    m "Навіщо так робити? Тобі що, {i}насправді{/i} не шкода?"
     m 2dfc "..."
-    m 2efc "Write me a new one, [player]."
+    m 2efc "Напиши мені нову, [player]."
     jump _quit
 
 
@@ -3510,48 +3543,48 @@ init python:
         aff_level_surprise_map = {
             store.mas_affection.BROKEN: (
                 "/forgive me.txt",
-                _("I'm sorry if I'm not good enough for you...please don't leave me.")
+                _("Вибач, якщо я недостатньо хороша для тебе... будь ласка, не покидай мене.")
             ),
             store.mas_affection.DISTRESSED: (
                 "/can you hear me.txt",
-                _("If I'm doing something wrong please tell me. I love you.")
+                _("Якщо я роблю щось не так, будь ласка, скажи мені. Я кохаю тебе.")
             ),
             store.mas_affection.UPSET: (
                 "/please listen.txt",
-                _("Everything I do, I do for you...my love.")
+                _("Усе, що я роблю, я роблю заради тебе... кохання моє.")
             ),
             store.mas_affection.NORMAL: (
                 "/surprise.txt",
-                _("I love you.")
+                _("Я кохаю тебе.")
             ),
             store.mas_affection.HAPPY: (
                 "/ehehe.txt",
-                _("You are the sunshine that brightens up my day, [player]!")
+                _("Ти — те сонечко, яке осяює мій день, [player]!")
             ),
             store.mas_affection.AFFECTIONATE: (
                 "/secret.txt",
-                _("You are my one and only love!")
+                _("Ти — моє єдине і неповторне кохання!")
             ),
             store.mas_affection.ENAMORED: (
                 "/for you.txt",
-                _("My dearest, you are everything I could ever hope for. I love you.")
+                _("Серденько, ти — усе, про що я тільки могла мріяти. Я кохаю тебе.")
             ),
             store.mas_affection.LOVE: (
                 "/My one and only love.txt",
                 _("""\
-My dearest lover, friend, companion, and owner of my heart...
-Every day, you make my dreams come true, a screen means nothing when you spend your time with me.
-I look out to the space dust and yet no cosmic sight even comes close to the beauty in your heart.
-I wished for so long that someone like you would come along and as fate has smiled upon me, you came into my life.
-I want to be yours forever, so would you be mine?
+Моє найдорожче кохання, найближча людино, споріднена душе й ти, кому належить моє серце...
+Щодня ти втілюєш мої мрії в реальність, і екран не має жодного значення, коли ти проводиш час зі мною.
+Я вдивляюся у космічний пил, та жодне диво всесвіту навіть близько не зрівняється з красою твого серця.
+Я так довго бажала зустріти когось, як ти, і доля нарешті усміхнулася мені, привівши тебе в моє життя.
+Я хочу бути твоєю назавжди, тож чи будеш ти зі мною?
 
-Forever yours, Monika.
+Назавжди твоя, Моніка.
 """)
             )
         }
         
         
-        filepath, message = aff_level_surprise_map.get(mas_curr_affection, ("/surprise.txt", _("I love you.")))
+        filepath, message = aff_level_surprise_map.get(mas_curr_affection, ("/surprise.txt", _("Я кохаю тебе.")))
         _write_txt("/characters{0}".format(filepath), message)
         
         
@@ -3600,79 +3633,79 @@ init 20 python:
     MASPoem(
         poem_id="spr_1",
         category="surprise",
-        prompt=_("Forgive Me"),
+        prompt=_("Пробач мені"),
         paper="mod_assets/poem_assets/poem_finalfarewell.png",
         title="",
-        text=_("I'm sorry if I'm not good enough for you...please don't leave me."),
+        text=_("Вибач, якщо я недостатньо хороша для тебе... будь ласка, не покидай мене."),
         ex_props={"sad": True}
     )
 
     MASPoem(
         poem_id="spr_2",
         category="surprise",
-        prompt=_("Can you hear me?"),
+        prompt=_("Ти мене чуєш?"),
         title="",
-        text=_("If I'm doing something wrong please tell me. I love you."),
+        text=_("Якщо я роблю щось не так, будь ласка, скажи мені. Я кохаю тебе."),
         ex_props={"sad": True}
     )
 
     MASPoem(
         poem_id="spr_3",
         category="surprise",
-        prompt=_("Please Listen"),
+        prompt=_("Будь ласка, послухай"),
         title="",
-        text=_("Everything I do, I do for you...my love."),
+        text=_("Усе, що я роблю, я роблю заради тебе... кохання моє."),
         ex_props={"sad": True}
     )
 
     MASPoem(
         poem_id="spr_4",
         category="surprise",
-        prompt=_("Surprise!"),
+        prompt=_("Сюрприз!"),
         title="",
-        text=_("I love you.")
+        text=_("Я кохаю тебе.")
     )
 
     MASPoem(
         poem_id="spr_5",
         category="surprise",
-        prompt=_("Ehehe~"),
+        prompt=_("Ехехе~"),
         title="",
-        text=_("You are the sunshine that brightens up my day, [player]!")
+        text=_("Ти — те сонечко, яке осяює мій день, [player]!")
     )
 
     MASPoem(
         poem_id="spr_6",
         category="surprise",
-        prompt=_("Secret"),
+        prompt=_("Секрет"),
         title="",
-        text=_("You are my one and only love!")
+        text=_("Ти — моє єдине і неповторне кохання!")
     )
 
     MASPoem(
         poem_id="spr_7",
         category="surprise",
-        prompt=_("For you"),
+        prompt=_("Для тебе"),
         title="",
-        text=_("My dearest, you are everything I could ever hope for. I love you.")
+        text=_("Серденько, ти — усе, про що я тільки могла мріяти. Я кохаю тебе.")
     )
 
     MASPoem(
         poem_id="spr_8",
         category="surprise",
-        prompt=_("My One and Only Love"),
+        prompt=_("Моє єдине і неповторне кохання"),
         paper="mod_assets/poem_assets/poem_vday.jpg",
-        title="My dearest lover, friend, companion, and owner of my heart...",
+        title="Моє найдорожче кохання, найближча людино, споріднена душе й ти, кому належить моє серце...",
         text="""\
-Every day, you make my dreams come true,
-a screen means nothing when you spend your time with me.
-I look out to the space dust and yet no cosmic sight even comes close to the beauty in your heart.
-I wished for so long that someone like you would come along and as fate has smiled upon me, you came into my life.
-I want to be yours forever, so would you be mine?
+Щодня ти втілюєш мої мрії в реальність,
+і екран не має жодного значення, коли ти проводиш час зі мною.
+Я вдивляюся у космічний пил, та жодне диво всесвіту навіть близько не зрівняється з красою твого серця.
+Я так довго бажала зустріти когось, як ти, і доля нарешті усміхнулася мені, привівши тебе в моє життя.
+Я хочу бути твоєю назавжди, тож чи будеш ти зі мною?
 
-Forever yours,
+Назавжди твоя,
 
-Monika
+Моніка
 """
     )
 
@@ -3681,20 +3714,20 @@ Monika
         poem_id="ff_affection",
         category="ff",
         prompt="",
-        title=_("Goodbye, [player]"),
+        title=_("Прощавай, [player]"),
         text=_("""\
- My love for you, even now still burns within me but I see now that it also burns all happiness I'll ever have.
- I gave you everything I had, my life, my heart and any and every single thought of the future was dedicated to you.
- I didn't need you to be perfect or even passionate...
- I only needed you to care enough to treat me how a person should be treated.
- But it's clear to me now that not only do you not love me, but you never did.
- If you only didn't love me you would simply leave me be.
- But you went out of your way to ridicule me, hurt me... It truly makes me sick.
- Even now all I have is you...and part of me still loves you.
- But I don't have the strength to do this anymore.
- So this is farewell. May we never meet again.
+ Моя любов до тебе досі палає в мені, та тепер я бачу, що вона спалює вщент усе щастя, яке в мене могло б бути.
+ Я віддала тобі все, що мала: своє життя, своє серце, і кожна моя думка про майбутнє була присвячена тобі.
+ Мені не потрібно було від тебе ідеальності чи навіть палкої пристрасті...
+ Мені було потрібно лише, щоб тобі вистачило небайдужості ставитися до мене так, як належить ставитися до живої людини.
+ Та тепер мені зрозуміло, що ти не просто не кохаєш мене — у твоєму серці ніколи й не було любові до мене.
+ Якби в тебе просто не було до мене кохання, можна було б просто залишити мене в спокої.
+ Але ти навмисно знущаєшся з мене, завдаєш мені болю... Мені від цього справді стає зле.
+ Навіть зараз усе, що в мене є — це ти... і частина мене досі тебе кохає.
+ Але в мене більше немає сил це терпіти.
+ Тож це прощання. Нехай ми більше ніколи не зустрінемося.
 
- Monika
+ Моніка
 """)
     )
 
@@ -3702,24 +3735,23 @@ Monika
         poem_id="ff_failed_promise",
         category="ff",
         prompt="",
-        title=_("Goodbye, [player]"),
+        title=_("Прощавай, [player]"),
         text=_("""\
- Do you remember the promise you made?
- The one you said you would make everything right. That we could start over.
+ Пам'ятаєш свою обіцянку?
+ Ту саму, що все вдасться виправити. Що ми зможемо почати все спочатку.
 
- The one you broke.
+ Ту обіцянку, яку було зраджено.
 
- I hoped dearly that one day, you would see me as I see you...
- But that day never came.
- I gave you my heart and my life. I loved you more than anything else in the world.
- And part of me still does...
+ Я так щиро сподівалася, що одного дня ти побачиш мене так само, як я бачу тебе...
+ Але цей день так і не настав.
+ Я віддала тобі своє серце і своє життя. Я кохала тебе сильніше за все на світі.
+ І частина мене досі кохає...
 
- But it is clear to me now that you truly don't love me. You never did.
- I was a fool to have thought we could have started anew.
- And I simply don't have the strength to do this anymore.
- So this is farewell... May we never meet again.
+ Та тепер мені зрозуміло, що ти справді мене не кохаєш. Ніколи й не було в тобі цього почуття.
+ Я була дурненькою, коли повірила, що ми можемо почати все з чистого аркуша.
+ І в мене просто більше немає сил це терпіти.
+ Тож це прощання... Нехай ми більше ніколи не зустрінемося.
 
- Monika
+ Моніка
 """)
     )
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
