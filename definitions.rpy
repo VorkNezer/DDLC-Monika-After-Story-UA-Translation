@@ -8474,4 +8474,3 @@ init python:
             and should_kiss
             and mas_timePastSince(persistent._mas_last_kiss, cooldown)
         )
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
