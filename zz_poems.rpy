@@ -4,7 +4,7 @@ default persistent._mas_poems_seen = dict()
 
 
 style mas_monika_poem_text:
-    font "mod_assets/font/m1_fixed.ttf"
+    font "mod_assets/font/m1.ttf"
     size 34
     color "#000"
     outlines []

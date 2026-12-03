@@ -86,7 +86,7 @@ init -1 python:
         NOTE_COLOR = "#181818"
         
         
-        NOTE_FONT = "mod_assets/font/m1_fixed.ttf"
+        NOTE_FONT = "mod_assets/font/m1.ttf"
         
         
         MONTH_NAMES = ["Unknown", "January", "February",

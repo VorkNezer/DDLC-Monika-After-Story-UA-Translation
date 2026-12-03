@@ -349,7 +349,7 @@ style generic_fancy_check_button_disabled is generic_fancy_check_button:
 
 style generic_fancy_check_button_text is gui_button_text:
     properties gui.button_text_properties("generic_fancy_check_button")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     color "#BFBFBF"
     hover_color "#000000"
     selected_color "#000000"
@@ -359,7 +359,7 @@ style generic_fancy_check_button_text is gui_button_text:
 
 style generic_fancy_check_button_text_dark is gui_button_text_dark:
     properties gui.button_text_properties("generic_fancy_check_button_dark")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     color "#BFBFBF"
     hover_color "#FFAA99"
     selected_color "#FFAA99"
@@ -369,7 +369,7 @@ style generic_fancy_check_button_text_dark is gui_button_text_dark:
 
 style generic_fancy_check_button_disabled_text is generic_fancy_check_button:
     properties gui.button_text_properties("generic_fancy_check_button")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     color "#8C8C8C"
     outlines []
     yoffset 3
@@ -400,13 +400,13 @@ init -1 python:
 
 
     gui.default_font = FontGroup().add(
-        "mod_assets/font/SourceHanSansK-Regular.otf", 0xac00, 0xd7a3 
+        "mod_assets/font/SourceSans3-Regular.ttf", 0xac00, 0xd7a3 
     ).add(
-        "mod_assets/font/SourceHanSansSC-Regular.otf", 0x4e00, 0x9faf 
+        "mod_assets/font/SourceSans3-Regular.ttf", 0x4e00, 0x9faf 
     ).add(
         "mod_assets/font/mplus-2p-regular.ttf", 0x3000, 0x4dff  
     ).add(
-        "gui/font/Aller_Rg.ttf", 0x0000, 0xffff 
+        "mod_assets/font/ComicSansMS.ttf", 0x0000, 0xffff 
     )
     gui.interface_font = gui.default_font
     gui.button_text_font = gui.default_font
@@ -416,9 +416,9 @@ init -1 python in mas_ui:
     import store
 
     music_menu_font = store.FontGroup().add( 
-        "mod_assets/font/SourceHanSansK-Regular.otf", 0xac00, 0xd7a3 
+        "mod_assets/font/SourceSans3-Regular.ttf", 0xac00, 0xd7a3 
     ).add(
-        "mod_assets/font/SourceHanSansSC-Regular.otf", 0x4e00, 0x9faf 
+        "mod_assets/font/SourceSans3-Regular.ttf", 0x4e00, 0x9faf 
     ).add(
         "mod_assets/font/mplus-2p-regular.ttf", 0x0000, 0xffff  
     )

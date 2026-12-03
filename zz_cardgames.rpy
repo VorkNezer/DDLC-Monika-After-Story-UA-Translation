@@ -469,7 +469,7 @@ init 5 python in mas_nou:
             2: [
                 (_("Oh my gosh!{w=0.2} How many of these do you have?!"),),
                 (_("Ehehe~ I thought this was a simple game between lovers, not a competition..."), _("Guess I was wrong~")),
-                (_("{color=#d31f1f}{font=gui/font/VerilySerifMono.otf}Monika will remember this.{/font}{/color}"),)
+                (_("{color=#d31f1f}{font=mod_assets/font/ComicSansMS.ttf}Monika will remember this.{/font}{/color}"),)
             ]
         }
         
@@ -5282,13 +5282,13 @@ style nou_text:
     size 30
     color "#000"
     outlines []
-    font "gui/font/m1.ttf"
+    font "mod_assets/font/m1.ttf"
 
 style nou_text_dark:
     size 30
     color "#000"
     outlines []
-    font "gui/font/m1.ttf"
+    font "mod_assets/font/m1.ttf"
 
 transform nou_note_rotate_left:
     rotate -23

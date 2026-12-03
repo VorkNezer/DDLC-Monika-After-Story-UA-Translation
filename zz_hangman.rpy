@@ -111,7 +111,7 @@ transform hangman_monika_i(z=0.80):
 
 style hangman_text:
     yalign 0.5
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     size 30
     color "#000"
     outlines []
@@ -163,7 +163,7 @@ init -1 python in mas_hangman:
     LETTER_SPACE = 10.0
 
 
-    WORD_FONT = "mod_assets/font/m1_fixed.ttf"
+    WORD_FONT = "mod_assets/font/m1.ttf"
     WORD_SIZE = 36
     WORD_OUTLINE = []
     WORD_COLOR = "#202020"
