@@ -58,13 +58,13 @@ define -2 gui.interface_text_color = '#ffffff'
 
 
 
-define -2 gui.default_font = "gui/font/Aller_Rg.ttf"
+define -2 gui.default_font = "mod_assets/font/ComicSansMS.ttf"
 
 
-define -2 gui.name_font = "gui/font/RifficFree-Bold.ttf"
+define -2 gui.name_font = "mod_assets/font/ComicSansMS-Bold.ttf"
 
 
-define -2 gui.interface_font = "gui/font/Aller_Rg.ttf"
+define -2 gui.interface_font = "mod_assets/font/ComicSansMS.ttf"
 
 
 define -2 gui.text_size = 24
@@ -460,4 +460,3 @@ init -2 python:
         
         
         gui.quick_button_text_size = 20
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
