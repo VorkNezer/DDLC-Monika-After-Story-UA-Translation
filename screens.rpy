@@ -249,7 +249,7 @@ init -1 style default_monika is normal:
     slow_cps 30
 
 init -1 style edited is default:
-    font "gui/font/VerilySerifMono.otf"
+    font "mod_assets/font/ComicSansMS.ttf"
     kerning 8
     outlines [(10, "#000", 0, 0)]
     pos (gui.text_xpos, gui.text_ypos)
@@ -260,7 +260,7 @@ init -1 style edited is default:
     layout "greedy"
 
 init -1 style edited_dark is default:
-    font "gui/font/VerilySerifMono.otf"
+    font "mod_assets/font/ComicSansMS.ttf"
     kerning 8
     outlines []
     pos (gui.text_xpos, gui.text_ypos)
@@ -297,7 +297,7 @@ init -1 style splash_text:
 
 init -1 style poemgame_text:
     yalign 0.5
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     size 30
     color "#000"
     outlines []
@@ -306,7 +306,7 @@ init -1 style poemgame_text:
 
 init -1 style poemgame_text_dark:
     yalign 0.5
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     size 30
     color "#000"
     outlines []
@@ -956,7 +956,7 @@ init -1 style navigation_button_dark is gui_button:
 
 init -1 style navigation_button_text is gui_button_text:
     properties gui.button_text_properties("navigation_button")
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     color "#fff"
     outlines [(4, "#b59", 0, 0), (2, "#b59", 2, 2)]
     hover_outlines [(4, "#fac", 0, 0), (2, "#fac", 2, 2)]
@@ -964,7 +964,7 @@ init -1 style navigation_button_text is gui_button_text:
 
 init -1 style navigation_button_text_dark is gui_button_text_dark:
     properties gui.button_text_properties("navigation_button_dark")
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     color "#FFD9E8"
     outlines [(4, "#DE367E", 0, 0), (2, "#DE367E", 2, 2)]
     hover_outlines [(4, "#FF80B7", 0, 0), (2, "#FF80B7", 2, 2)]
@@ -1194,14 +1194,14 @@ init -1 style game_menu_label_dark is gui_label:
     ysize 120
 
 init -1 style game_menu_label_text is gui_label_text:
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     size gui.title_text_size
     color "#fff"
     outlines [(6, "#b59", 0, 0), (3, "#b59", 2, 2)]
     yalign 0.5
 
 init -1 style game_menu_label_text_dark is gui_label_text:
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     size gui.title_text_size
     color "#FFD9E8"
     outlines [(6, "#DE367E", 0, 0), (3, "#DE367E", 2, 2)]
@@ -1694,14 +1694,14 @@ init -1 style pref_label_dark is gui_label:
     bottom_margin 2
 
 init -1 style pref_label_text is gui_label_text:
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     size 24
     color "#fff"
     outlines [(3, "#b59", 0, 0), (1, "#b59", 1, 1)]
     yalign 1.0
 
 init -1 style pref_label_text_dark is gui_label_text:
-    font "gui/font/RifficFree-Bold.ttf"
+    font "mod_assets/font/ComicSansMS-Bold.ttf"
     size 24
     color "#FFD9E8"
     outlines [(3, "#DE367E", 0, 0), (1, "#DE367E", 1, 1)]
@@ -1734,12 +1734,12 @@ init -1 style radio_button_dark is gui_button_dark:
 
 init -1 style radio_button_text is gui_button_text:
     properties gui.button_text_properties("radio_button")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     outlines []
 
 init -1 style radio_button_text_dark is gui_button_text_dark:
     properties gui.button_text_properties("radio_button_dark")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     color "#8C8C8C"
     hover_color "#FF80B7"
     selected_color "#DE367E"
@@ -1769,12 +1769,12 @@ init -1 style check_button_dark is gui_button_dark:
 
 init -1 style check_button_text is gui_button_text:
     properties gui.button_text_properties("check_button")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     outlines []
 
 init -1 style check_button_text_dark is gui_button_text_dark:
     properties gui.button_text_properties("check_button_dark")
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     color "#8C8C8C"
     hover_color "#FF80B7"
     selected_color "#DE367E"
@@ -3117,7 +3117,7 @@ init -501 screen mas_generic_poem(_poem, paper="paper", _styletext="monika_text"
 
 
 init -1 style chibika_note_text:
-    font "gui/font/Halogen.ttf"
+    font "mod_assets/font/ComicSansMS.ttf"
     size 28
     color "#000"
     outlines []
@@ -3236,4 +3236,3 @@ init -501 screen mas_apikeys() tag menu:
                                 layout "nobreak"
                                 color mas_globals.button_text_insensitive_color
                                 font mas_ui.MONO_FONT
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
