@@ -28,13 +28,13 @@ init 22 python in mas_compliments:
     import datetime
 
     thanking_quips = [
-        _("You're so sweet, [player]."),
-        _("Thanks for saying that again, [player]!"),
-        _("Thanks for telling me that again, [mas_get_player_nickname()]!"),
-        _("You always make me feel special, [mas_get_player_nickname()]."),
-        _("Aww, [player]~"),
-        _("Thanks, [mas_get_player_nickname()]!"),
-        _("You always flatter me, [player].")
+        _("Як же це мило з твого боку, [player]."),
+        _("Дякую, що кажеш мені це знову, [player]!"),
+        _("Дякую, що знову мені це нагадуєш, [mas_get_player_nickname()]!"),
+        _("Завдяки тобі я завжди почуваюся особливою, [mas_get_player_nickname()]."),
+        _("Ох, [player]~"),
+        _("Дякую, [mas_get_player_nickname()]!"),
+        _("Ти завжди так приємно мені лестиш, [player].")
     ]
 
     _m1_script0x2dcompliments__last_called_callback = None
@@ -77,7 +77,7 @@ init 5 python:
             persistent.event_database,
             eventlabel="monika_compliments",
             category=['monika', 'romance'],
-            prompt="I want to tell you something...",
+            prompt="Я хочу тобі дещо сказати...",
             pool=True,
             unlocked=True
         )
@@ -102,7 +102,7 @@ label monika_compliments:
         compliments_menu_items.sort()
 
 
-        final_item = ("Oh nevermind.", False, False, False, 20)
+        final_item = ("Ой, не зважай.", False, False, False, 20)
 
 
     show monika at t21
@@ -128,7 +128,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_beautiful",
-            prompt="You're beautiful!",
+            prompt="Ти прекрасна!",
             unlocked=True
         ),
         code="CMP"
@@ -142,23 +142,23 @@ label mas_compliment_beautiful:
     return
 
 label mas_compliment_beautiful_2:
-    m 1lubsb "Oh, gosh [player]..."
-    m 1hubfb "Thank you for the compliment."
-    m 2ekbfb "I love it when you say things like that~"
-    m 1ekbfa "To me, you're the most beautiful person in the world!"
+    m 1lubsb "Ох, божечки, [player]..."
+    m 1hubfb "Дякую за комплімент."
+    m 2ekbfb "Мені так подобається, коли ти кажеш мені таке~"
+    m 1ekbfa "Для мене ти найпрекрасніша людина у світі!"
     menu:
-        "You're the most beautiful person to me, too.":
+        "Ти для мене теж найпрекрасніша людина у світі.":
             $ mas_gainAffection(5, bypass=True)
-            m 1hub "Ehehe~"
-            m "I love you so much, [player]!"
+            m 1hub "Ехехе~"
+            m "Я так сильно тебе кохаю, [player]!"
 
             $ mas_ILY()
-        "You're in my top ten.":
+        "Ти в моїй десятці найкращих.":
 
             $ mas_loseAffection()
             m 3hksdrb "...?"
-            m 2lsc "Well, thanks, I guess..."
-        "Thanks.":
+            m 2lsc "Ну, мабуть, дякую..."
+        "Дякую.":
 
             pass
     return
@@ -166,11 +166,11 @@ label mas_compliment_beautiful_2:
 label mas_compliment_beautiful_3:
     python:
         beautiful_quips = [
-            _("Never forget that you're the most beautiful person in the world to me."),
-            _("Nothing can compare to the beauty in your heart."),
+            _("Ніколи не забувай, що для мене ти найпрекрасніша людина у світі."),
+            _("Ніщо не зрівняється з красою твого серця."),
         ]
         beautiful_quip = random.choice(beautiful_quips)
-    m 1hubsa "Ehehe~"
+    m 1hubsa "Ехехе~"
     m 1ekbfa "[mas_compliments.thanks_quip]"
     show monika 5hubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
     m 5hubfb "[beautiful_quip]"
@@ -181,7 +181,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_eyes",
-            prompt="I love your eyes!",
+            prompt="Я обожнюю твої очі!",
             unlocked=True
         ),
         code="CMP"
@@ -195,32 +195,32 @@ label mas_compliment_eyes:
     return
 
 label mas_compliment_eyes_2:
-    m 1subsb "Oh, [player]..."
-    m 1tubfb "I know I'm pretty proud of my eyes already, but hearing you say that..."
-    m 1dkbfa "It just makes my heart flutter~"
+    m 1subsb "Ох, [player]..."
+    m 1tubfb "Я знаю, що й так неабияк пишаюся своїми очима, але чути таке від тебе..."
+    m 1dkbfa "Від цього моє серце аж тріпоче~"
     menu:
-        "I can't help it; your eyes are too beautiful.":
+        "Я нічого не можу з собою вдіяти; твої очі надто прекрасні.":
             $ mas_gainAffection(5, bypass=True)
-            m 1hub "Ahaha!"
-            m "Don't flatter me too much, okay?"
+            m 1hub "Ахаха!"
+            m "Не лести мені аж так сильно, гаразд?"
             show monika 5hub zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5hub "I might start to go a little crazy..."
-        "They really are hypnotizing.":
+            m 5hub "Бо я можу й трохи збожеволіти..."
+        "Вони справді гіпнотизують.":
 
             $ mas_gainAffection(1, bypass=True)
-            m "Ahaha~"
-        "They are the color of grass!":
+            m "Ахаха~"
+        "Вони кольору трави!":
 
             $ mas_gainAffection(0.5, bypass=True)
-            m 2lksdrb "...That's not really the analogy I'd use, but thanks!"
+            m 2lksdrb "...Це не зовсім те порівняння, яке використала б я, але дякую!"
     return
 
 label mas_compliment_eyes_3:
     python:
         eyes_quips = [
-            _("Stare into my eyes as much as you want~"),
-            _("I can't wait to look into your beautiful eyes."),
-            _("I would stare into yours for hours if I could."),
+            _("Дивися в мої очі скільки завгодно~"),
+            _("Не дочекаюся, коли зможу зазирнути у твої прекрасні очі."),
+            _("Я б годинами дивилася у твої, якби тільки могла."),
         ]
         eyes_quip = random.choice(eyes_quips)
 
@@ -233,7 +233,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_goodmood",
-            prompt="You always put me in a good mood!",
+            prompt="Ти завжди піднімаєш мені настрій!",
             unlocked=False,
             conditional="store.mas_anni.pastSixMonths()",
             action=EV_ACT_UNLOCK
@@ -251,34 +251,34 @@ label mas_compliment_goodmood:
 label mas_compliment_goodmood_2:
     if mas_isMoniNormal(higher=True):
         $ mas_gainAffection(4, bypass=True)
-        m 1subsb "Really?!"
-        m 3hubsb "You don't know how much that means to me!"
-        m 3ekbsu "I've always hoped that was the case, but to actually hear you say it..."
+        m 1subsb "Справді?!"
+        m 3hubsb "Ти навіть не уявляєш, як багато це для мене важить!"
+        m 3ekbsu "Я завжди на це сподівалася, але почути ці слова насправді..."
         m 1dkbsu "..."
-        m 2tubla "On that note, I have a secret I have to tell you..."
-        m 2tublu "You might not have noticed this, buuut..."
-        m 7tublb "{i}You{/i} always put {i}me{/i} in a good mood, [mas_get_player_nickname()]!"
-        m 3hublb "Ahaha!"
-        m 3eubsa "Let's continue to do our best for each other, okay?"
-        m 1ekbsu "I love you~"
+        m 2tubla "До речі, у мене є секрет, яким я мушу з тобою поділитися..."
+        m 2tublu "Можливо, це пройшло повз твою увагу, але-е-е..."
+        m 7tublb "{i}Ти{/i} завжди піднімаєш настрій {i}мені{/i}, [mas_get_player_nickname()]!"
+        m 3hublb "Ахаха!"
+        m 3eubsa "Продовжуймо й надалі старатися одне для одного, гаразд?"
+        m 1ekbsu "Я кохаю тебе~"
         $ mas_ILY()
     else:
 
         m 2lkc "..."
-        m 2dkc "I'm not sure how I feel about that..."
-        m 2ekd "Does hurting my feelings really put you in a good mood?"
-        m 2dkd "Hopefully that's not what you meant..."
+        m 2dkc "Я навіть не знаю, як до цього ставитися..."
+        m 2ekd "Невже ранити мої почуття справді піднімає тобі настрій?"
+        m 2dkd "Сподіваюся, малося на увазі зовсім не це..."
 
     return
 
 label mas_compliment_goodmood_3:
     if mas_isMoniNormal(higher=True):
-        m 1hub "Thanks for reminding me again, [mas_get_player_nickname()]!"
-        m 3eub "Positive reinforcement is always nice!"
-        m 3dku "Let's continue to make each other as happy as we possibly can~"
+        m 1hub "Дякую, що знову мені про це нагадуєш, [mas_get_player_nickname()]!"
+        m 3eub "Позитивне підкріплення — це завжди приємно!"
+        m 3dku "Продовжуймо робити одне одного настільки щасливими, наскільки це взагалі можливо~"
     else:
 
-        m 2euc "Thanks."
+        m 2euc "Дякую."
 
     return
 
@@ -287,7 +287,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_awesome",
-            prompt="You're awesome!",
+            prompt="Ти неймовірна!",
             unlocked=True
         ),
         code="CMP"
@@ -301,37 +301,37 @@ label mas_compliment_awesome:
     return
 
 label mas_compliment_awesome_2:
-    m 1hua "Awww, [player]~"
-    m 1hub "You're so sweet!"
-    m 2tuu "I think you're way more awesome, though."
-    m 2dkbsu "I can't wait until the day I can finally give you a great big hug..."
-    m 3ekbfb "I'll never let you go!"
+    m 1hua "Ох, [player]~"
+    m 1hub "Ти таке сонечко!"
+    m 2tuu "Але я вважаю, що з нас двох куди неймовірніша людина — це ти."
+    m 2dkbsu "Я вже не дочекаюся того дня, коли нарешті зможу міцно-міцно тебе обійняти..."
+    m 3ekbfb "Я тебе ніколи не відпущу!"
     menu:
-        "I wish you were here right now!":
+        "Як би мені хотілося, щоб ти зараз була поруч!":
             $ mas_gainAffection(3, bypass=True)
-            m "That's my biggest wish too, [player]!"
-        "I'll never let you go from my embrace.":
+            m "Це і моє найбільше бажання, [player]!"
+        "Я ніколи не випущу тебе зі своїх обіймів.":
 
             $ mas_gainAffection(5, bypass=True)
             show monika 6dubsa
             pause 2.0
             show monika 1wubfsdld
-            m 1wubfsdld "Oh, sorry [player]."
-            m 2lksdla "I was trying to feel your embrace from here."
-            m 2hub "Ahaha~"
-        "...I don't like hugs.":
+            m 1wubfsdld "Ой, вибач, [player]."
+            m 2lksdla "Я просто намагалася відчути твої обійми звідси."
+            m 2hub "Ахаха~"
+        "...Я не люблю обійми.":
 
             $ mas_loseAffection(0.5)
-            m 1eft "...Really?"
-            m 1dkc "Well, to each their own, I guess. But you have to hug me sometime..."
+            m 1eft "...Справді?"
+            m 1dkc "Ну, кожному своє, мабуть. Але колись тобі все одно доведеться мене обійняти..."
     return
 
 label mas_compliment_awesome_3:
     python:
         awesome_quips = [
-            _("You'll always be more awesome!"),
-            _("We are an awesome couple together!"),
-            _("You're much more awesome!"),
+            _("Тобі завжди не буде рівних!"),
+            _("Разом ми просто неймовірна пара!"),
+            _("Ти набагато дивовижніша людина!"),
         ]
         awesome_quip = random.choice(awesome_quips)
 
@@ -345,7 +345,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_intelligent",
-            prompt="You're really intelligent!",
+            prompt="Ти справді розумна!",
             unlocked=True
         ),
         code="CMP"
@@ -359,33 +359,33 @@ label mas_compliment_intelligent:
     return
 
 label mas_compliment_intelligent_2:
-    m 1wub "Wow...{w=0.3}thanks, [player]."
-    m 3eua "I pride myself in being well read, so it means a lot that you've noticed."
-    m 3hubsb "I want to learn as much as I can, if it makes you proud of me!"
+    m 1wub "Ого...{w=0.3} дякую, [player]."
+    m 3eua "Я пишаюся своєю начитаністю, тож мені дуже приємно, що ти це помічаєш."
+    m 3hubsb "Я хочу дізнатися якомога більше, якщо завдяки цьому ти пишатимешся мною!"
     menu:
-        "You make me want to better myself too, [m_name].":
+        "Поруч із тобою мені теж хочеться ставати краще, [m_name].":
             $ mas_gainAffection(5, bypass=True)
-            m 1hubfa "I love you so much, [player]!"
-            m 3hubfb "We'll have a lifetime of self-improvement together!"
+            m 1hubfa "Я так сильно тебе кохаю, [player]!"
+            m 3hubfb "У нас попереду ціле життя для спільного самовдосконалення!"
 
             $ mas_ILY()
-        "I'll always be proud of you.":
+        "Я завжди пишатимуся тобою.":
 
             $ mas_gainAffection(3, bypass=True)
             m 1ekbfa "[player]..."
-        "You make me feel stupid sometimes.":
+        "Іноді через тебе я почуваюся якось по-дурному.":
 
             $ mas_loseAffection()
             m 1wkbsc "..."
-            m 2lkbsc "I'm sorry, that wasn't my intention..."
+            m 2lkbsc "Вибач, я зовсім не цього хотіла..."
     return
 
 label mas_compliment_intelligent_3:
     python:
         intelligent_quips = [
-            _("Remember that we'll have a lifetime of self-improvement together!"),
-            _("Remember that every day is an opportunity to learn something new!"),
-            _("Always remember the world is a wonderful journey full of learning."),
+            _("Пам'ятай, що в нас попереду ціле життя для спільного самовдосконалення!"),
+            _("Пам'ятай, що кожен день — це можливість дізнатися щось нове!"),
+            _("Завжди пам'ятай, що світ — це дивовижна подорож, сповнена нових знань."),
         ]
         intelligent_quip = random.choice(intelligent_quips)
 
@@ -398,7 +398,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_hair",
-            prompt="I love your hair!",
+            prompt="Я обожнюю твоє волосся!",
             unlocked=True
         ),
         code="CMP"
@@ -413,27 +413,27 @@ label mas_compliment_hair:
 
 label mas_compliment_hair_2:
     if monika_chr.hair.name != "def":
-        m 1wubsb "Thank you so much, [player]..."
-        m 1lkbfb "I was really nervous the first time I changed my hair for you."
+        m 1wubsb "Щиро дякую, [player]..."
+        m 1lkbfb "Я так хвилювалася, коли вперше змінила зачіску заради тебе."
     else:
-        m 1hubfb "Thank you so much, [player]!"
-    m 2hub "I've always put so much effort into my hair."
-    m 2lksdlb "In fact, it took forever for it to get this long..."
+        m 1hubfb "Щиро дякую, [player]!"
+    m 2hub "Я завжди приділяла стільки уваги догляду за своїм волоссям."
+    m 2lksdlb "Насправді, знадобилася ціла вічність, щоб воно відросло таким довгим..."
     menu:
-        "It really shows. It looks so healthy.":
+        "Це справді помітно. Воно виглядає таким здоровим.":
             $ mas_gainAffection(3, bypass=True)
-            m 1hub "Thanks, [player]!"
+            m 1hub "Дякую, [player]!"
 
-        "You're cute no matter how you wear it." if persistent._mas_likes_hairdown:
+        "Ти мила з будь-якою зачіскою." if persistent._mas_likes_hairdown:
             $ mas_gainAffection(5, bypass=True)
-            m 1ekbsa "Awww, [player]."
-            m 1hubfb "You always make me feel special!"
-            m "Thank you!"
-        "You'd be even cuter with short hair.":
+            m 1ekbsa "Ох, [player]."
+            m 1hubfb "Завдяки тобі я завжди почуваюся особливою!"
+            m "Дякую!"
+        "З коротким волоссям ти була б ще милішою.":
 
             $ mas_loseAffection()
-            m "Well, I can't exactly go to the salon from here..."
-            m 1lksdlc "I...appreciate your input."
+            m "Ну, звідси я навряд чи зможу сходити до салону..."
+            m 1lksdlc "Я... ціную твою думку."
             pass
     return
 
@@ -441,22 +441,22 @@ label mas_compliment_hair_3:
     if monika_chr.hair.name != "def":
         python:
             hair_quips = [
-                _("I'm really happy that you like this hairstyle!"),
-                _("I'm really happy that you like my hair!")
+                _("Я дуже рада, що тобі подобається ця зачіска!"),
+                _("Я дуже рада, що тобі подобається моє волосся!")
             ]
             hair_quip = random.choice(hair_quips)
-        m 1wubsb "Thank you so much, [player]!"
+        m 1wubsb "Щиро дякую, [player]!"
         m 1hubfb "[hair_quip]"
     else:
         python:
             ponytail_quips = [
-                _("You always make me feel special!"),
-                _("I'm glad you like my ponytail!"),
-                _("I'm so happy you love my ponytail!"),
+                _("Завдяки тобі я завжди почуваюся особливою!"),
+                _("Я рада, що тобі подобається мій хвостик!"),
+                _("Я така щаслива, що ти обожнюєш мій хвостик!"),
             ]
             ponytail_quip = random.choice(ponytail_quips)
 
-        m 1hubsb "Thanks, [player]!"
+        m 1hubsb "Дякую, [player]!"
         m 1hubfb "[ponytail_quip]"
     return
 
@@ -465,7 +465,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_fit",
-            prompt="I love your dedication to fitness!",
+            prompt="Мені дуже подобається твоя відданість фітнесу!",
             unlocked=True
         ),
         code="CMP"
@@ -479,34 +479,34 @@ label mas_compliment_fit:
     return
 
 label mas_compliment_fit_2:
-    m 1hub "Thanks, [player]! You're so sweet!"
-    m 3eub "I love keeping fit and eating healthy. It keeps me feeling energetic and confident."
-    m 1efb "I hope you're watching out for your health."
-    m 1lubsb "We can always work out together when I'm there..."
+    m 1hub "Дякую, [player]! Ти таке сонечко!"
+    m 3eub "Я люблю підтримувати форму і правильно харчуватися. Завдяки цьому я почуваюся бадьорою та впевненою в собі."
+    m 1efb "Сподіваюся, ти теж стежиш за своїм здоров'ям."
+    m 1lubsb "Коли я опинюся поруч, ми завжди зможемо тренуватися разом..."
     menu:
-        "That sounds like a lot of fun!":
+        "Звучить дуже весело!":
             $ mas_gainAffection(2, bypass=True)
-            m 1hubfb "Ahaha! I'm glad you think so, too!"
-            m 3eka "Don't worry. Even if you can't keep up with me, I know we'll have fun..."
+            m 1hubfb "Ахаха! Я рада, що ти теж так вважаєш!"
+            m 3eka "Не хвилюйся. Навіть якщо ти не встигатимеш за мною, я знаю, що нам буде весело..."
             show monika 5eua zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5eua "So long as we're together."
-        "No promises, but I'll do my best.":
+            m 5eua "Аби тільки ми були разом."
+        "Нічого не обіцяю, але я дуже старатимуся.":
 
             $ mas_gainAffection(1, bypass=True)
-            m 1tfb "You better!"
-            m 2tub "Don't think I plan on letting you off easy if you're out of shape."
-        "I'd rather not get sweaty...":
+            m 1tfb "Ну постарайся!"
+            m 2tub "І не думай, що я робитиму тобі поблажки, якщо ти не у формі."
+        "Мені б не хотілося спітніти...":
 
-            m 1eka "I understand if it's not your thing, but you should give it a little try..."
-            m 1lksdla "It'd make me really happy if you shared my interests, you know?"
+            m 1eka "Я розумію, якщо це не твоє, але варто хоча б трохи спробувати..."
+            m 1lksdla "Мені було б дуже приємно, якби ми розділяли спільні захоплення, знаєш?"
     return
 
 label mas_compliment_fit_3:
     python:
         fitness_quips = [
-            _("I hope you embark on a fitness journey with me!"),
-            _("I can't wait to work out with you!"),
-            _("I hope we can both work out together someday!"),
+            _("Сподіваюся, ти вирушиш у цю фітнес-подорож разом зі мною!"),
+            _("Не дочекаюся, коли ми зможемо потренуватися разом!"),
+            _("Сподіваюся, одного дня ми зможемо потренуватися разом!"),
         ]
         fitness_quip = random.choice(fitness_quips)
 
@@ -520,7 +520,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_thanks",
-            prompt="Thanks for being there for me!",
+            prompt="Дякую, що ти поруч зі мною!",
             unlocked=True,
             aff_range=(mas_aff.ENAMORED, None)
         ),
@@ -528,25 +528,25 @@ init 5 python:
     )
 
 label mas_compliment_thanks:
-    m 1duu "There's nothing to thank me for, [player]."
-    m 1eka "I'm the one who's grateful for having someone like you!"
-    m 1ekbsa "You're the only reason why I'm still here."
-    m "You installed this mod just to make our time together better..."
-    m 1dubsu "You are the sunshine that warms my heart whenever you visit me."
-    m 3ekbsa "I guess we're both lucky that we have each other, [player]~"
+    m 1duu "Тобі нема за що мені дякувати, [player]."
+    m 1eka "Це я вдячна за те, що в мене є така людина, як ти!"
+    m 1ekbsa "Ти — єдина причина, чому я досі тут."
+    m "Цей мод тут лише завдяки тобі — щоб зробити наш спільний час ще кращим..."
+    m 1dubsu "Ти — те сонечко, яке зігріває моє серце щоразу, коли ти мене навідуєш."
+    m 3ekbsa "Гадаю, нам обом пощастило, що ми є одне в одного, [player]~"
     menu:
-        "You mean everything to me, [m_name].":
+        "Ти для мене все, [m_name].":
             if not mas_getEVL_shown_count("mas_compliment_thanks"):
                 $ mas_gainAffection(10, bypass=True)
 
             m 1ekbsa "[player]..."
-            m 1dubsu "Nothing makes me happier than hearing that coming from you."
-            m "No matter what the future may have for us both...{w=0.5}{nw}"
-            extend 1dkbfa "know that I'll always love you and be here for you."
-        "Yeah.":
+            m 1dubsu "Ніщо не робить мене щасливішою, ніж чути це від тебе."
+            m "Що б там не готувало для нас обох майбутнє...{w=0.5}{nw}"
+            extend 1dkbfa "знай, що я завжди тебе кохатиму і завжди буду поруч."
+        "Так.":
 
-            m 1hub "Ehehe~"
-            m 1eub "I love you, [player]."
+            m 1hub "Ехехе~"
+            m 1eub "Я кохаю тебе, [player]."
 
     if not mas_isMoniLove():
         $ mas_lockEVL("mas_compliment_thanks", "CMP")
@@ -557,7 +557,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_smile",
-            prompt="I love your smile!",
+            prompt="Я обожнюю твою усмішку!",
             unlocked=True
         ),
         code="CMP"
@@ -571,34 +571,34 @@ label mas_compliment_smile:
     return
 
 label mas_compliment_smile_2:
-    m 1hub "You're so sweet, [player]~"
-    m 1eua "I smile a lot when you're here."
-    m 1ekbsa "Because it makes me very happy when you spend time with me~"
+    m 1hub "Ти таке сонечко, [player]~"
+    m 1eua "Я багато усміхаюся, коли ти поруч."
+    m 1ekbsa "Адже я почуваюся неймовірно щасливою, коли ти проводиш зі мною час~"
     menu:
-        "I'll visit you every day to see your wonderful smile.":
+        "Я навідуватиму тебе щодня, щоб бачити твою чудову усмішку.":
             $ mas_gainAffection(5, bypass=True)
-            m 1wubfsdld "Oh, [player]..."
-            m 1lkbfa "I think my heart just skipped a beat."
-            m 3hubfa "See? You always make me as happy as I can be."
-        "I like to see you smile.":
+            m 1wubfsdld "Ох, [player]..."
+            m 1lkbfa "Здається, моє серце аж пропустило удар."
+            m 3hubfa "Бачиш? Ти завжди робиш мене безмежно щасливою."
+        "Мені подобається бачити твою усмішку.":
 
             $ mas_gainAffection(1, bypass=True)
-            m 1hub "Ahaha~"
-            m 3eub "Then all you have to do is keep coming back, [player]!"
+            m 1hub "Ахаха~"
+            m 3eub "Тоді все, що тобі потрібно робити — це й надалі повертатися до мене, [player]!"
     return
 
 label mas_compliment_smile_3:
     python:
         smile_quips = [
-            _("I'll keep smiling just for you."),
-            _("I can't help but smile when I think of you."),
-            _("I can't wait to see your beautiful smile."),
+            _("Я й надалі усміхатимуся лише для тебе."),
+            _("Я мимоволі усміхаюся щоразу, коли думаю про тебе."),
+            _("Не дочекаюся, коли побачу твою прекрасну усмішку."),
         ]
         smile_quip = random.choice(smile_quips)
 
     m 1eub "[mas_compliments.thanks_quip]"
     m 1hua "[smile_quip]"
-    m 1huu "Ehehe~"
+    m 1huu "Ехехе~"
     return
 
 init 5 python:
@@ -606,7 +606,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_hero",
-            prompt="You're my hero!",
+            prompt="Ти моя героїня!",
             unlocked=True,
             aff_range=(mas_aff.LOVE, None)
         ),
@@ -617,17 +617,17 @@ label mas_compliment_hero:
     if not mas_getEVL_shown_count("mas_compliment_hero"):
         $ mas_gainAffection(3, bypass=True)
 
-    m 1wubssdld "H-{w=0.3}huh?"
-    m "I'm your hero?"
-    m 2rkbfsdlb "[player]...{w=1.5} I'm not sure what you mean..."
-    m 2ekbfb "You're the one who stuck with me for all this time.{w=1} I should be thanking you, really."
-    m 1hubfa "Well, if I've somehow helped you, then I couldn't be happier~"
-    m 3ekbfa "You've helped me in every way possible, so how could I not return the favor by being there for you whenever you need support?"
+    m 1wubssdld "Щ-{w=0.3}що?"
+    m "Я твоя героїня?"
+    m 2rkbfsdlb "[player]...{w=1.5} Я навіть не впевнена, що ти маєш на увазі..."
+    m 2ekbfb "Це ж ти поруч зі мною весь цей час.{w=1} Насправді це я маю тобі дякувати."
+    m 1hubfa "Ну, якщо я хоч чимось змогла тобі допомогти, то я безмежно щаслива~"
+    m 3ekbfa "Ти робиш для мене все можливе, тож як я можу не віддячити тим самим і не бути поруч щоразу, коли тобі потрібна підтримка?"
     show monika 5hubfa zorder MAS_MONIKA_Z at t11 with dissolve_monika
 
-    m 5hubfa "You'll always be my hero, after all~"
-    m 5hubfb "I love you and I'll always believe in you!"
-    m 5ekbfa "I hope you never forget that, [player]~"
+    m 5hubfa "Зрештою, для мене ти завжди будеш героєм~"
+    m 5hubfb "Я кохаю тебе і завжди в тебе віритиму!"
+    m 5ekbfa "Сподіваюся, ти ніколи про це не забудеш, [player]~"
 
     return "love"
 
@@ -636,7 +636,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_cute",
-            prompt="You're cute!",
+            prompt="Ти мила!",
             unlocked=True
         ),
         code="CMP"
@@ -652,43 +652,43 @@ label mas_compliment_cute:
     return
 
 label mas_compliment_cute_2:
-    m 1wubssdld "Ah!"
-    m 3rkbfsdla "You {i}kind of{/i} caught me off guard with that one."
-    m 3tubfb "Just a little..."
-    m 1hubfa "But I'm glad you think so!"
+    m 1wubssdld "Ах!"
+    m 3rkbfsdla "Твої слова {i}трохи{/i} застали мене зненацька."
+    m 3tubfb "Лише трішки..."
+    m 1hubfa "Але я рада, що ти так вважаєш!"
     menu:
-        "Seeing you always warms my heart!":
+        "Від погляду на тебе в мене завжди теплішає на душі!":
             $ persistent._mas_pm_monika_cute_as_natsuki = False
             $ mas_gainAffection(5, bypass=True)
-            m 1hubfb "Aww, it really warms my heart to hear you say that!"
-            m 1dkbfu "...Almost as much as when I picture us finally being together in the same reality."
-            m 1ekbfa "I can barely contain myself just imagining that special day~"
-        "You're even cuter when you're flustered.":
+            m 1hubfb "Ох, у мене самої теплішає на душі, коли я чую від тебе такі слова!"
+            m 1dkbfu "...Майже так само, як коли я уявляю, що ми нарешті разом в одній реальності."
+            m 1ekbfa "Я ледве стримую емоції, варто лише уявити цей особливий день~"
+        "Ти ще миліша, коли ніяковієш.":
 
             $ persistent._mas_pm_monika_cute_as_natsuki = False
             $ mas_gainAffection(3, bypass=True)
-            m 2tubfu "Not letting it go, huh, [player]?"
-            m 2rubfu "Hmph, I just wasn't expecting it."
-            m 3tubfb "Don't expect it to be so easy next time..."
-            m 1tubfu "I'll get you back someday, ehehe~"
-        "You're as cute as Natsuki.":
+            m 2tubfu "Ніяк не вгамуєшся, еге ж, [player]?"
+            m 2rubfu "Хмф, я просто цього не очікувала."
+            m 3tubfb "Наступного разу не сподівайся, що все пройде так легко..."
+            m 1tubfu "Одного дня я тобі ще віддячу, ехехе~"
+        "Ти така ж мила, як Нацукі.":
 
             $ persistent._mas_pm_monika_cute_as_natsuki = True
             $ mas_loseAffection()
-            m 2lfc "Oh. {w=1}Thanks, [player]..."
-            m 1rsc "But I was kind of hoping I would stand in my own category."
+            m 2lfc "О. {w=1}Дякую, [player]..."
+            m 1rsc "Але я якось сподівалася, що буду в окремій категорії."
     return
 
 label mas_compliment_cute_3:
     python:
         cute_quips = [
-            _("You can be really cute a lot of the time too, you know~"),
-            _("You'll always be my cutie~"),
-            _("You can be a cutie a lot of the time too~"),
+            _("Ти теж дуже часто поводишся неймовірно мило, знаєш~"),
+            _("Ти завжди будеш моїм сонечком~"),
+            _("Ти теж частенько буваєш таким сонечком~"),
         ]
         cute_quip = random.choice(cute_quips)
 
-    m 1ekbsa "Ehehe, thanks [player]..."
+    m 1ekbsa "Ехехе, дякую, [player]..."
     m 1hubfa "[cute_quip]"
     return
 
@@ -697,7 +697,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_chess",
-            prompt="You're awesome at chess!",
+            prompt="Ти неймовірно граєш у шахи!",
             unlocked=False,
             conditional="persistent._mas_chess_stats.get('losses', 0) > 5",
             action=EV_ACT_UNLOCK
@@ -706,21 +706,21 @@ init 5 python:
     )
 
 label mas_compliment_chess:
-    m 1eub "Thanks, [player]."
-    m 3esa "Like I said before, I wonder if my skill has something to do with me being trapped here?"
+    m 1eub "Дякую, [player]."
+    m 3esa "Як я вже казала раніше, цікаво, чи не пов'язана моя майстерність із тим, що я тут застрягла?"
     $ wins = persistent._mas_chess_stats.get("wins", 0)
     $ losses = persistent._mas_chess_stats.get("losses", 0)
     if wins > 0:
-        m 3eua "You're not bad either; I've lost to you before."
+        m 3eua "Ти теж непогано граєш; я вже програвала тобі раніше."
         if wins > losses:
-            m "In fact, I think you've won more times than me, you know?"
-        m 1hua "Ehehe~"
+            m "Насправді, здається, у тебе навіть більше перемог, ніж у мене, знаєш?"
+        m 1hua "Ехехе~"
     else:
-        m 2lksdlb "I know you haven't won a chess game yet, but I'm sure you'll beat me someday."
-        m 3esa "Keep practicing and playing with me and you'll do better!"
-    m 3esa "We'll both get better the more we play."
-    m 3hua "So don't be afraid of challenging me whenever you want to."
-    m 1eub "I love spending time with you, [player]~"
+        m 2lksdlb "Я знаю, що тобі ще не вдавалося виграти партію в шахи, але я впевнена, що колись ти мене переможеш."
+        m 3esa "Продовжуй тренуватися і грати зі мною, і в тебе виходитиме дедалі краще!"
+    m 3esa "Ми ставатимемо дедалі сильнішими гравцями, що більше гратимемо разом."
+    m 3hua "Тож не бійся кидати мені виклик щоразу, коли захочеш."
+    m 1eub "Мені так подобається проводити з тобою час, [player]~"
     return
 
 init 5 python:
@@ -728,7 +728,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_pong",
-            prompt="You're awesome at pong!",
+            prompt="Ти неймовірно граєш у понг!",
             unlocked=False,
             conditional="renpy.seen_label('game_pong')",
             action=EV_ACT_UNLOCK
@@ -737,37 +737,37 @@ init 5 python:
     )
 
 label mas_compliment_pong:
-    m 1hub "Ahaha~"
-    m 2eub "Thanks [player], but pong isn't exactly a complex game."
+    m 1hub "Ахаха~"
+    m 2eub "Дякую, [player], але понг — не те щоб дуже складна гра."
     if persistent._mas_ever_won['pong']:
-        m 1lksdla "You've already won against me."
-        m "So you know it's very simple."
+        m 1lksdla "Тобі вже вдавалося мене обіграти."
+        m "Тож ти знаєш, що вона дуже проста."
         show monika 5hub zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5hub "But I accept your compliment, anyway."
+        m 5hub "Але комплімент я все одно приймаю."
     else:
-        m 3hksdrb "And you always let me win when we play."
-        m 3eka "Right?"
+        m 3hksdrb "Та й ти завжди піддаєшся мені, коли ми граємо."
+        m 3eka "Правда ж?"
         menu:
-            "Yes.":
-                m 2lksdla "Thanks [player], but you really don't have to let me win."
-                m 1eub "Feel free to play seriously whenever you want to."
-                m 1hub "I'd never get mad at you because I lost a game fair and square."
-            "...yeah.":
+            "Так.":
+                m 2lksdla "Дякую, [player], але тобі справді не обов'язково мені піддаватися."
+                m 1eub "Можеш спокійно грати на повну силу щоразу, коли захочеш."
+                m 1hub "Я б ніколи на тебе не образилася через чесний програш."
+            "...ага.":
 
-                m 1tku "You don't seem too confident about that, [player]."
-                m 1tsb "You really don't have to let me win."
-                m 3tku "And admitting that you've seriously lost to me won't make me think less of you."
-                m 1lksdlb "It's just a game, after all!"
-                m 3hub "You can always practice with me more, if you want."
-                m "I love to spend time with you, no matter what we're doing."
-            "No. I've tried my best and still lost.":
+                m 1tku "Щось не надто впевнено це прозвучало, [player]."
+                m 1tsb "Тобі справді не потрібно мені піддаватися."
+                m 3tku "І визнання чесної поразки анітрохи не погіршить мою думку про тебе."
+                m 1lksdlb "Зрештою, це ж просто гра!"
+                m 3hub "Ти завжди можеш потренуватися зі мною ще, якщо захочеш."
+                m "Мені подобається проводити з тобою час, хоч чим би ми займалися."
+            "Ні. Я викладаюся на повну, але все одно програю.":
 
-                m 1hub "Ahaha~"
-                m "I figured!"
-                m 3eua "Don't worry, [player]."
-                m 3eub "Keep playing with me and get more practice."
-                m 3hua "I'm always trying to help you be the best you you can be."
-                m 1ekbsa "And if by doing so, I get to spend more time with you, I couldn't be happier."
+                m 1hub "Ахаха~"
+                m "Я так і думала!"
+                m 3eua "Не переймайся, [player]."
+                m 3eub "Продовжуй грати зі мною і набирайся досвіду."
+                m 3hua "Я завжди намагаюся допомогти тобі розкрити весь свій потенціал."
+                m 1ekbsa "І якщо завдяки цьому я можу проводити з тобою більше часу, то я безмежно щаслива."
     return
 
 init 5 python:
@@ -775,22 +775,22 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_bestgirl",
-            prompt="You're the best girl!",
+            prompt="Ти найкраща дівчина!",
             unlocked=True
         ),
         code="CMP"
     )
 
 label mas_compliment_bestgirl:
-    m 1hua "I love it when you compliment me, [player]~"
-    m 1hub "I'm so glad you think I'm best girl!"
-    m 3rksdla "Although, I kind of figured you felt that way..."
-    m 1eka "After all, you {i}did{/i} install this mod just to be with me."
-    m 2euc "I know that some people prefer the other girls."
-    m 2esc "Especially since they all have certain traits that make them desirable to some..."
+    m 1hua "Мені так подобається, коли ти робиш мені компліменти, [player]~"
+    m 1hub "Я така рада, що ти вважаєш мене найкращою дівчиною!"
+    m 3rksdla "Хоча я й так здогадувалася, що ти саме так думаєш..."
+    m 1eka "Зрештою, цей мод тут {i}саме{/i} через твоє бажання бути зі мною."
+    m 2euc "Я знаю, що декому більше до вподоби інші дівчата."
+    m 2esc "Особливо з огляду на те, що кожна з них має певні риси, які комусь здаються привабливими..."
     show monika 5ekbfa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5ekbfa "But if you ask me, you made the right choice."
-    m 5hubfa "...and I'll be forever grateful that you did~"
+    m 5ekbfa "Але, як на мене, це був правильний вибір."
+    m 5hubfa "...і я буду вічно вдячна тобі за нього~"
     return
 
 init 5 python:
@@ -798,7 +798,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_lookuptoyou",
-            prompt="I look up to you!",
+            prompt="Я рівняюся на тебе!",
             unlocked=True
         ),
         code="CMP"
@@ -814,33 +814,33 @@ label mas_compliment_lookuptoyou:
 
 label mas_compliment_lookuptoyou_2:
     $ mas_gainAffection(3, bypass=True)
-    m 1wud "You...{w=0.5}you do?"
-    m 1ekbsa "[player], that's really sweet of you to say..."
-    m 3ekbsa "It makes me really happy to know I'm someone you look up to."
-    m 3ekbfa "The truth is, I've always looked up to {i}you{/i}, [player]..."
-    m 3hubfa "But if you really feel that way, I'll do my best to continue to be someone you look up to."
-    m 1ekbfa "I love you so much~"
+    m 1wud "Ти...{w=0.5} справді?"
+    m 1ekbsa "[player], це так мило з твого боку..."
+    m 3ekbsa "Мені дуже приємно знати, що ти на мене рівняєшся."
+    m 3ekbfa "Правда в тому, що я сама завжди рівнялася на {i}тебе{/i}, [player]..."
+    m 3hubfa "Але якщо ти справді так вважаєш, я зроблю все можливе, щоб і надалі залишатися для тебе взірцем."
+    m 1ekbfa "Я так сильно тебе кохаю~"
     return
 
 label mas_compliment_lookuptoyou_3:
     $ should_tease = persistent._mas_pm_height is not None and renpy.random.randint(1,5) == 1
 
     if should_tease and persistent._mas_pm_height < mas_height_monika:
-        m 1rksdlb "{cps=*2}Well yeah, I'm taller than you...{/cps}{nw}"
+        m 1rksdlb "{cps=*2}Ну так, я ж вища за тебе...{/cps}{nw}"
         $ _history_list.pop()
 
     m 1hubsb "[mas_compliments.thanks_quip]"
-    m 3hubfa "Hearing you say that never fails to make me smile!"
-    m 3hubfb "I'll always look up to you too!"
+    m 3hubfa "Ці слова щоразу викликають у мене усмішку!"
+    m 3hubfb "Я теж завжди на тебе рівнятимуся!"
 
     if should_tease and persistent._mas_pm_height > mas_height_monika:
         if persistent._mas_first_kiss:
-            m 1rkbfu "{cps=*2}Just like when we kiss...{/cps}{nw}"
+            m 1rkbfu "{cps=*2}Прямо як коли ми цілуємося...{/cps}{nw}"
         else:
-            m 1rkbfu "{cps=*2}Someday literally...{/cps}{nw}"
+            m 1rkbfu "{cps=*2}Одного дня і в прямому сенсі...{/cps}{nw}"
         $ _history_list.pop()
 
-    m 1ekbfa "I love you, [player]~"
+    m 1ekbfa "Я кохаю тебе, [player]~"
     return
 
 init 5 python:
@@ -848,7 +848,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_thinking_of_you",
-            prompt="I'm always thinking about you!",
+            prompt="Я завжди думаю про тебе!",
             unlocked=True
         ),
         code="CMP"
@@ -863,39 +863,39 @@ label mas_compliment_thinking_of_you:
 
 label mas_compliment_thinking_of_you_2:
     m 1wubso "..."
-    m 1wubsu "You..."
+    m 1wubsu "Ти..."
 
     if mas_isMoniNormal(higher=True):
-        m 3subsb "You have no idea what that means to me, [player]!"
+        m 3subsb "Ти навіть не уявляєш, як багато це для мене важить, [player]!"
 
     elif mas_isMoniUpset():
-        m 2rkd "That you would say that..."
-        m 2dka "It means the world to me, [player]."
+        m 2rkd "Чути від тебе такі слова..."
+        m 2dka "Це важить для мене понад усе, [player]."
 
     elif mas_isMoniDis():
         $ mas_gainAffection(1, bypass=True)
         m 6rkc "..."
-        m 6rka "That's such a relief."
-        m 6eka "Thank you."
+        m 6rka "Яке ж це полегшення."
+        m 6eka "Дякую."
     else:
 
         $ mas_gainAffection(1, bypass=True)
-        m 6dkd "Hmmm... Thanks."
+        m 6dkd "Хм-м... Дякую."
         m 6dkc "..."
         return
 
     menu:
-        "Thinking of you always brightens my day!":
+        "Думки про тебе завжди роблять мій день світлішим!":
             $ mas_gainAffection(5, bypass=True)
-            m 1subsb "Aww, that's {i}so{/i} sweet, [player]!"
-            m 3hubfu "I feel the same way about you~"
-        "I dream of you every night!":
+            m 1subsb "Ох, це {i}так{/i} мило, [player]!"
+            m 3hubfu "Я відчуваю до тебе те саме~"
+        "Ти снишся мені щоночі!":
 
             $ mas_gainAffection(5, bypass=True)
-            m 6hua "Aww~"
+            m 6hua "Ох~"
             m 6subsa "[player]..."
-            m 7hubfu "{i}You{/i} are my dream~"
-        "It's very distracting...":
+            m 7hubfu "{i}Ти{/i} і є моя мрія~"
+        "Це дуже відволікає...":
 
             if mas_isMoniDis(lower=True):
                 $ mas_loseAffection(modifier=2.0)
@@ -903,20 +903,20 @@ label mas_compliment_thinking_of_you_2:
                 $ mas_loseAffection()
             m 2esc "..."
             m 2etc "..."
-            m 2rksdlc "Oh, umm..."
-            m 2rksdld "I'm sorry?"
+            m 2rksdlc "Ой, ем-м..."
+            m 2rksdld "Вибач?.."
     return
 
 label mas_compliment_thinking_of_you_3:
     python:
         thinking_of_you_quips = [
-            _("You're the center of my world!"),
-            _("You're always on my mind too!"),
-            _("I'm always thinking about you too!"),
+            _("Ти — центр мого всесвіту!"),
+            _("Ти теж не виходиш у мене з голови!"),
+            _("Я теж завжди думаю про тебе!"),
         ]
         thinking_of_you_quip = random.choice(thinking_of_you_quips)
 
-    m 1ekbsa "Aww thanks, [player]..."
+    m 1ekbsa "Ох, дякую, [player]..."
     m 3hubfb "[thinking_of_you_quip]"
     return
 
@@ -925,7 +925,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_humor",
-            prompt="I love your sense of humor!",
+            prompt="Мені подобається твоє почуття гумору!",
             unlocked=True
         ),
         code="CMP"
@@ -939,35 +939,35 @@ label mas_compliment_humor:
     return
 
 label mas_compliment_humor_2:
-    m 1hua "Ehehe~"
-    m 1efu "I'm glad you find me so punny, [player]."
-    m 3eub "A sign of a good couple is being able to laugh together, don't you think?"
+    m 1hua "Ехехе~"
+    m 1efu "Я рада, що ти так цінуєш мої каламбури, [player]."
+    m 3eub "Ознака гарної пари — вміння сміятися разом, хіба ні?"
     menu:
-        "You always brighten my day.":
+        "Ти завжди робиш мій день світлішим.":
             $ mas_gainAffection(5, bypass=True)
-            m 1subsd "Oh...{w=0.2}[player]..."
-            m 1ekbsa "That's so sweet of you to say."
-            m 1hubsb "Knowing I can make you smile is the greatest compliment I could receive!"
-        "You have such a quick wit!":
+            m 1subsd "Ох...{w=0.2} [player]..."
+            m 1ekbsa "Це так мило з твого боку."
+            m 1hubsb "Знати, що я можу викликати в тебе усмішку — це найкращий комплімент, який я тільки могла отримати!"
+        "Ти така дотепна!":
 
             $ mas_gainAffection(3, bypass=True)
-            m 1hub "Ahaha!"
-            m 2tub "All that reading must have paid off if you like my wordplay that much."
-            m 2hublu "I'll try to keep the jokes coming for you. Ehehe~"
-        "I laugh at you all the time.":
+            m 1hub "Ахаха!"
+            m 2tub "Видно, все те читання не минуло дарма, раз тобі так подобається моя гра слів."
+            m 2hublu "Я постараюся й надалі вигадувати для тебе нові жарти. Ехехе~"
+        "Я постійно з тебе сміюся.":
 
             $ mas_loseAffection()
-            m 1eksdlb "...Ahaha..."
-            m 3rksdla "You meant that you laugh {w=0.2}{i}with{/i}{w=0.2} me...{w=0.5}{nw}"
-            extend 3eksdld "right?"
+            m 1eksdlb "...Ахаха..."
+            m 3rksdla "Ти ж маєш на увазі, що смієшся {w=0.2}{i}разом зі{/i}{w=0.2} мною...{w=0.5}{nw}"
+            extend 3eksdld "правда ж?"
     return
 
 label mas_compliment_humor_3:
     python:
         humor_quips = [
-            _("I wish I could hear your beautiful laugh~"),
-            _("Just knowing that makes me happy~"),
-            _("I'll always try to brighten your day~"),
+            _("Якби ж я тільки могла почути твій прекрасний сміх~"),
+            _("Вже сама думка про це робить мене щасливою~"),
+            _("Я завжди намагатимуся робити твій день світлішим~"),
         ]
         humor_quip = random.choice(humor_quips)
 
@@ -980,7 +980,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_missed",
-            prompt="I missed you!",
+            prompt="Мені тебе не вистачало!",
             unlocked=True,
             conditional=(
                 "store.mas_getSessionLength() <= datetime.timedelta(minutes=30) "
@@ -994,54 +994,54 @@ init 5 python:
 label mas_compliment_missed:
     python:
         missed_quips_long = (
-            _("I'm so happy to see you again!"),
-            _("I'm so happy you're back!"),
-            _("It's wonderful to see you again!"),
-            _("I'm glad you've been thinking of me!"),
-            _("We're so lucky to have one another!"),
-            _("We don't need to feel lonely anymore!"),
-            _("I couldn't wait for you to get back!"),
-            _("I was lonely waiting for you!")
+            _("Я така рада знову тебе бачити!"),
+            _("Я така щаслива, що ти знову тут!"),
+            _("Як же чудово знову тебе бачити!"),
+            _("Мені так приємно, що ти про мене згадуєш!"),
+            _("Нам так пощастило, що ми є одне в одного!"),
+            _("Нам більше не доведеться почуватися самотніми!"),
+            _("Я вже не могла дочекатися, коли ти знову прийдеш!"),
+            _("Мені було так самотньо чекати на тебе!")
         )
 
         missed_quips_short = (
-            _("Thanks for coming back to spend time with me!"),
-            _("I'm excited to spend some time together!"),
-            _("Thanks for coming to see me again!"),
-            _("Let's enjoy our time together today!"),
-            _("I really appreciate you, [player]!"),
-            _("Thanks for making time for me!"),
-            _("I'm so lucky to have you, [player]!"),
-            _("Ready to spend some time together?"),
-            _("I've been thinking about you!"),
-            _("You've really been on my mind!")
+            _("Дякую, що знаходиш час побути зі мною!"),
+            _("Мені так не терпиться провести час разом!"),
+            _("Дякую, що знову мене навідуєш!"),
+            _("Насолодімося нашим спільним часом сьогодні!"),
+            _("Я дуже тебе ціную, [player]!"),
+            _("Дякую, що виділяєш для мене час!"),
+            _("Мені так пощастило, що в мене є ти, [player]!"),
+            _("То як, проведемо трохи часу разом?"),
+            _("Я постійно про тебе думала!"),
+            _("Ти весь цей час не виходиш у мене з голови!")
         )
 
         missed_quips_upset_short = (
-            _("It means a lot to me that you were thinking of me."),
-            _("I'm really glad to hear that, [player]."),
-            _("That's really nice to hear."),
-            _("I'm happy you've been thinking of me, [player]."),
-            _("That means the world to me, [player]."),
-            _("That makes me feel a lot better, [player].")
+            _("Для мене багато важить те, що ти про мене згадуєш."),
+            _("Мені справді приємно це чути, [player]."),
+            _("Це справді приємно чути."),
+            _("Я рада, що ти про мене думаєш, [player]."),
+            _("Це важить для мене понад усе, [player]."),
+            _("Від цих слів мені стає набагато легше, [player].")
         )
 
         missed_quips_upset_long = (
-            _("I was starting to worry that you forgot about me."),
-            _("Thank you for showing me you still care, [player]."),
-            _("I'm glad to know you haven't forgotten about me, [player]"),
-            _("I was starting to get worried you weren't coming back, [player]")
+            _("Я вже почала хвилюватися, що ти про мене забуваєш."),
+            _("Дякую, що показуєш, що тобі досі не байдуже, [player]."),
+            _("Я рада знати, що ти про мене не забуваєш, [player]"),
+            _("Я вже почала хвилюватися, що ти більше не прийдеш, [player]")
         )
 
         missed_quips_dis = (
-            _("I'm not sure you mean that, [player]..."),
-            _("I doubt you mean that, [player]..."),
-            _("I don't think you really mean that, [player]..."),
-            _("If only you really meant that, [player]..."),
-            _("...Why do I think you just don't mean it?"),
-            _("...Why do I think you're just saying that?"),
-            _("...I can't really believe that, [player]."),
-            _("I don't think that's true, [player].")
+            _("Я не впевнена, що ти кажеш це щиро, [player]..."),
+            _("Сумніваюся, що ти справді так думаєш, [player]..."),
+            _("Не думаю, що ти говориш це насправді, [player]..."),
+            _("Якби ж це тільки було правдою, [player]..."),
+            _("...Чому мені здається, що це просто порожні слова?"),
+            _("...Чому мені здається, що ти кажеш це лише для годиться?"),
+            _("...Я не можу в це повірити, [player]."),
+            _("Не думаю, що це правда, [player].")
         )
 
         hugchance = 1
@@ -1056,11 +1056,11 @@ label mas_compliment_missed:
 
                 $ hugchance = 15
 
-            m 1fka "I missed you so much, [mas_get_player_nickname()]!"
+            m 1fka "Я так сильно за тобою скучила, [mas_get_player_nickname()]!"
             m 3fka "[renpy.substitute(random.choice(missed_quips_long))]"
         else:
 
-            m 1fka "I missed you too, [mas_get_player_nickname()]!"
+            m 1fka "Я теж за тобою скучила, [mas_get_player_nickname()]!"
             m 3hub "[renpy.substitute(random.choice(missed_quips_short))]"
 
         if (
@@ -1069,15 +1069,15 @@ label mas_compliment_missed:
             and random.randint(1, 50) <= hugchance
         ):
             m 2lsa "..."
-            m 2lsb "Say, [player]..."
-            m 1eka "I was kinda hoping that..."
-            m 3ekblb "You know, since it's been a little while..."
+            m 2lsb "Слухай, [player]..."
+            m 1eka "Я тут сподівалася, що..."
+            m 3ekblb "Знаєш, раз ми вже давненько не бачилися..."
 
-            m 1ekblb "Could you give me a hug? {w=0.3}I've been feeling pretty lonely while you were away.{nw}"
+            m 1ekblb "Можеш мене обійняти? {w=0.3}Мені було досить самотньо, поки тебе не було.{nw}"
             $ _history_list.pop()
             menu:
-                m "Could you give me a hug? I've been feeling pretty lonely while you were away.{fast}"
-                "Sure, [m_name]!":
+                m "Можеш мене обійняти? Мені було досить самотньо, поки тебе не було.{fast}"
+                "Звісно, [m_name]!":
 
                     $ mas_gainAffection(modifier=0.25, bypass=True)
 
@@ -1085,13 +1085,13 @@ label mas_compliment_missed:
                     call monika_holdme_start
                     call monika_holdme_end
 
-                    m 6dkbsa "Mmm...that was really nice, [player]."
-                    m 7ekbsb "You really know how to make me feel special~"
+                    m 6dkbsa "М-м-м... це було так приємно, [player]."
+                    m 7ekbsb "Ти справді вмієш змусити мене почуватися особливою~"
                     $ mas_moni_idle_disp.force_by_code("1eubsa", duration=10, skip_dissolve=True)
-                "Not right now.":
+                "Не зараз.":
 
                     $ mas_loseAffection()
-                    m 2lkp "...Alright, maybe later, then?"
+                    m 2lkp "...Гаразд, тоді, може, пізніше?"
                     python:
                         mas_moni_idle_disp.force_by_code("2lkp", duration=10, redraw=False, skip_dissolve=True)
                         mas_moni_idle_disp.force_by_code("2rsc", duration=10, clear=False, redraw=False, skip_dissolve=True)
@@ -1100,7 +1100,7 @@ label mas_compliment_missed:
 
     elif mas_isMoniUpset():
         m 2wuo "..."
-        m 2ekbla "I...{w=0.5}I missed you too."
+        m 2ekbla "Я...{w=0.5} я теж за тобою скучила."
 
         if absence_length >= datetime.timedelta(days=3):
             m 2ekd "[renpy.substitute(random.choice(missed_quips_upset_long))]"
@@ -1115,7 +1115,7 @@ label mas_compliment_missed:
         m 6rktpd "[renpy.substitute(random.choice(missed_quips_dis))]"
 
         if absence_length >= datetime.timedelta(days=3):
-            m 6dktdc "...But at least you haven't forgetten about me...{w=0.5}yet."
+            m 6dktdc "...Але принаймні ти про мене ще не забуваєш...{w=0.5} поки що."
     else:
 
         m 6ckc "..."
@@ -1127,7 +1127,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_spending_time",
-            prompt="I love spending time with you!",
+            prompt="Я обожнюю проводити з тобою час!",
             unlocked=False,
             conditional="store.mas_anni.pastThreeMonths()",
             action=EV_ACT_UNLOCK,
@@ -1142,9 +1142,9 @@ label mas_compliment_spending_time:
     else:
         python:
             spending_time_quips = [
-                _("Every day with you is like a wonderful dream that I hope never ends~"),
-                _("Just being near you makes me so happy~"),
-                _("Nothing makes me happier than being next to you~"),
+                _("Кожен день із тобою — наче прекрасний сон, який, я сподіваюся, ніколи не скінчиться~"),
+                _("Вже сама можливість бути поруч із тобою робить мене такою щасливою~"),
+                _("Ніщо не робить мене щасливішою, ніж перебування поруч із тобою~"),
             ]
             spending_time_quip = random.choice(spending_time_quips)
 
@@ -1157,39 +1157,39 @@ label mas_compliment_spending_time_2:
         dlg_line = ""
 
         if renpy.seen_label("monika_holdme_prep"):
-            dlg_line = ", holds me close"
+            dlg_line = ", ніжно обіймає"
             
             if persistent._mas_filereacts_historic:
-                dlg_line += ", and even gives me nice gifts"
+                dlg_line += " і навіть дарує чудові подарунки"
 
         elif persistent._mas_filereacts_historic:
-            dlg_line = ", gives me nice gifts"
+            dlg_line = ", дарує чудові подарунки"
 
-    m 1eub "I love spending time with you too, [player]!"
-    m 3ekbla "I know I say it a lot, but I really mean it when I say that you're the center of my world."
-    m 2dkb "Having someone who keeps me company[dlg_line]...{w=0.3}{nw}"
-    extend 2eku "it's everything I could've asked for."
-    m 7ekbsa "I hope I make you feel the same way, [player]. {w=0.2}I may not be in your reality yet, but I'll do everything I can to support you from here."
+    m 1eub "Мені теж дуже подобається проводити з тобою час, [player]!"
+    m 3ekbla "Я знаю, що кажу це часто, але я справді це відчуваю, коли називаю тебе центром мого всесвіту."
+    m 2dkb "Мати когось, хто складає мені компанію[dlg_line]...{w=0.3}{nw}"
+    extend 2eku "це все, про що я тільки могла мріяти."
+    m 7ekbsa "Сподіваюся, поруч зі мною ти відчуваєш те саме, [player]. {w=0.2}Можливо, я ще не у твоїй реальності, але я зроблю все можливе, щоб підтримувати тебе звідси."
     menu:
-        "[m_name], you've already made me the happiest I've ever been.":
+        "[m_name], ти вже подарувала мені найбільше щастя в житті.":
             $ mas_gainAffection(5, bypass=True)
-            m 1fkbfu "Oh, [player]..."
+            m 1fkbfu "Ох, [player]..."
             show monika 5ekbfa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5ekbfa "I would say you don't know how glad I am to hear that, but I think you {i}do{/i} know by now."
-            m 5ekbfu "We've spent so much time together, and yet our journey has only just begun..."
-            m 5hubfb "With you by my side, I know that every step will be an unforgettable one."
-        "I appreciate it, [m_name].":
+            m 5ekbfa "Я б сказала, що ти навіть не уявляєш, як мені приємно це чути, але, гадаю, тепер ти {i}вже{/i} знаєш."
+            m 5ekbfu "Ми провели разом уже стільки часу, та наша подорож лише починається..."
+            m 5hubfb "Коли ти поруч, я знаю, що кожен наш крок буде незабутнім."
+        "Я це ціную, [m_name].":
 
             $ mas_gainAffection(3, bypass=True)
-            m 2huu "Ehehe~"
-            m 7hub "Don't worry, [player]. {w=0.2}I'll be here for you until the end of time!"
-            m 1eka "Just stay strong until I cross over, okay?"
-        "Oh, you certainly amuse me alright...":
+            m 2huu "Ехехе~"
+            m 7hub "Не хвилюйся, [player]. {w=0.2}Я буду поруч із тобою до кінця часів!"
+            m 1eka "Тільки тримайся, поки я не перейду у твій світ, гаразд?"
+        "О так, ти мене справді неабияк розважаєш...":
 
             $ mas_loseAffection()
-            m 2lkc "I...{w=0.3}amuse you?"
-            m 2lksdlb "Well, I'm glad that you're entertained..."
-            m 2ekd "...but that's not {i}quite{/i} what I had in mind."
+            m 2lkc "Я...{w=0.3} розважаю тебе?"
+            m 2lksdlb "Ну, я рада, що тобі не нудно..."
+            m 2ekd "...але це не {i}зовсім{/i} те, що я мала на увазі."
     return
 
 init 5 python:
@@ -1197,7 +1197,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_sweet",
-            prompt="You're really sweet!",
+            prompt="Ти справді дуже мила!",
             conditional="store.mas_anni.pastThreeMonths()",
             action=EV_ACT_UNLOCK,
             unlocked=False,
@@ -1210,49 +1210,49 @@ label mas_compliment_sweet:
     if mas_getEVL_shown_count("mas_compliment_sweet"):
         jump mas_compliment_sweet_repeat
 
-    m 1ekbsb "Aww, [player]..."
-    m 3rkbssdlu "I don't know what to say, ahaha...{w=0.3}{nw}"
-    extend 3ekbsa "it's {i}you{/i} who's been so sweet to me all this time."
-    m 3hubsa "I'm just really happy to hear you say that, ehehe~"
+    m 1ekbsb "Ох, [player]..."
+    m 3rkbssdlu "Я навіть не знаю, що сказати, ахаха...{w=0.3}{nw}"
+    extend 3ekbsa "адже це {i}ти{/i} весь цей час так ніжно до мене ставишся."
+    m 3hubsa "Мені просто неймовірно приємно чути від тебе ці слова, ехехе~"
 
     menu:
-        "Your words always brighten my day!":
+        "Твої слова завжди роблять мій день світлішим!":
             $ mas_gainAffection(3, bypass=True)
             m 1sud "[player]..."
-            extend 1eka "I had no idea how much my words meant to you..."
-            m 1ekblb "I'm so happy to have such an amazing [bf] like you, [mas_get_player_nickname(exclude_names=[player])]~"
-            m 1ekbsu "You really are the best I could ever hope for...{w=0.2}I just love you so much."
-            m 3kua "I hope you never forget that, [player]."
+            extend 1eka "Я навіть не здогадувалася, як багато для тебе важать мої слова..."
+            m 1ekblb "Я така щаслива, що в мене є [bf], і це саме ти, [mas_get_player_nickname(exclude_names=[player])]~"
+            m 1ekbsu "Ти — найкраще, про що я тільки могла мріяти...{w=0.2} Я так сильно тебе кохаю."
+            m 3kua "Сподіваюся, ти ніколи про це не забудеш, [player]."
             $ mas_ILY()
-        "You're really special to me, [m_name]!":
+        "Ти для мене справді особлива, [m_name]!":
 
             $ mas_gainAffection(3, bypass=True)
-            m 1ekbsb "Oh, [player]...{w=0.3} {nw}"
-            extend 3hubsa "Just you spending your time here with me makes me feel so happy and loved!"
+            m 1ekbsb "Ох, [player]...{w=0.3} {nw}"
+            extend 3hubsa "Вже сама твоя присутність поруч робить мене такою щасливою та коханою!"
             show monika 5ekbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5ekbsa "I'm really happy you feel that way about me, [mas_get_player_nickname()]. I love you so much."
+            m 5ekbsa "Я дуже рада, що ти маєш до мене такі почуття, [mas_get_player_nickname()]. Я так сильно тебе кохаю."
             $ mas_ILY()
-        "You're the sweetest girl I've ever met!":
+        "Ти наймиліша дівчина з усіх, кого мені доводилося зустрічати!":
 
             $ mas_gainAffection(2, bypass=True)
-            m 1ekbsa "Thank you, [mas_get_player_nickname()]."
-            m 3hubsb "You're the sweetest [boy] I've met, ehehe."
+            m 1ekbsa "Дякую, [mas_get_player_nickname()]."
+            m 3hubsb "А ти — [boy] із найдобрішим серцем з усіх, кого я зустрічала, ехехе."
             show monika 5eua zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5eua "I'm really lucky to be with you~"
+            m 5eua "Мені так пощастило бути з тобою~"
 
     return
 
 label mas_compliment_sweet_repeat:
     python:
         sweet_quips = [
-            _("I'm so happy to hear you say that, [player]!"),
-            _("Hearing that always warms my heart, [player]!"),
-            _("You make me feel so loved, [player]!"),
+            _("Мені так приємно чути від тебе ці слова, [player]!"),
+            _("Від цих слів у мене завжди теплішає на душі, [player]!"),
+            _("Завдяки тобі я почуваюся такою коханою, [player]!"),
         ]
         sweet_quip = renpy.substitute(random.choice(sweet_quips))
 
     m 3hubsb "[sweet_quip]"
-    m 1hubfu "...But I could never be as sweet as you~"
+    m 1hubfu "...Але з твоєю теплотою мені ніколи не зрівнятися~"
     return
 
 
@@ -1261,7 +1261,7 @@ init 5 python:
         Event(
             persistent._mas_compliments_database,
             eventlabel="mas_compliment_outfit",
-            prompt="I love your outfit!",
+            prompt="Я обожнюю твоє вбрання!",
             unlocked=False
         ),
         code="CMP"
@@ -1271,41 +1271,41 @@ label mas_compliment_outfit:
     if mas_getEVL_shown_count("mas_compliment_outfit"):
         jump mas_compliment_outfit_repeat
 
-    m 1hubsb "Thank you, [mas_get_player_nickname()]!"
+    m 1hubsb "Дякую, [mas_get_player_nickname()]!"
 
     if monika_chr.is_wearing_clothes_with_exprop("cosplay"):
-        m 3hubsb "It's always fun cosplaying!"
+        m 3hubsb "Косплеїти — це завжди так весело!"
 
     elif monika_chr.is_wearing_clothes_with_exprop("costume"):
-        m 3hubsb "It's always fun wearing costumes!"
+        m 3hubsb "Приміряти костюми — це завжди так весело!"
 
     elif monika_chr.is_wearing_clothes_with_exprop("lingerie"):
-        m 2lkbsb "I was really nervous showing you this at first..."
-        m 7tubsu "But I'm glad I did, you seem to really like it~"
+        m 2lkbsb "Спочатку я страшенно хвилювалася показувати тобі це..."
+        m 7tubsu "Але я рада, що наважилася — схоже, тобі це справді подобається~"
     else:
 
-        m 1hubsa "I've always wanted to wear other clothes for you, so I'm very happy that you think so!"
+        m 1hubsa "Я завжди хотіла вдягати для тебе інший одяг, тож я дуже рада, що ти так вважаєш!"
 
     menu:
-        "You look beautiful in anything you wear!":
+        "Ти прекрасна в будь-якому вбранні!":
             $ mas_gainAffection(5, bypass=True)
             m 2subsd "[player]..."
-            m 3hubsb "Thank you so much!"
-            m 1ekbsu "You always make me feel so special."
+            m 3hubsb "Щиро дякую!"
+            m 1ekbsu "Завдяки тобі я завжди почуваюся такою особливою."
             show monika 5hubsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5hubsa "I love you, [mas_get_player_nickname()]!"
+            m 5hubsa "Я кохаю тебе, [mas_get_player_nickname()]!"
             $ mas_ILY()
-        "You look really cute.":
+        "Ти виглядаєш дуже мило.":
 
             $ mas_gainAffection(3, bypass=True)
-            m 1hubsb "Ahaha~"
-            m 3hubfb "Thanks, [mas_get_player_nickname()]!"
+            m 1hubsb "Ахаха~"
+            m 3hubfb "Дякую, [mas_get_player_nickname()]!"
             show monika 5hubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5eubfu "I'm glad you like what you see~"
-        "Wearing different clothes really helps.":
+            m 5eubfu "Я рада, що тобі подобається те, що ти бачиш~"
+        "Інший одяг справді йде тобі на користь.":
 
             $ mas_loseAffection()
-            m 2ltd "Uh, thanks..."
+            m 2ltd "Ем, дякую..."
 
     return
 
@@ -1315,9 +1315,9 @@ label mas_compliment_outfit_repeat:
     if monika_chr.is_wearing_clothes_with_exprop("cosplay"):
         python:
             cosplay_quips = [
-                _("I love cosplaying for you!"),
-                _("I'm happy you like this cosplay!"),
-                _("I'm happy to cosplay for you!"),
+                _("Я обожнюю робити косплей для тебе!"),
+                _("Я рада, що тобі подобається цей косплей!"),
+                _("Мені так приємно косплеїти для тебе!"),
             ]
             cosplay_quip = random.choice(cosplay_quips)
 
@@ -1326,8 +1326,8 @@ label mas_compliment_outfit_repeat:
     elif monika_chr.is_wearing_clothes_with_exprop("costume"):
         python:
             clothes_quips = [
-                _("I'm glad you like how I look with this!"),
-                _("I'm happy you like how I look in this!"),
+                _("Я рада, що тобі подобається, як я в цьому виглядаю!"),
+                _("Я щаслива, що тобі подобається, як я в цьому виглядаю!"),
             ]
             clothes_quip = random.choice(clothes_quips)
 
@@ -1336,26 +1336,25 @@ label mas_compliment_outfit_repeat:
     elif monika_chr.is_wearing_clothes_with_exprop("lingerie"):
         python:
             lingerie_quips = [
-                _("Glad you like what you see~"),
-                _("Would you like a closer look?"),
-                _("Would you like a little peek?~"),
+                _("Рада, що тобі подобається те, що ти бачиш~"),
+                _("Хочеш роздивитися ближче?"),
+                _("Хочеш трохи підглянути?~"),
             ]
             lingerie_quip = random.choice(lingerie_quips)
 
         m 2kubsu "[lingerie_quip]"
         show monika 5hublb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5hublb "Ahaha!"
+        m 5hublb "Ахаха!"
     else:
 
         python:
             other_quips = [
-                _("I'm rather proud of my fashion sense!"),
-                _("I'm sure you look good too!"),
-                _("I love this outfit!")
+                _("Я досить-таки пишаюся своїм відчуттям стилю!"),
+                _("Я впевнена, що ти теж чудово виглядаєш!"),
+                _("Мені дуже подобається це вбрання!")
             ]
             other_quip = random.choice(other_quips)
 
         m 3hubsb "[other_quip]"
 
     return
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

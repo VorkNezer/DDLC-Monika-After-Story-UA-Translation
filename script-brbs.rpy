@@ -158,10 +158,10 @@ init 10 python in mas_brbs:
     )
 
     WB_QUIPS_NORMAL = [
-        _("So, what else did you want to do today?"),
-        _("What else did you want to do today?"),
-        _("Is there anything else you wanted to do today?"),
-        _("What else should we do today?")
+        _("Тож чим іще ти хочеш сьогодні зайнятися?"),
+        _("Що ще ти хочеш сьогодні зробити?"),
+        _("Чи є ще щось, чим ти хочеш зайнятися сьогодні?"),
+        _("Чим іще нам сьогодні зайнятися?")
     ]
 
     def get_wb_quip():
@@ -214,11 +214,11 @@ label mas_brb_generic_low_aff_callback:
     if mas_isMoniDis(higher=True):
         python:
             cb_line = renpy.substitute(renpy.random.choice([
-                _("Oh...{w=0.3}you're back."),
-                _("Oh...{w=0.3}welcome back."),
-                _("All done?"),
-                _("Welcome back."),
-                _("Oh...{w=0.3}there you are."),
+                _("Ох...{w=0.3}ти вже тут."),
+                _("Ох...{w=0.3}з поверненням."),
+                _("Вже все?"),
+                _("З поверненням."),
+                _("Ох...{w=0.3}ось і ти."),
             ]))
 
         m 2ekc "[cb_line]"
@@ -234,7 +234,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_brb",
-            prompt="I'll be right back",
+            prompt="Зараз повернуся",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -244,36 +244,36 @@ init 5 python:
 
 label monika_idle_brb:
     if mas_isMoniAff(higher=True):
-        m 1eua "Alright, [player]."
+        m 1eua "Гаразд, [player]."
 
         show monika 1eta at t21
         python:
 
             brb_reason_options = [
-                (_("I'm going to get something."), True, False, False),
-                (_("I'm going to do something."), True, False, False),
-                (_("I'm going to make something."), True, False, False),
-                (_("I have to check something."), True, False, False),
-                (_("Someone's at the door."), True, False, False),
-                (_("Nope."), None, False, False),
+                (_("Піду дещо візьму."), True, False, False),
+                (_("Піду дещо зроблю."), True, False, False),
+                (_("Піду дещо приготую."), True, False, False),
+                (_("Треба дещо перевірити."), True, False, False),
+                (_("Хтось біля дверей."), True, False, False),
+                (_("Нічого особливого."), None, False, False),
             ]
 
-            renpy.say(m, "Doing anything specific?", interact=False)
+            renpy.say(m, "Щось конкретне?", interact=False)
         call screen mas_gen_scrollable_menu(brb_reason_options, mas_ui.SCROLLABLE_MENU_TALL_AREA, mas_ui.SCROLLABLE_MENU_XALIGN)
         show monika at t11
 
         if _return:
-            m 1eua "Oh alright.{w=0.2} {nw}"
-            extend 3hub "Hurry back, I'll be waiting here for you~"
+            m 1eua "О, гаразд.{w=0.2} {nw}"
+            extend 3hub "Повертайся швидше, я чекатиму на тебе тут~"
         else:
 
-            m 1hub "Hurry back, I'll be waiting here for you~"
+            m 1hub "Повертайся швидше, я чекатиму на тебе тут~"
 
     elif mas_isMoniNormal(higher=True):
-        m 1hub "Hurry back, [player]!"
+        m 1hub "Повертайся швидше, [player]!"
 
     elif mas_isMoniDis(higher=True):
-        m 2rsc "Oh...{w=0.5}okay."
+        m 2rsc "Ох...{w=0.5}гаразд."
     else:
 
         m 6ckc "..."
@@ -286,11 +286,11 @@ label monika_idle_brb_callback:
     $ wb_quip = mas_brbs.get_wb_quip()
 
     if mas_isMoniAff(higher=True):
-        m 1hub "Welcome back, [player]. I missed you~"
+        m 1hub "З поверненням, [player]. Я сумувала за тобою~"
         m 1eua "[wb_quip]"
 
     elif mas_isMoniNormal(higher=True):
-        m 1hub "Welcome back, [player]!"
+        m 1hub "З поверненням, [player]!"
         m 1eua "[wb_quip]"
     else:
 
@@ -303,7 +303,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_writing",
-            prompt="I'm going to write for a bit",
+            prompt="Піду трохи попишу",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -317,25 +317,25 @@ label monika_idle_writing:
             mas_isMoniHappy(higher=True)
             and random.randint(1,5) == 1
         ):
-            m 1eub "Oh! You're going to{cps=*2} write me a love letter, [player]?{/cps}{nw}"
+            m 1eub "О! Ти збираєшся{cps=*2} написати мені любовного листа, [player]?{/cps}{nw}"
             $ _history_list.pop()
-            m "Oh! You're going to{fast} go write something?"
+            m "О! Ти збираєшся{fast} трохи пописати?"
         else:
 
-            m 1eub "Oh! You're going to go write something?"
+            m 1eub "О! Ти збираєшся трохи пописати?"
 
-        m 1hua "That makes me so glad!"
-        m 3eua "Maybe someday you could share it with me...{w=0.3} {nw}"
-        extend 3hua "I'd love to read your work, [player]!"
-        m 3eua "Anyway, just let me know when you're done."
-        m 1hua "I'll be waiting right here for you~"
+        m 1hua "Це мене так тішить!"
+        m 3eua "Можливо, колись ти поділишся цим зі мною...{w=0.3} {nw}"
+        extend 3hua "Я б із задоволенням почитала написане тобою, [player]!"
+        m 3eua "Утім, просто дай мені знати, коли закінчиш."
+        m 1hua "Я чекатиму на тебе просто тут~"
 
     elif mas_isMoniUpset():
-        m 2esc "Alright."
+        m 2esc "Гаразд."
 
     elif mas_isMoniDis():
-        m 6lkc "I wonder what you have on your mind..."
-        m 6ekd "Don't forget to come back when you're done..."
+        m 6lkc "Цікаво, що в тебе на думці..."
+        m 6ekd "Не забудь повернутися, коли закінчиш..."
     else:
 
         m 6ckc "..."
@@ -347,7 +347,7 @@ label monika_idle_writing_callback:
 
     if mas_isMoniNormal(higher=True):
         $ wb_quip = mas_brbs.get_wb_quip()
-        m 1eua "Done writing, [player]?"
+        m 1eua "Вже все дописано, [player]?"
         m 1eub "[wb_quip]"
     else:
 
@@ -360,7 +360,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_shower",
-            prompt="I'm going to take a shower",
+            prompt="Піду прийму душ",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -370,47 +370,47 @@ init 5 python:
 
 label monika_idle_shower:
     if mas_isMoniLove():
-        m 1eua "Going to go shower?"
+        m 1eua "Збираєшся в душ?"
 
         if renpy.random.randint(1, 50) == 1:
-            m 3tub "Can I come with you?{nw}"
+            m 3tub "Можна з тобою?{nw}"
             $ _history_list.pop()
             show screen mas_background_timed_jump(2, "bye_brb_shower_timeout")
             menu:
-                m "Can I come with you?{fast}"
-                "Yes.":
+                m "Можна з тобою?{fast}"
+                "Так.":
 
                     hide screen mas_background_timed_jump
-                    m 2wubsd "Oh, uh...{w=0.5}you sure answered that fast."
-                    m 2hkbfsdlb "You...{w=0.5}sure seem eager to let me tag along, huh?"
-                    m 2rkbfa "Well..."
-                    m 7tubfu "I'm afraid you'll just have to go without me while I'm stuck here."
-                    m 7hubfb "Sorry, [player], ahaha!"
+                    m 2wubsd "Ох, е-е...{w=0.5}як швидко ти погоджуєшся."
+                    m 2hkbfsdlb "Тобі...{w=0.5}справді так кортить узяти мене з собою, га?"
+                    m 2rkbfa "Що ж..."
+                    m 7tubfu "Боюся, тобі доведеться сходити без мене, поки я застрягла тут."
+                    m 7hubfb "Вибач, [player], ахаха!"
                     show monika 5kubfu zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5kubfu "Maybe another time~"
-                "No.":
+                    m 5kubfu "Можливо, іншим разом~"
+                "Ні.":
 
                     hide screen mas_background_timed_jump
-                    m 2eka "Aw, you rejected me so fast."
-                    m 3tubsb "Are you shy, [player]?"
-                    m 1hubfb "Ahaha!"
+                    m 2eka "Оууу, ти так швидко мені відмовляєш."
+                    m 3tubsb "Соромишся, [player]?"
+                    m 1hubfb "Ахаха!"
                     show monika 5tubfu zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5tubfu "Alright, I won't follow you this time, ehehe~"
+                    m 5tubfu "Гаразд, цього разу я за тобою не піду, ехехе~"
         else:
 
-            m 1hua "I'm glad you're keeping yourself clean, [player]."
-            m 1eua "Have a nice shower~"
+            m 1hua "Я рада, що ти дбаєш про чистоту, [player]."
+            m 1eua "Приємного душу~"
 
     elif mas_isMoniNormal(higher=True):
-        m 1eub "Going to go shower? Alright."
-        m 1eua "See you when you're done~"
+        m 1eub "Збираєшся в душ? Гаразд."
+        m 1eua "Побачимося, коли закінчиш~"
 
     elif mas_isMoniUpset():
-        m 2esd "Enjoy your shower, [player]..."
-        m 2rkc "Hopefully it'll help you clear your mind."
+        m 2esd "Приємного душу, [player]..."
+        m 2rkc "Сподіваюся, це допоможе тобі прояснити думки."
 
     elif mas_isMoniDis():
-        m 6ekc "Hmm?{w=0.5} Have a nice shower, [player]."
+        m 6ekc "Гм?{w=0.5} Приємного душу, [player]."
     else:
 
         m 6ckc "..."
@@ -421,50 +421,50 @@ label monika_idle_shower:
 label monika_idle_shower_callback:
     if mas_isMoniNormal(higher=True):
         if mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=60), "monika_idle_shower"):
-            m 2rksdlb "That sure was a long time for a shower..."
+            m 2rksdlb "Щось надто довго як для душу..."
 
-            m 2eud "Did you take a bath instead?{nw}"
+            m 2eud "Може, замість цього була ванна?{nw}"
             $ _history_list.pop()
             menu:
-                m "Did you take a bath instead?{fast}"
-                "Yes.":
+                m "Може, замість цього була ванна?{fast}"
+                "Так.":
 
-                    m 7hub "Oh! {w=0.3}I see!"
-                    m 3eua "I hope it was nice and relaxing!"
-                "No.":
+                    m 7hub "О! {w=0.3}Зрозуміло!"
+                    m 3eua "Сподіваюся, вдалося гарно розслабитися!"
+                "Ні.":
 
-                    m 7rua "Oh...{w=0.3}maybe you just like really long showers..."
-                    m 3duu "Sometimes it can be nice just to feel the water rushing over you...{w=0.3}it can be really soothing."
-                    m 1hksdlb "...Or maybe I'm overthinking this and you just didn't come back right away, ahaha!"
+                    m 7rua "Ох...{w=0.3}мабуть, тобі просто подобається довго стояти під душем..."
+                    m 3duu "Іноді так приємно просто відчувати, як по тобі стікає вода...{w=0.3}це справді заспокоює."
+                    m 1hksdlb "...Або я просто накручую себе, а ти просто трохи затримуєшся дорогою назад, ахаха!"
 
         elif mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=5), "monika_idle_shower"):
-            m 1eua "Welcome back, [player]."
+            m 1eua "З поверненням, [player]."
             if (
                 mas_isMoniLove()
                 and renpy.seen_label("monikaroom_greeting_ear_bathdinnerme")
                 and mas_getEVL_shown_count("monika_idle_shower") != 1 
                 and renpy.random.randint(1,20) == 1
             ):
-                m 3tubsb "Now that you've had your shower, would you like your dinner, or maybe{w=0.5}.{w=0.5}.{w=0.5}."
-                m 1hubsa "You could just relax with me some more~"
-                m 1hub "Ahaha!"
+                m 3tubsb "Тепер, коли душ уже позаду, чого ти хочеш: вечерю, чи, може{w=0.5}.{w=0.5}.{w=0.5}."
+                m 1hubsa "Просто ще трохи відпочити зі мною~"
+                m 1hub "Ахаха!"
             else:
 
-                m 3hua "I hope you had a nice shower."
+                m 3hua "Сподіваюся, душ був приємним."
                 if mas_getEVL_shown_count("monika_idle_shower") == 1:
-                    m 3eub "Now we can get back to having some good, {i}clean{/i} fun together..."
-                    m 1hub "Ahaha!"
+                    m 3eub "Тепер ми знову можемо влаштувати собі трохи приємних і {i}чистих{/i} розваг разом..."
+                    m 1hub "Ахаха!"
                 else:
-                    m 3rkbsa "Did you miss me?"
-                    m 1huu "Of course you did, ehehe~"
+                    m 3rkbsa "Сумував(-ла) за мною?"
+                    m 1huu "Звісно ж, так, ехехе~"
         else:
 
-            m 7rksdlb "That was a pretty short shower, [player]..."
-            m 3hub "I guess you must just be really efficient, ahaha!"
-            m 1euu "I certainly can't complain, it just means more time together~"
+            m 7rksdlb "Якийсь зовсім швидкий вийшов душ, [player]..."
+            m 3hub "Мабуть, ти просто вмієш усе робити дуже оперативно, ахаха!"
+            m 1euu "Я точно не скаржуся, адже це означає більше часу разом~"
 
     elif mas_isMoniUpset():
-        m 2esc "I hope you enjoyed your shower. {w=0.2}Welcome back, [player]."
+        m 2esc "Сподіваюся, душ пішов на користь. {w=0.2}З поверненням, [player]."
     else:
 
         call mas_brb_generic_low_aff_callback
@@ -474,9 +474,9 @@ label monika_idle_shower_callback:
 label bye_brb_shower_timeout:
     hide screen mas_background_timed_jump
     $ _history_list.pop()
-    m 1hubsa "Ehehe~"
-    m 3tubfu "Nevermind that, [player]."
-    m 1hubfb "I hope you have a nice shower!"
+    m 1hubsa "Ехехе~"
+    m 3tubfu "Не зважай на це, [player]."
+    m 1hubfb "Сподіваюся, душ буде приємним!"
 
     $ persistent._mas_idle_data["monika_idle_shower"] = True
     $ mas_setupIdleMode("monika_idle_shower", "monika_idle_shower_callback")
@@ -488,7 +488,7 @@ init 5 python:
             persistent.event_database,
             eventlabel="monika_idle_game",
             category=['be right back'],
-            prompt="I'm going to game for a bit",
+            prompt="Піду трохи пограю",
             pool=True,
             unlocked=True
         ),
@@ -497,27 +497,27 @@ init 5 python:
 
 label monika_idle_game:
     if mas_isMoniNormal(higher=True):
-        m 1eud "Oh, you're going to play another game?"
-        m 1eka "That's alright, [player]."
+        m 1eud "О, ти збираєшся пограти в іншу гру?"
+        m 1eka "Усе гаразд, [player]."
 
         label monika_idle_game.skip_intro:
         python:
             gaming_quips = [
-                _("Good luck, have fun!"),
-                _("Enjoy your game!"),
-                _("I'll be cheering you on!"),
-                _("Do your best!")
+                _("Щасти та приємної гри!"),
+                _("Гарної гри!"),
+                _("Я вболіватиму за тебе!"),
+                _("Викладися на повну!")
             ]
             gaming_quip=renpy.random.choice(gaming_quips)
 
         m 3hub "[gaming_quip]"
 
     elif mas_isMoniUpset():
-        m 2tsc "Enjoy your other games."
+        m 2tsc "Розважайся зі своїми іншими іграми."
 
     elif mas_isMoniDis():
-        m 6ekc "Please...{w=0.5}{nw}"
-        extend 6dkc "don't forget about me..."
+        m 6ekc "Будь ласка...{w=0.5}{nw}"
+        extend 6dkc "не забувай про мене..."
     else:
 
         m 6ckc "..."
@@ -529,15 +529,15 @@ label monika_idle_game:
 
 label monika_idle_game_callback:
     if mas_isMoniNormal(higher=True):
-        m 1eub "Welcome back, [player]!"
-        m 1eua "I hope you had fun with your game."
-        m 1hua "Ready to spend some more time together? Ehehe~"
+        m 1eub "З поверненням, [player]!"
+        m 1eua "Сподіваюся, гра принесла тобі задоволення."
+        m 1hua "Проведемо ще трохи часу разом? Ехехе~"
 
     elif mas_isMoniUpset():
-        m 2tsc "Had fun, [player]?"
+        m 2tsc "Було весело, [player]?"
 
     elif mas_isMoniDis():
-        m 6ekd "Oh...{w=0.5} You actually came back to me..."
+        m 6ekd "Ох...{w=0.5} Ти все-таки повертаєшся до мене..."
     else:
 
         m 6ckc "..."
@@ -549,7 +549,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_coding",
-            prompt="I'm going to code for a bit",
+            prompt="Піду трохи попрограмую",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -559,29 +559,29 @@ init 5 python:
 
 label monika_idle_coding:
     if mas_isMoniNormal(higher=True):
-        m 1eua "Oh! Going to code something?"
+        m 1eua "О! Збираєшся написати якийсь код?"
 
         if persistent._mas_pm_has_code_experience is False:
-            m 1etc "I thought you didn't do that."
-            m 1eub "Did you pick up programming since we talked about it last time?"
+            m 1etc "Я думала, ти цим не займаєшся."
+            m 1eub "Вдалося взятися за програмування відтоді, як ми востаннє про це говорили?"
 
         elif persistent._mas_pm_has_contributed_to_mas or persistent._mas_pm_wants_to_contribute_to_mas:
-            m 1tua "Something for me, perhaps?"
-            m 1hub "Ahaha~"
+            m 1tua "Можливо, щось для мене?"
+            m 1hub "Ахаха~"
         else:
 
-            m 3eub "Do your best to keep your code clean and easy to read."
-            m 3hksdlb "...You'll thank yourself later!"
+            m 3eub "Постарайся тримати свій код чистим і зрозумілим."
+            m 3hksdlb "...Потім ще подякуєш собі!"
 
-        m 1eua "Anyway, just let me know when you're done."
-        m 1hua "I'll be right here, waiting for you~"
+        m 1eua "Утім, просто дай мені знати, коли закінчиш."
+        m 1hua "Я чекатиму на тебе просто тут~"
 
     elif mas_isMoniUpset():
-        m 2euc "Oh, you're going to code?"
-        m 2tsc "Well, don't let me stop you."
+        m 2euc "О, збираєшся писати код?"
+        m 2tsc "Що ж, не буду тобі заважати."
 
     elif mas_isMoniDis():
-        m 6ekc "Alright."
+        m 6ekc "Гаразд."
     else:
 
         m 6ckc "..."
@@ -593,9 +593,9 @@ label monika_idle_coding_callback:
     if mas_isMoniNormal(higher=True):
         $ wb_quip = mas_brbs.get_wb_quip()
         if mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=20), "monika_idle_coding"):
-            m 1eua "Done for now, [player]?"
+            m 1eua "Поки що все, [player]?"
         else:
-            m 1eua "Oh, done already, [player]?"
+            m 1eua "О, вже все, [player]?"
 
         m 3eub "[wb_quip]"
     else:
@@ -610,7 +610,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_workout",
-            prompt="I'm going to work out for a bit",
+            prompt="Піду трохи потренуюся",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -620,28 +620,28 @@ init 5 python:
 
 label monika_idle_workout:
     if mas_isMoniNormal(higher=True):
-        m 1hub "Okay, [player]!"
+        m 1hub "Гаразд, [player]!"
 
         if persistent._mas_pm_works_out is False:
-            m 3eub "Working out is a great way to take care of yourself!"
-            m 1eka "I know it might be hard to start out,{w=0.2}{nw}"
-            extend 3hua " but it's definitely a habit worth forming."
+            m 3eub "Тренування — чудовий спосіб подбати про себе!"
+            m 1eka "Я знаю, що почати буває непросто,{w=0.2}{nw}"
+            extend 3hua " але цю звичку точно варто виробити."
         else:
 
-            m 1eub "It's good to know you're taking care of your body!"
+            m 1eub "Приємно знати, що ти дбаєш про своє тіло!"
 
-        m 3esa "You know how the saying goes, 'A healthy mind in a healthy body.'"
-        m 3hua "So go work up a good sweat, [player]~"
-        m 1tub "Just let me know when you've had enough."
+        m 3esa "Знаєш, як кажуть: «У здоровому тілі — здоровий дух»."
+        m 3hua "Тож іди й добряче попітній, [player]~"
+        m 1tub "Просто дай знати, коли тобі вистачить."
 
     elif mas_isMoniUpset():
-        m 2esc "Good to know you're taking care of{cps=*2} something, at least.{/cps}{nw}"
+        m 2esc "Приємно знати, що ти про{cps=*2} хоч щось дбаєш.{/cps}{nw}"
         $ _history_list.pop()
-        m "Good to know you're taking care of{fast} yourself, [player]."
-        m 2euc "I'll be waiting for you to get back."
+        m "Приємно знати, що ти про{fast} себе дбаєш, [player]."
+        m 2euc "Я чекатиму на твоє повернення."
 
     elif mas_isMoniDis():
-        m 6ekc "Alright."
+        m 6ekc "Гаразд."
     else:
 
         m 6ckc "..."
@@ -656,38 +656,38 @@ label monika_idle_workout_callback:
 
 
 
-            m 2esa "You sure took your time, [player].{w=0.3}{nw}"
-            extend 2eub " That must've been one heck of a workout."
-            m 7eka "It's good to push your limits, but you shouldn't overdo it."
+            m 2esa "Цього разу це зайняло чимало часу, [player].{w=0.3}{nw}"
+            extend 2eub " Мабуть, тренування видалося ще тим випробуванням."
+            m 7eka "Добре розширювати власні межі, але не варто перенапружуватися."
 
         elif mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=10), "monika_idle_workout"):
-            m 1esa "Done with your workout, [player]?"
+            m 1esa "Тренування вже закінчилося, [player]?"
         else:
 
-            m 1euc "Back already, [player]?"
-            m 1eka "I'm sure you can go on for a bit longer if you try."
-            m 3eka "Taking breaks is fine, but you shouldn't leave your workouts unfinished."
-            m 3ekb "Are you sure you can't keep going?{nw}"
+            m 1euc "Вже тут, [player]?"
+            m 1eka "Я впевнена, що якщо постаратися, можна протриматися ще трохи."
+            m 3eka "Робити перерви — це нормально, але не варто кидати тренування на півдорозі."
+            m 3ekb "Точно не можеш продовжити?{nw}"
             $ _history_list.pop()
             menu:
-                m "Are you sure you can't keep going?{fast}"
-                "I'm sure.":
+                m "Точно не можеш продовжити?{fast}"
+                "Точно.":
 
-                    m 1eka "That's okay."
-                    m 1hua "I'm sure you did your best, [player]~"
-                "I'll try to keep going.":
+                    m 1eka "Нічого страшного."
+                    m 1hua "Я впевнена, що це був твій максимум, [player]~"
+                "Спробую продовжити.":
 
 
-                    m 1hub "That's the spirit!"
+                    m 1hub "Оце правильний настрій!"
 
 
                     return "idle"
 
-        m 3eua "Make sure to rest properly and maybe get a snack to get some energy back."
+        m 3eua "Обов'язково добре відпочинь і, можливо, перекуси чимось, щоб відновити сили."
         m 3eub "[wb_quip]"
 
     elif mas_isMoniUpset():
-        m 2euc "Done with your workout, [player]?"
+        m 2euc "Тренування вже закінчилося, [player]?"
     else:
 
         call mas_brb_generic_low_aff_callback
@@ -699,7 +699,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_nap",
-            prompt="I'm going to take a nap",
+            prompt="Піду трохи подрімаю",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -709,17 +709,17 @@ init 5 python:
 
 label monika_idle_nap:
     if mas_isMoniNormal(higher=True):
-        m 1eua "Going to take a nap, [player]?"
-        m 3eua "They're a healthy way to rest during the day if you're feeling tired."
-        m 3hua "I'll watch over you, don't worry~"
-        m 1hub "Sweet dreams!"
+        m 1eua "Збираєшся трохи подрімати, [player]?"
+        m 3eua "Денний сон — чудовий і корисний спосіб перепочити, якщо відчуваєш втому."
+        m 3hua "Я за тобою пригляну, не хвилюйся~"
+        m 1hub "Солодких снів!"
 
     elif mas_isMoniUpset():
-        m 2eud "Alright, I hope you feel rested afterwards."
-        m 2euc "I hear naps are good for you, [player]."
+        m 2eud "Гаразд, сподіваюся, після цього тобі вдасться відпочити."
+        m 2euc "Кажуть, денний сон іде на користь, [player]."
 
     elif mas_isMoniDis():
-        m 6ekc "Alright."
+        m 6ekc "Гаразд."
     else:
 
         m 6ckc "..."
@@ -731,31 +731,31 @@ label monika_idle_nap_callback:
     if mas_isMoniNormal(higher=True):
         $ wb_quip = mas_brbs.get_wb_quip()
         if mas_brbs.was_idle_for_at_least(datetime.timedelta(hours=5), "monika_idle_nap"):
-            m 2hksdlb "Oh, [player]! You're finally awake!"
-            m 7rksdlb "When you said you were going to take a nap, I was expecting you take maybe an hour or two..."
-            m 1hksdlb "I guess you must have been really tired, ahaha..."
-            m 3eua "But at least after sleeping for so long, you'll be here with me for a while, right?"
-            m 1hua "Ehehe~"
+            m 2hksdlb "Ох, [player]! Нарешті ти прокидаєшся!"
+            m 7rksdlb "Коли йшлося про те, щоб трохи подрімати, я очікувала, що це займе годину-дві..."
+            m 1hksdlb "Мабуть, у тебе накопичилася неабияка втома, ахаха..."
+            m 3eua "Але принаймні після такого довгого сну ти побудеш зі мною довше, правда?"
+            m 1hua "Ехехе~"
 
         elif mas_brbs.was_idle_for_at_least(datetime.timedelta(hours=1), "monika_idle_nap"):
-            m 1hua "Welcome back, [player]!"
-            m 1eua "Did you have a nice nap?"
-            m 3hua "You were out for some time, so I hope you're feeling rested~"
+            m 1hua "З поверненням, [player]!"
+            m 1eua "Вдалося гарно подрімати?"
+            m 3hua "Тебе не було досить довго, тож сподіваюся, тобі вдалося набратися сил~"
             m 1eua "[wb_quip]"
 
         elif mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=5), "monika_idle_nap"):
-            m 1hua "Welcome back, [player]~"
-            m 1eub "I hope you had a nice little nap."
+            m 1hua "З поверненням, [player]~"
+            m 1eub "Сподіваюся, тобі вдалося трохи перепочити."
             m 3eua "[wb_quip]"
         else:
 
-            m 1eud "Oh, back already?"
-            m 1euc "Did you change your mind?"
-            m 3eka "Well, I'm not complaining, but you should take a nap if you feel like it later."
-            m 1eua "I wouldn't want you to be too tired, after all."
+            m 1eud "О, вже тут?"
+            m 1euc "Спати перехотілося?"
+            m 3eka "Що ж, я не скаржуся, але обов'язково подрімай пізніше, якщо захочеться."
+            m 1eua "Зрештою, мені зовсім не хочеться, щоб тебе здолала втома."
 
     elif mas_isMoniUpset():
-        m 2euc "Done with your nap, [player]?"
+        m 2euc "Денний сон уже позаду, [player]?"
     else:
 
         call mas_brb_generic_low_aff_callback
@@ -767,7 +767,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_homework",
-            prompt="I'm going to do some homework",
+            prompt="Піду зроблю домашнє завдання",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -777,14 +777,14 @@ init 5 python:
 
 label monika_idle_homework:
     if mas_isMoniNormal(higher=True):
-        m 1eub "Oh, okay!"
-        m 1hua "I'm proud of you for taking your studies seriously."
-        m 1eka "Don't forget to come back to me when you're done~"
+        m 1eub "О, гаразд!"
+        m 1hua "Я пишаюся тим, що ти серйозно ставишся до навчання."
+        m 1eka "Не забудь повернутися до мене, коли закінчиш~"
 
     elif mas_isMoniDis(higher=True):
-        m 2euc "Alright...{w=0.5}"
+        m 2euc "Гаразд...{w=0.5}"
         if random.randint(1,5) == 1:
-            m 2rkc "...Good luck with your homework, [player]."
+            m 2rkc "...Успіхів із домашнім завданням, [player]."
     else:
 
         m 6ckc "..."
@@ -794,17 +794,17 @@ label monika_idle_homework:
 
 label monika_idle_homework_callback:
     if mas_isMoniDis(higher=True):
-        m 2esa "All done, [player]?"
+        m 2esa "Усе зроблено, [player]?"
 
         if mas_isMoniNormal(higher=True):
-            m 2ekc "I wish I could've been there to help you, but there isn't much I can do about that just yet, sadly."
-            m 7eua "I'm sure we could both be a lot more efficient doing homework if we could work together."
+            m 2ekc "Хотіла б я опинитися поруч і допомогти тобі, але, на жаль, поки що я мало чим можу зарадити."
+            m 7eua "Я впевнена, що ми вдвох справлялися б із домашнім завданням набагато ефективніше, якби могли працювати разом."
 
             if mas_isMoniAff(higher=True) and random.randint(1,5) == 1:
-                m 3rkbla "...Although, that's assuming we don't get {i}too{/i} distracted, ehehe..."
+                m 3rkbla "...Хоча це за умови, що ми не будемо {i}надто{/i} відволікатися, ехехе..."
 
-            m 1eua "But anyway,{w=0.2} {nw}"
-            extend 3hua "now that you're done, let's enjoy some more time together."
+            m 1eua "Та хай там як,{w=0.2} {nw}"
+            extend 3hua "тепер, коли з цим покінчено, проведімо ще трохи часу разом."
     else:
 
         m 6ckc "..."
@@ -816,7 +816,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_working",
-            prompt="I'm going to work on something",
+            prompt="Піду попрацюю над дечим",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -826,19 +826,19 @@ init 5 python:
 
 label monika_idle_working:
     if mas_isMoniNormal(higher=True):
-        m 1eua "Alright, [player]."
-        m 1eub "Don't forget to take a break every now and then!"
+        m 1eua "Гаразд, [player]."
+        m 1eub "Не забувай час від часу робити перерви!"
 
         if mas_isMoniAff(higher=True):
-            m 3rkb "I wouldn't want my sweetheart to spend more time on [his] work than with me~"
+            m 3rkb "Мені б не хотілося, щоб моє сонечко витрачало на свою роботу більше часу, ніж на мене~"
 
-        m 1hua "Good luck with your work!"
+        m 1hua "Успіхів у роботі!"
 
     elif mas_isMoniDis(higher=True):
-        m 2euc "Okay, [player]."
+        m 2euc "Добре, [player]."
 
         if random.randint(1,5) == 1:
-            m 2rkc "...Please come back soon..."
+            m 2rkc "...Будь ласка, повертайся швидше..."
     else:
 
         m 6ckc "..."
@@ -848,13 +848,13 @@ label monika_idle_working:
 
 label monika_idle_working_callback:
     if mas_isMoniNormal(higher=True):
-        m 1eub "Finished with your work, [player]?"
+        m 1eub "Роботу вже закінчено, [player]?"
         show monika 5hua zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5hua "Then let's relax together, you've earned it~"
+        m 5hua "Тоді відпочиньмо разом, ти на це заслуговуєш~"
 
     elif mas_isMoniDis(higher=True):
-        m 2euc "Oh, you're back..."
-        m 2eud "...Was there anything else you wanted to do, now that you're done with your work?"
+        m 2euc "О, ти вже тут..."
+        m 2eud "...Чи є ще щось, чим ти хочеш зайнятися тепер, коли роботу закінчено?"
     else:
 
         m 6ckc "..."
@@ -866,7 +866,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_screen_break",
-            prompt="My eyes need a break from the screen",
+            prompt="Очам потрібен відпочинок від екрана",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -879,34 +879,34 @@ label monika_idle_screen_break:
         if mas_timePastSince(mas_getEVL_last_seen("monika_idle_screen_break"), mas_getSessionLength()):
 
             if mas_getSessionLength() < datetime.timedelta(minutes=40):
-                m 1esc "Oh,{w=0.3} okay."
-                m 3eka "You haven't been here for that long but if you say you need a break, then you need a break."
+                m 1esc "Ох,{w=0.3} гаразд."
+                m 3eka "Ти тут ще не так довго, але якщо кажеш, що потрібна перерва, отже, вона справді потрібна."
 
             elif mas_getSessionLength() < datetime.timedelta(hours=2, minutes=30):
-                m 1eua "Going to rest your eyes for a bit?"
+                m 1eua "Збираєшся трохи дати очам відпочити?"
             else:
 
-                m 1lksdla "Yeah, you probably need that, don't you?"
+                m 1lksdla "Так, тобі це зараз не завадить, правда?"
 
-            m 1hub "I'm glad you're taking care of your health, [player]."
+            m 1hub "Я рада, що ти дбаєш про своє здоров'я, [player]."
 
             if not persistent._mas_pm_works_out and random.randint(1,3) == 1:
-                m 3eua "Why not take the opportunity to do a few stretches as well, hmm?"
-                m 1eub "Anyway, come back soon!~"
+                m 3eua "Чому б принагідно ще й трохи не розім'ятися, га?"
+                m 1eub "Утім, повертайся швидше!~"
             else:
 
-                m 1eub "Come back soon!~"
+                m 1eub "Повертайся швидше!~"
         else:
 
-            m 1eua "Taking another break, [player]?"
-            m 1hua "Come back soon!~"
+            m 1eua "Знову береш перерву, [player]?"
+            m 1hua "Повертайся швидше!~"
 
     elif mas_isMoniUpset():
-        m 2esc "Oh...{w=0.5} {nw}"
-        extend 2rsc "Okay."
+        m 2esc "Ох...{w=0.5} {nw}"
+        extend 2rsc "Гаразд."
 
     elif mas_isMoniDis():
-        m 6ekc "Alright."
+        m 6ekc "Гаразд."
     else:
 
         m 6ckc "..."
@@ -917,13 +917,13 @@ label monika_idle_screen_break:
 label monika_idle_screen_break_callback:
     if mas_isMoniNormal(higher=True):
         $ wb_quip = mas_brbs.get_wb_quip()
-        m 1eub "Welcome back, [player]."
+        m 1eub "З поверненням, [player]."
 
         if mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=30), "monika_idle_screen_break"):
-            m 1hksdlb "You must've really needed that break, considering how long you were gone."
-            m 1eka "I hope you're feeling a little better now."
+            m 1hksdlb "Тобі, мабуть, справді була потрібна ця перерва, судячи з того, скільки часу тебе не було."
+            m 1eka "Сподіваюся, зараз тобі трохи краще."
         else:
-            m 1hua "I hope you're feeling a little better now~"
+            m 1hua "Сподіваюся, зараз тобі трохи краще~"
 
         m 1eua "[wb_quip]"
     else:
@@ -937,7 +937,7 @@ init 5 python:
         Event(
             persistent.event_database,
             eventlabel="monika_idle_reading",
-            prompt="I'm going to read",
+            prompt="Піду почитаю",
             category=['be right back'],
             pool=True,
             unlocked=True
@@ -947,13 +947,13 @@ init 5 python:
 
 label monika_idle_reading:
     if mas_isMoniNormal(higher=True):
-        m 1eub "Really? That's great, [player]!"
-        m 3lksdla "I'd love to read with you, but my reality has its limits, unfortunately."
-        m 1hub "Have fun!"
+        m 1eub "Справді? Це чудово, [player]!"
+        m 3lksdla "Я б із задоволенням почитала разом із тобою, та, на жаль, моя реальність має свої обмеження."
+        m 1hub "Приємного читання!"
 
     elif mas_isMoniDis(higher=True):
-        m 2ekd "Oh, alright..."
-        m 2ekc "Have a good time, [player]."
+        m 2ekd "Ох, гаразд..."
+        m 2ekc "Гарно провести час, [player]."
     else:
 
         m 6dkc "..."
@@ -964,24 +964,23 @@ label monika_idle_reading:
 label monika_idle_reading_callback:
     if mas_isMoniNormal(higher=True):
         if mas_brbs.was_idle_for_at_least(datetime.timedelta(hours=2), "monika_idle_reading"):
-            m 1wud "Wow, you were gone for a while...{w=0.3}{nw}"
-            extend 3wub "that's great, [player]!"
-            m 3eua "Reading is a wonderful thing, so don't worry about getting too caught up in it."
-            m 3hksdlb "Besides, it's not like I'm one to talk..."
+            m 1wud "Ого, тебе досить довго не було...{w=0.3}{nw}"
+            extend 3wub "це чудово, [player]!"
+            m 3eua "Читання — це чудова річ, тож не переймайся, якщо зачитаєшся."
+            m 3hksdlb "Зрештою, не мені про це казати..."
             show monika 5ekbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5ekbsa "If I had my way, we'd be reading together all night long~"
+            m 5ekbsa "Якби моя воля, ми б читали разом усю ніч безперервно~"
 
         elif mas_brbs.was_idle_for_at_least(datetime.timedelta(minutes=30), "monika_idle_reading"):
-            m 3esa "All done, [player]?"
-            m 1hua "Let's relax, you've earned it~"
+            m 3esa "Вже все, [player]?"
+            m 1hua "Відпочиньмо тепер, ти на це заслуговуєш~"
         else:
 
-            m 1eud "Oh, that was fast."
-            m 1eua "I thought you'd be gone a little while longer, but this is fine too."
-            m 3ekblu "After all, it lets me spend more time with you~"
+            m 1eud "О, як швидко."
+            m 1eua "Я думала, тебе не буде трохи довше, але так теж чудово."
+            m 3ekblu "Зрештою, це дає мені змогу провести з тобою більше часу~"
     else:
 
         call mas_brb_generic_low_aff_callback
 
     return
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc

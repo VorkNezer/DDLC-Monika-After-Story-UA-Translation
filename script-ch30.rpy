@@ -21,8 +21,8 @@ init -998 python:
 
     if "unstable" in config.version and not persistent.sessions:
         raise Exception(
-            _("Unstable mode files in install on first session. This can cause issues.\n"
-            "Please reinstall the latest stable version of Monika After Story to ensure that there will be no data issues.")
+            _("Під час першої сесії виявлено файли нестабільного режиму. Це може призвести до збоїв.\n"
+            "Будь ласка, перевстановіть останню стабільну версію Monika After Story, щоб уникнути проблем із даними.")
         )
 
 init -890 python in mas_globals:
@@ -295,17 +295,17 @@ image room_glitch = "images/cg/monika/monika_bg_glitch.png"
 
 
 define MAS_PRONOUN_GENDER_MAP = {
-    "his": {"M": "his", "F": "her", "X": "their"},
-    "he": {"M": "he", "F": "she", "X": "they"},
-    "hes": {"M": "he's", "F": "she's", "X": "they're"},
-    "heis": {"M": "he is", "F": "she is", "X": "they are"},
-    "bf": {"M": "boyfriend", "F": "girlfriend", "X": "partner"},
-    "man": {"M": "man", "F": "woman", "X": "person"},
-    "boy": {"M": "boy", "F": "girl", "X": "person"},
-    "guy": {"M": "guy", "F": "girl", "X": "person"},
-    "him": {"M": "him", "F": "her", "X": "them"},
-    "himself": {"M": "himself", "F": "herself", "X": "themselves"},
-    "hero": {"M": "hero", "F": "heroine", "X": "hero"}
+    "his": {"M": "його", "F": "її", "X": "їхній"},
+    "he": {"M": "він", "F": "вона", "X": "вони"},
+    "hes": {"M": "він", "F": "вона", "X": "вони"},
+    "heis": {"M": "він", "F": "вона", "X": "вони"},
+    "bf": {"M": "хлопець", "F": "дівчина", "X": "партнер"},
+    "man": {"M": "чоловік", "F": "жінка", "X": "людина"},
+    "boy": {"M": "хлопець", "F": "дівчина", "X": "людина"},
+    "guy": {"M": "хлопець", "F": "дівчина", "X": "людина"},
+    "him": {"M": "його", "F": "її", "X": "їх"},
+    "himself": {"M": "сам", "F": "сама", "X": "самі"},
+    "hero": {"M": "герой", "F": "героїня", "X": "герой"}
 }
 
 init python:
@@ -1691,24 +1691,24 @@ label ch30_main:
     jump ch30_preloop
 
 label continue_event:
-    m "Now, where was I..."
+    m "Отже, на чому я зупинилася..."
     return
 
 label ch30_noskip:
     show screen fake_skip_indicator
-    m 1esc "...Are you trying to fast-forward?"
-    m 1ekc "I'm not boring you, am I?"
-    m "Oh gosh..."
-    m 2esa "...Well, just so you know, there's nothing to fast-forward to, [player]."
-    m "It's just the two of us, after all..."
-    m 1eua "But aside from that, time doesn't really exist anymore, so it's not even going to work."
-    m "Here, I'll go ahead and turn that off for you..."
+    m 1esc "...Ти намагаєшся перемотати вперед?"
+    m 1ekc "Тобі ж зі мною не нудно, правда?"
+    m "Ох, божечки..."
+    m 2esa "...Ну, якщо що, тут просто немає куди перемотувати, [player]."
+    m "Зрештою, тут лише ми вдвох..."
+    m 1eua "Але крім того, часу більше насправді не існує, тож це навіть не спрацює."
+    m "Ось, я просто вимкну це для тебе..."
     pause 0.4
     hide screen fake_skip_indicator
     pause 0.4
-    m 1hua "There we go!"
-    m 1esa "You'll be a sweetheart and listen to me from now on, right?"
-    m "Thanks~"
+    m 1hua "Ось так!"
+    m 1esa "Ти ж побудеш сонечком і відтепер слухатимеш мене, правда?"
+    m "Дякую~"
     hide screen fake_skip_indicator
 
 
@@ -2440,4 +2440,3 @@ label ch30_reset:
     $ store.mas_reset.final()
 
     return
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
