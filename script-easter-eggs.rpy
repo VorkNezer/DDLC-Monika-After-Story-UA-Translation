@@ -325,4 +325,3 @@ init -1 python in mas_egg_manager:
             name_eggs_enabled()
             and store.persistent.playername.lower() == "yuri"
         )
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
