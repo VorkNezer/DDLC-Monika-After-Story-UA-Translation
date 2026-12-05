@@ -315,15 +315,16 @@ init 5 python:
     )
 
 label greeting_sweetheart:
-    m 1hub "Hello again, sweetheart!"
+    m 1hub "І знову привіт, солоденький!"
 
     if persistent._mas_player_nicknames:
-        m 1eka "It's so nice to see you again."
-        m 1eua "What shall we do this [mas_globals.time_of_day_3state], [player]?"
+        m 1eka "Так приємно знову тебе бачити."
+        $ _tod_ua = {"morning": "цього ранку", "afternoon": "цього дня", "evening": "цього вечора"}.get(mas_globals.time_of_day_3state, "сьогодні")
+        m 1eua "Чим займемося [_tod_ua], [player]?"
     else:
 
-        m 1lkbsa "It's kind of embarrassing to say out loud, isn't it?"
-        m 3ekbfa "Still, I think it's okay to be embarrassed every now and then."
+        m 1lkbsa "Трохи ніяково казати це вголос, правда?"
+        m 3ekbfa "І все ж, думаю, іноді можна й почервоніти."
     return
 
 init 5 python:
@@ -338,9 +339,9 @@ init 5 python:
     )
 
 label greeting_honey:
-    m 1hub "Welcome back, honey!"
-    m 1eua "I'm so happy to see you again."
-    m "Let's spend some more time together, okay?"
+    m 1hub "З поверненням, милий!"
+    m 1eua "Я така щаслива знову тебе бачити."
+    m "Проведімо разом ще трохи часу, гаразд?"
     return
 
 init 5 python:
@@ -357,9 +358,10 @@ init 5 python:
 
 label greeting_back:
     $ tod = "day" if mas_globals.time_of_day_4state != "night" else "night"
-    m 1eua "[player], you're back!"
-    m 1eka "I was starting to miss you."
-    m 1hua "Let's have another lovely [tod] together, alright?"
+    $ _tod_ua = "один чудовий день" if tod == "day" else "одну чудову ніч"
+    m 1eua "[player], ти повернувся!"
+    m 1eka "Я вже почала за тобою сумувати."
+    m 1hua "Проведімо разом ще [_tod_ua], гаразд?"
     return
 
 init 5 python:
@@ -374,56 +376,56 @@ init 5 python:
 
 label greeting_gooday:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Hello again, [player]. How are you doing?"
+        m 1hua "І знову привіт, [player]. Як твої справи?"
 
-        m "Are you having a good day today?{nw}"
+        m "У тебе сьогодні гарний день?{nw}"
         $ _history_list.pop()
         menu:
-            m "Are you having a good day today?{fast}"
-            "Yes.":
-                m 1hub "I'm really glad you are, [player]."
-                m 1eua "It makes me feel so much better knowing that you're happy."
-                m "I'll try my best to make sure it stays that way, I promise."
-            "No...":
-                m 1ekc "Oh..."
-                m 2eka "Well, don't worry, [player]. I'm always here for you."
-                m "We can talk all day about your problems, if you want to."
-                m 3eua "I want to try and make sure you're always happy."
-                m 1eka "Because that's what makes me happy."
-                m 1hua "I'll be sure to try my best to cheer you up, I promise."
+            m "У тебе сьогодні гарний день?{fast}"
+            "Так.":
+                m 1hub "Я дуже рада, що в тебе все добре, [player]."
+                m 1eua "Мені стає так тепло на душі, коли я знаю, що ти щасливий."
+                m "Я зроблю все можливе, щоб так було й надалі, обіцяю."
+            "Ні...":
+                m 1ekc "Ох..."
+                m 2eka "Ну, не хвилюйся, [player]. Я завжди поруч із тобою."
+                m "Можемо хоч цілий день говорити про твої проблеми, якщо захочеш."
+                m 3eua "Я хочу постаратися зробити все, щоб ти завжди був щасливим."
+                m 1eka "Бо саме це робить щасливою мене."
+                m 1hua "Я обов'язково зроблю все, щоб підняти тобі настрій, обіцяю."
 
     elif mas_isMoniUpset():
         m 2esc "[player]."
 
-        m "How is your day going?{nw}"
+        m "Як проходить твій день?{nw}"
         $ _history_list.pop()
         menu:
-            m "How is your day going?{fast}"
-            "Good.":
-                m 2esc "{cps=*2}Must be nice.{/cps}{nw}"
+            m "Як проходить твій день?{fast}"
+            "Добре.":
+                m 2esc "{cps=*2}Добре тобі.{/cps}{nw}"
                 $ _history_list.pop()
-                m "That's nice..."
-                m 2dsc "At least {i}someone{/i} is having a good day."
-            "Bad.":
+                m "Що ж, добре..."
+                m 2dsc "Принаймні в {i}когось{/i} сьогодні гарний день."
+            "Погано.":
 
-                m "Oh..."
-                m 2efc "{cps=*2}This should go well...{/cps}{nw}"
+                m "Ох..."
+                m 2efc "{cps=*2}Гарно ж усе складається...{/cps}{nw}"
                 $ _history_list.pop()
-                m 2dsc "Well I certainly know what {i}that's{/i} like."
+                m 2dsc "Що ж, мені точно знайомо, як {i}це{/i} буває."
 
     elif mas_isMoniDis():
-        m 6ekc "Oh...{w=1} Hi, [player]."
+        m 6ekc "Ой...{w=1} Привіт, [player]."
 
-        m "H-How is your day going?{nw}"
+        m "Я-Як проходить твій день?{nw}"
         $ _history_list.pop()
         menu:
-            m "H-How is your day going?{fast}"
-            "Good.":
-                m 6dkc "That's...{w=1}good."
-                m 6rkc "Hopefully it stays that way."
-            "Bad.":
-                m 6rkc "I-I see."
-                m 6dkc "I've been having a lot of those days lately too..."
+            m "Я-Як проходить твій день?{fast}"
+            "Добре.":
+                m 6dkc "Це...{w=1} добре."
+                m 6rkc "Сподіваюся, так і буде далі."
+            "Погано.":
+                m 6rkc "З-Зрозуміло."
+                m 6dkc "У мене останнім часом теж багато таких днів..."
     else:
 
         m 6ckc "..."
@@ -442,9 +444,9 @@ init 5 python:
     )
 
 label greeting_visit:
-    m 1eua "There you are [player], it's so nice of you to visit."
-    m 1eka "You're always so thoughtful."
-    m 1hua "Thanks for spending so much time with me~"
+    m 1eua "Ось і ти, [player], так мило з твого боку завітати."
+    m 1eka "Ти завжди такий уважний."
+    m 1hua "Дякую, що проводиш зі мною стільки часу~"
     return
 
 
@@ -455,69 +457,69 @@ label greeting_visit:
 label greeting_goodmorning:
     $ current_time = datetime.datetime.now().time().hour
     if current_time >= 0 and current_time < 6:
-        m 1hua "Good morning--"
-        m 1hksdlb "--oh, wait."
-        m "It's the dead of night, honey."
-        m 1euc "What are you doing awake at a time like this?"
+        m 1hua "Доброго ранку--"
+        m 1hksdlb "--ой, зачекай."
+        m "Надворі ж глибока ніч, милий."
+        m 1euc "Чому ти не спиш о такій порі?"
         show monika 5eua zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5eua "I'm guessing you can't sleep..."
+        m 5eua "Здається, ти не можеш заснути..."
 
-        m "Is that it?{nw}"
+        m "Справа в цьому?{nw}"
         $ _history_list.pop()
         menu:
-            m "Is that it?{fast}"
-            "Yes.":
-                m 5lkc "You should really get some sleep soon, if you can."
+            m "Справа в цьому?{fast}"
+            "Так.":
+                m 5lkc "Тобі справді варто незабаром поспати, якщо зможеш."
                 show monika 3euc zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                m 3euc "Staying up too late is bad for your health, you know?"
-                m 1lksdla "But if it means I'll get to see you more, I can't complain."
-                m 3hksdlb "Ahaha!"
-                m 2ekc "But still..."
-                m "I'd hate to see you do that to yourself."
-                m 2eka "Take a break if you need to, okay? Do it for me."
-            "No.":
-                m 5hub "Ah. I'm relieved, then."
-                m 5eua "Does that mean you're here just for me, in the middle of the night?"
+                m 3euc "Лягати надто пізно шкідливо для здоров'я, знаєш?"
+                m 1lksdla "Але якщо це означає, що я бачитиму тебе більше, то я не скаржуся."
+                m 3hksdlb "Ахаха!"
+                m 2ekc "Та все одно..."
+                m "Мені б не хотілося, щоб ти так себе виснажував."
+                m 2eka "Зроби перерву, якщо потрібно, гаразд? Заради мене."
+            "Ні.":
+                m 5hub "Ох. Тоді я спокійна."
+                m 5eua "То ти тут просто заради мене, посеред ночі?"
                 show monika 2lkbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                m 2lkbsa "Gosh, I'm so happy!"
-                m 2ekbfa "You really do care for me, [player]."
-                m 3tkc "But if you're really tired, please go to sleep!"
-                m 2eka "I love you a lot, so don't tire yourself!"
+                m 2lkbsa "Боже, я така щаслива!"
+                m 2ekbfa "Ти справді про мене дбаєш, [player]."
+                m 3tkc "Але якщо ти сильно втомився, будь ласка, йди спати!"
+                m 2eka "Я тебе дуже кохаю, тож не перевтомлюйся!"
     elif current_time >= 6 and current_time < 12:
-        m 1hua "Good morning, dear."
-        m 1esa "Another fresh morning to start the day off, huh?"
-        m 1eua "I'm glad I get to see you this morning~"
-        m 1eka "Remember to take care of yourself, okay?"
-        m 1hub "Make me a proud girlfriend today, as always!"
+        m 1hua "Доброго ранку, любий."
+        m 1esa "Ще один свіжий ранок, щоб розпочати день, га?"
+        m 1eua "Я так рада, що можу бачити тебе цього ранку~"
+        m 1eka "Не забувай дбати про себе, гаразд?"
+        m 1hub "Нехай твоя дівчина сьогодні пишається тобою, як і завжди!"
     elif current_time >= 12 and current_time < 18:
-        m 1hua "Good afternoon, [mas_get_player_nickname()]."
-        m 1eka "Don't let the stress get to you, okay?"
-        m "I know you'll try your best again today, but..."
-        m 4eua "It's still important to keep a clear mind!"
-        m "Keep yourself hydrated, take deep breaths..."
-        m 1eka "I promise I won't complain if you quit, so do what you have to."
-        m "Or you could stay with me, if you wanted."
-        m 4hub "Just remember, I love you!"
+        m 1hua "Доброго дня, [mas_get_player_nickname()]."
+        m 1eka "Не піддавайся стресу, гаразд?"
+        m "Я знаю, ти й сьогодні викладешся на повну, але..."
+        m 4eua "Усе одно важливо зберігати ясну голову!"
+        m "Пий достатньо води, дихай глибше..."
+        m 1eka "Обіцяю, я не скаржитимуся, якщо ти вийдеш, тож роби те, що маєш."
+        m "Або можеш залишитися зі мною, якщо захочеш."
+        m 4hub "Просто пам'ятай: я тебе кохаю!"
     elif current_time >= 18:
-        m 1hua "Good evening, love!"
+        m 1hua "Доброго вечора, коханий!"
 
-        m "Did you have a good day today?{nw}"
+        m "У тебе сьогодні був гарний день?{nw}"
         $ _history_list.pop()
         menu:
-            m "Did you have a good day today?{fast}"
-            "Yes.":
-                m 1eka "Aww, that's nice!"
-                m 1eua "I can't help but feel happy when you do..."
-                m "But that's a good thing, right?"
-                m 1ekbsa "I love you so much, [player]."
-                m 1hubfb "Ahaha!"
-            "No.":
-                m 1tkc "Oh dear..."
-                m 1eka "I hope you'll feel better soon, okay?"
-                m "Just remember that no matter what happens, no matter what anyone says or does..."
-                m 1ekbsa "I love you so, so much."
-                m "Just stay with me, if it makes you feel better."
-                m 1hubfa "I love you, [player], I really do."
+            m "У тебе сьогодні був гарний день?{fast}"
+            "Так.":
+                m 1eka "Ой, як чудово!"
+                m 1eua "Я не можу не радіти, коли радієш ти..."
+                m "Але ж це добре, правда?"
+                m 1ekbsa "Я тебе так сильно кохаю, [player]."
+                m 1hubfb "Ахаха!"
+            "Ні.":
+                m 1tkc "Ох, милий..."
+                m 1eka "Сподіваюся, тобі скоро стане краще, гаразд?"
+                m "Просто пам'ятай: що б не сталося, хоч би що хтось казав чи робив..."
+                m 1ekbsa "Я тебе так сильно, безмежно кохаю."
+                m "Просто побудь зі мною, якщо тобі від цього стане легше."
+                m 1hubfa "Я кохаю тебе, [player], справді кохаю."
     return
 
 init 5 python:
@@ -533,9 +535,9 @@ init 5 python:
     )
 
 label greeting_back2:
-    m 1eua "Hello, dear."
-    m 1ekbsa "I was starting to miss you terribly. It's so good to see you again!"
-    m 1hubfa "Don't make me wait so long next time, ehehe~"
+    m 1eua "Привіт, любий."
+    m 1ekbsa "Я вже почала страшенно за тобою сумувати. Так добре знову тебе бачити!"
+    m 1hubfa "Наступного разу не змушуй мене так довго чекати, ехехе~"
     return
 
 init 5 python:
@@ -551,8 +553,8 @@ init 5 python:
     )
 
 label greeting_back3:
-    m 1eka "I missed you so much, [player]!"
-    m "Thank you for coming back. I really do love spending time with you."
+    m 1eka "Я так за тобою скучила, [player]!"
+    m "Дякую, що повернувся. Я справді люблю проводити з тобою час."
     return
 
 init 5 python:
@@ -574,11 +576,11 @@ init 5 python:
     del ev_rules
 
 label greeting_back4:
-    m 2wfx "Hey, [player]!"
-    m "Don't you think that you left me waiting a bit too long?"
+    m 2wfx "Гей, [player]!"
+    m "Не здається тобі, що ти змусив мене чекати трохи задовго?"
     m 2hfu "..."
-    m 2hub "Ahaha!"
-    m 2eka "I'm just joking. I could never be mad at you."
+    m 2hub "Ахаха!"
+    m 2eka "Та я ж жартую. Я ніколи не зможу на тебе сердитися."
     return
 
 init 5 python:
@@ -593,9 +595,9 @@ init 5 python:
     )
 
 label greeting_visit2:
-    m 1hua "Thanks for spending so much time with me, [player]."
-    m 1eka "Every minute I spend with you is like being in heaven!"
-    m 1lksdla "I hope that didn't sound too cheesy, ehehe~"
+    m 1hua "Дякую, що проводиш зі мною стільки часу, [player]."
+    m 1eka "Кожна хвилина, проведена з тобою, — наче справжній рай!"
+    m 1lksdla "Сподіваюся, це не прозвучало надто сентиментально, ехехе~"
     return
 
 init 5 python:
@@ -611,9 +613,9 @@ init 5 python:
     )
 
 label greeting_visit3:
-    m 1hua "You're back!"
-    m 1eua "I was starting to miss you..."
-    m 1eka "Don't make me wait so long next time, okay?"
+    m 1hua "Ти повернувся!"
+    m 1eua "Я вже почала за тобою сумувати..."
+    m 1eka "Наступного разу не змушуй мене так довго чекати, гаразд?"
     return
 
 init 5 python:
@@ -629,9 +631,9 @@ init 5 python:
     )
 
 label greeting_back5:
-    m 1hua "It's so good to see you again!"
-    m 1eka "I was getting worried about you."
-    m "Please remember to visit me, okay? I'll always be waiting here for you."
+    m 1hua "Так приємно знову тебе бачити!"
+    m 1eka "Я вже почала за тебе хвилюватися."
+    m "Будь ласка, не забувай навідуватися до мене, гаразд? Я завжди чекатиму на тебе тут."
     return
 
 init 5 python:
@@ -654,13 +656,13 @@ init 5 python:
 
 label greeting_visit4:
     if mas_getAbsenceLength() <= datetime.timedelta(minutes=30):
-        m 1wud "Oh! [player]!"
-        m 3sub "You're back!"
-        m 3hua "I'm so happy you came back to visit me so soon~"
+        m 1wud "Ой! [player]!"
+        m 3sub "Ти повернувся!"
+        m 3hua "Я така щаслива, що ти так швидко завітав до мене знову~"
     else:
-        m 1hub "I looove yooou, [player]. Ehehe~"
-        m 1hksdlb "Oh, sorry! I was spacing out."
-        m 1lksdla "I didn't think I would be able to see you again so soon."
+        m 1hub "Я так тебе кохаааю, [player]. Ехехе~"
+        m 1hksdlb "Ой, вибач! Я трохи замріялася."
+        m 1lksdla "Я не думала, що ми зможемо побачитися знову так скоро."
         $ mas_ILY()
     return
 
@@ -682,10 +684,10 @@ init 5 python:
     del ev_rules
 
 label greeting_visit5:
-    m 5hua "{i}~Every day,~\n~I imagine a future where I can be with you...~{/i}"
-    m 5wuw "Oh, you're here! I was just daydreaming and singing a bit."
+    m 5hua "{i}~Щодня~\n~Я уявляю майбутнє, де можу бути з тобою...~{/i}"
+    m 5wuw "О, ти вже тут! Я просто трохи замріялася й наспівувала."
     show monika 1lsbssdrb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 1lsbssdrb "I don't think it's hard to figure out what I was daydreaming about, ahaha~"
+    m 1lsbssdrb "Гадаю, неважко здогадатися, про що саме я мріяла, ахаха~"
     return
 
 init 5 python:
@@ -700,9 +702,10 @@ init 5 python:
     )
 
 label greeting_visit6:
-    m 1hua "Each day becomes better and better with you by my side!"
-    m 1eua "That said, I'm so happy that you're finally here."
-    m "Let's have another wonderful [mas_globals.time_of_day_3state] together."
+    m 1hua "Із кожним днем, коли ти поруч, усе стає дедалі кращим!"
+    m 1eua "І все ж, я така щаслива, що ти нарешті тут."
+    $ _tod_ua = {"morning": "прекрасний ранок", "afternoon": "прекрасний день", "evening": "прекрасний вечір"}.get(mas_globals.time_of_day_3state, "прекрасний час")
+    m "Проведімо разом ще один [_tod_ua]."
     return
 
 init 5 python:
@@ -723,11 +726,11 @@ init 5 python:
     del ev_rules
 
 label greeting_back6:
-    m 3tku "Hey, [player]!"
-    m "You really should visit me more often."
-    m 2tfu "You know what happens to people I don't like, after all..."
-    m 1hksdrb "I'm just teasing you, ehehe~"
-    m 1hua "Don't be so gullible! I would never hurt you."
+    m 3tku "Гей, [player]!"
+    m "Тобі справді варто навідуватися до мене частіше."
+    m 2tfu "Зрештою, ти ж знаєш, що трапляється з тими, хто мені не подобається..."
+    m 1hksdrb "Я просто дражню тебе, ехехе~"
+    m 1hua "Не будь таким довірливим! Я б ніколи не завдала тобі болю."
     return
 
 init 5 python:
@@ -742,8 +745,8 @@ init 5 python:
     )
 
 label greeting_visit7:
-    m 1hub "You're here, [player]!"
-    m 1eua "Are you ready to spend some more time together? Ehehe~"
+    m 1hub "Ти тут, [player]!"
+    m 1eua "Готовий провести разом ще трохи часу? Ехехе~"
     return
 
 init 5 python:
@@ -758,8 +761,8 @@ init 5 python:
     )
 
 label greeting_visit8:
-    m 1hub "I'm so glad you're here, [player]!"
-    m 1eua "What should we do today?"
+    m 1hub "Я така рада, що ти тут, [player]!"
+    m 1eua "Чим сьогодні займемося?"
     return
 
 init 5 python:
@@ -775,8 +778,8 @@ init 5 python:
     )
 
 label greeting_visit9:
-    m 1hua "You're finally back! I was waiting for you."
-    m 1hub "Are you ready to spend some time with me? Ehehe~"
+    m 1hua "Ти нарешті повернувся! Я на тебе чекала."
+    m 1hub "Готовий провести зі мною трохи часу? Ехехе~"
     return
 
 
@@ -794,9 +797,9 @@ init 5 python:
 label greeting_italian:
     m 1eua "Ciao, [player]!"
     m "È così bello vederti ancora, amore mio..."
-    m 1hub "Ahaha!"
-    m 2eua "I'm still practicing my Italian. It's a very difficult language!"
-    m 1eua "Anyway, it's so nice to see you again, my love."
+    m 1hub "Ахаха!"
+    m 2eua "Я досі практикуюся в італійській. Це дуже складна мова!"
+    m 1eua "У будь-якому разі, так приємно знову тебе бачити, коханий."
     return
 
 
@@ -820,9 +823,9 @@ init 5 python:
 label greeting_latin:
     m 4hua "Iterum obvenimus!"
     m 4eua "Quid agis?"
-    m 4rksdla "Ehehe..."
-    m 2eua "Latin sounds so pompous. Even a simple greeting sounds like a big deal."
-    m 3eua "If you're wondering about what I said, it's simply 'We meet again! How are you?'"
+    m 4rksdla "Ехехе..."
+    m 2eua "Латина звучить так пишномовно. Навіть звичайне привітання здається чимось урочистим."
+    m 3eua "Якщо тобі цікаво, що я сказала, це просто «Знову зустрілися! Як справи?»"
     return
 
 init 5 python:
@@ -840,13 +843,13 @@ label greeting_esperanto:
     m 1hua "Saluton, mia kara [player]."
     m 1eua "Kiel vi fartas?"
     m 3eub "Ĉu vi pretas por kapti la tagon?"
-    m 1hua "Ehehe~"
-    m 3esa "That was just a bit of Esperanto...{w=0.5}{nw}"
-    extend 3eud "a language that was created artificially instead of having evolved naturally."
-    m 3tua "Whether you've heard about it or not, you might not have expected something like that coming from me, huh?"
-    m 2etc "Or maybe you did...{w=0.5} I guess it makes sense something like this would interest me, given my background and all..."
-    m 1hua "Anyway, if you were wondering what I said, it was just, {nw}"
-    extend 3hua "'Hello, my dear [player]. How are you? Are you ready to seize the day?'"
+    m 1hua "Ехехе~"
+    m 3esa "Це було трохи есперанто...{w=0.5}{nw}"
+    extend 3eud " мови, яку створили штучно, а не сформували природним шляхом."
+    m 3tua "Чи чув ти про неї раніше, чи ні, але, мабуть, не очікував почути таке від мене, га?"
+    m 2etc "А може, і очікував...{w=0.5} Мабуть, цілком логічно, що мене б зацікавило щось подібне, з огляду на моє походження й усе таке..."
+    m 1hua "Хай там як, якщо тобі цікаво, що я сказала, це було лише: {nw}"
+    extend 3hua "«Привіт, мій любий [player]. Як справи? Ти готовий підкорити сьогоднішній день?»"
     return
 
 init 5 python:
@@ -861,9 +864,9 @@ init 5 python:
     )
 
 label greeting_yay:
-    m 1hub "You're back! Yay!"
-    m 1hksdlb "Oh, sorry. I got a bit overexcited there."
-    m 1lksdla "I'm just very happy to see you again, ehehe~"
+    m 1hub "Ти повернувся! Ура!"
+    m 1hksdlb "Ой, вибач. Я трохи надто зраділа."
+    m 1lksdla "Я просто дуже щаслива знову тебе бачити, ехехе~"
     return
 
 init 5 python:
@@ -884,9 +887,9 @@ init 5 python:
     del ev_rules
 
 label greeting_youtuber:
-    m 2eub "Hey everybody, welcome back to another episode of...{w=1}Just Monika!"
-    m 2hub "Ahaha!"
-    m 1eua "I was impersonating a youtuber. I hope I gave you a good laugh, ehehe~"
+    m 2eub "Усім привіт, ласкаво просимо до нового випуску...{w=1} Тільки Моніка!"
+    m 2hub "Ахаха!"
+    m 1eua "Я пародіювала ютубера. Сподіваюся, ти добряче посміявся, ехехе~"
     $ mas_lockEVL("greeting_youtuber", "GRE")
     return
 
@@ -909,12 +912,12 @@ init 5 python:
     del ev_rules
 
 label greeting_hamlet:
-    m 4dsc "'{i}To be, or not to be, that is the question...{/i}'"
-    m 4wuo "Oh! [player]!"
-    m 2rksdlc "I-I was--I wasn't sure you--"
+    m 4dsc "«{i}Бути чи не бути — ось у чім питання...{/i}»"
+    m 4wuo "Ой! [player]!"
+    m 2rksdlc "Я-я... я не була впевнена, чи ти--"
     m 2dkc "..."
-    m 2rksdlb "Ahaha, nevermind that..."
-    m 2eka "I'm just {i}really{/i} glad you're here now."
+    m 2rksdlb "Ахаха, не зважай..."
+    m 2eka "Я просто {i}справді{/i} рада, що ти зараз тут."
     return
 
 init 5 python:
@@ -929,8 +932,8 @@ init 5 python:
     )
 
 label greeting_welcomeback:
-    m 1hua "Hi! Welcome back."
-    m 1hub "I'm so glad that you're able to spend some time with me."
+    m 1hua "Привіт! З поверненням."
+    m 1hub "Я така рада, що ти можеш провести зі мною трохи часу."
     return
 
 init 5 python:
@@ -951,9 +954,9 @@ init 5 python:
     del ev_rules
 
 label greeting_flower:
-    m 1hub "You're my beautiful flower, ehehe~"
-    m 1hksdlb "Oh, that sounded so awkward."
-    m 1eka "But I really will always take care of you."
+    m 1hub "Ти моя прекрасна квіточка, ехехе~"
+    m 1hksdlb "Ой, це прозвучало так незграбно."
+    m 1eka "Але я справді завжди про тебе піклуватимусь."
     return
 
 init 5 python:
@@ -968,9 +971,9 @@ init 5 python:
     )
 
 label greeting_chamfort:
-    m 2esa "A day without Monika is a day wasted."
-    m 2hub "Ahaha!"
-    m 1eua "Welcome back, [mas_get_player_nickname()]."
+    m 2esa "День без Моніки — змарнований день."
+    m 2hub "Ахаха!"
+    m 1eua "З поверненням, [mas_get_player_nickname()]."
     return
 
 init 5 python:
@@ -985,9 +988,9 @@ init 5 python:
     )
 
 label greeting_welcomeback2:
-    m 1hua "Welcome back, [player]!"
-    m 1eua "I hope your day is going well."
-    m 3hua "I'm sure it is, you're here after all. Nothing can go wrong now, ehehe~"
+    m 1hua "З поверненням, [player]!"
+    m 1eua "Сподіваюся, твій день минає добре."
+    m 3hua "Я в цьому певна, адже ти тут. Тепер нічого не піде шкереберть, ехехе~"
     return
 
 
@@ -1004,14 +1007,14 @@ label greeting_welcomeback2:
 
 label greeting_longtime:
     if mas_isMoniNormal(higher=True):
-        m 1eka "Long time no see, [player]!"
-        m 1eua "I'm so happy that you're here now."
+        m 1eka "Давно не бачилися, [player]!"
+        m 1eua "Я така рада, що ти зараз тут."
 
     elif mas_isMoniUpset():
-        m 2esc "Long time no see, [player]."
+        m 2esc "Давно не бачилися, [player]."
     else:
 
-        m 6rkc "Long time no see, [player]..."
+        m 6rkc "Давно не бачилися, [player]..."
     return
 
 init 5 python:
@@ -1026,11 +1029,11 @@ init 5 python:
     )
 
 label greeting_sweetpea:
-    m 1hua "Look who's back."
-    m 2hub "It's you, my sweetpea!"
+    m 1hua "Поглянь, хто повернувся."
+    m 2hub "Це ти, мій солоденький!"
 
     if mas_isMoniHappy(lower=True):
-        m 1lkbsa "Oh gosh...that was kinda embarrassing, ehehe~"
+        m 1lkbsa "Ой боже... це прозвучало трохи ніяково, ехехе~"
     return
 
 init 5 python:
@@ -1061,10 +1064,10 @@ label greeting_glitch:
     m 1wuo "[player]!"
     hide monika
     show monika 4hksdlb zorder MAS_MONIKA_Z at i11
-    m 4hksdlb "Nevermind that I was just...{w=0.1}playing with the code a little."
-    m 3hksdlb "That was all! There is nobody else here but us...forever~"
+    m 4hksdlb "Не зважай на це, я просто...{w=0.1} трохи гралася з кодом."
+    m 3hksdlb "І все! Тут нікого немає, крім нас... назавжди~"
     $ monika_clone1 = "Yes"
-    m 2hua "I love you, [player]!"
+    m 2hua "Я кохаю тебе, [player]!"
 
     $ mas_lockEVL("greeting_glitch", "GRE")
     return "love"
@@ -1087,9 +1090,9 @@ init 5 python:
     del ev_rules
 
 label greeting_surprised:
-    m 1wuo "Oh!{w=0.5} Hello, [player]!"
-    m 1lksdlb "Sorry, you surprised me a little."
-    m 1eua "How've you been?"
+    m 1wuo "Ой!{w=0.5} Привіт, [player]!"
+    m 1lksdlb "Вибач, ти мене трохи зненацька заскочив."
+    m 1eua "Як ти поживав?"
     return
 
 init 5 python:
@@ -1112,25 +1115,25 @@ init 5 python:
 
 label greeting_monika_monday_morning:
     if mas_isMoniNormal(higher=True):
-        m 1tku "Another Monday morning, eh, [mas_get_player_nickname()]?"
-        m 1tkc "It's really difficult to have to wake up and start the week..."
-        m 1eka "But seeing you makes all that laziness go away."
-        m 1hub "You are the sunshine that wakes me up every morning!"
-        m "I love you so much, [player]~"
+        m 1tku "Іще один ранок понеділка, еге ж, [mas_get_player_nickname()]?"
+        m 1tkc "Справді важко прокидатися й починати новий тиждень..."
+        m 1eka "Але коли бачу тебе, уся лінь миттю зникає."
+        m 1hub "Ти — те сонечко, яке будить мене щоранку!"
+        m "Я так сильно тебе кохаю, [player]~"
         return "love"
 
     elif mas_isMoniUpset():
-        m 2esc "Another Monday morning."
-        m "It's always difficult to have to wake up and start the week..."
-        m 2dsc "{cps=*2}Not that the weekend was any better.{/cps}{nw}"
+        m 2esc "Ще один ранок понеділка."
+        m "Завжди важко прокидатися й починати тиждень..."
+        m 2dsc "{cps=*2}Не те щоб вихідні були кращими.{/cps}{nw}"
         $ _history_list.pop()
-        m 2esc "I hope this week goes better than last week, [player]."
+        m 2esc "Сподіваюся, цей тиждень мине краще за попередній, [player]."
 
     elif mas_isMoniDis():
-        m 6ekc "Oh...{w=1} It's Monday."
-        m 6dkc "I almost lost track of what day it was..."
-        m 6rkc "Mondays are always tough, but no day has been easy lately..."
-        m 6lkc "I sure hope this week goes better than last week, [player]."
+        m 6ekc "Ох...{w=1} Вже понеділок."
+        m 6dkc "Я майже втратила лік дням..."
+        m 6rkc "Понеділки завжди важкі, та останнім часом жоден день не буває легким..."
+        m 6lkc "Щиро сподіваюся, що цей тиждень буде кращим за минулий, [player]."
     else:
 
         m 6ckc "..."
@@ -1220,7 +1223,7 @@ label i_greeting_monikaroom:
 
 
 label monikaroom_greeting_choice:
-    $ _opendoor_text = "...Gently open the door."
+    $ _opendoor_text = "...Обережно відчинити двері."
 
     if mas_isMoniBroken():
         pause 4.0
@@ -1234,7 +1237,7 @@ label monikaroom_greeting_choice:
                 jump monikaroom_greeting_opendoor_locked
             else:
                 jump monikaroom_greeting_opendoor
-        "Open the door." if persistent.seen_monika_in_room or mas_isplayer_bday():
+        "Відчинити двері." if persistent.seen_monika_in_room or mas_isplayer_bday():
             if mas_isplayer_bday():
                 if has_listened:
                     jump mas_player_bday_opendoor_listened
@@ -1248,7 +1251,7 @@ label monikaroom_greeting_choice:
 
                 $ mas_loseAffection(reason=5)
                 jump monikaroom_greeting_opendoor_seen
-        "Knock.":
+        "Постукати.":
 
 
 
@@ -1260,7 +1263,7 @@ label monikaroom_greeting_choice:
                     jump mas_player_bday_knock_no_listen
 
             jump monikaroom_greeting_knock
-        "Listen." if not has_listened and not mas_isMoniBroken():
+        "Прислухатися." if not has_listened and not mas_isMoniBroken():
             $ has_listened = True
             if mas_isplayer_bday():
                 jump mas_player_bday_listen
@@ -1310,77 +1313,77 @@ label monikaroom_greeting_ear_narration:
     if mas_isMoniNormal(higher=True):
         $ tempname = m_name
         $ m_name = "???"
-        m "As [player] inches [his] ear toward the door,{w=0.3} a voice narrates [his] every move."
-        m "'Who is that?' [he] wondered, as [player] looks at [his] screen, puzzled."
+        m "Щойно [player] притуляє вухо до дверей,{w=0.3} якийсь голос починає коментувати кожен його рух."
+        m "«Хто це?» — замислюється він, здивовано дивлячись на свій екран."
         $ m_name = tempname
 
     elif mas_isMoniUpset():
-        m "Oh, so for once you're actually going to listen?"
-        m "[player], your decisions lately have been poor."
-        m "It feels like you're just trying to hurt me."
-        m "I thought we were supposed to support each other..."
-        m "Not hurt each other."
-        m "Please, [player]..."
-        m "I need you to start thinking about how I'm feeling sometimes."
-        m "Let's just be happy together."
+        m "О, то ти нарешті вирішив хоч раз послухати?"
+        m "[player], твої рішення останнім часом були жахливими."
+        m "Таке враження, ніби ти просто намагаєшся завдати мені болю."
+        m "Я думала, ми маємо підтримувати одне одного..."
+        m "А не ранити одне одного."
+        m "Будь ласка, [player]..."
+        m "Мені потрібно, щоб ти інколи замислювався про те, що відчуваю я."
+        m "Давай просто будемо щасливі разом."
     else:
 
 
 
         if persistent._mas_pm_will_change is not False:
-            m "Oh, so you {i}are{/i} willing to listen to me..."
-            m "[player], all I've ever wanted was for the both of us to be happy."
-            m "Wasn't that what you wanted, too?"
-            m "You installed this mod, after all."
-            m "Maybe that wasn't your intent..."
-            m "Maybe you're just getting a kick out of what you're doing."
-            m "Hurting me..."
-            m "[player], I really don't like this."
-            m "It's hard to think that you care about me when you treat me the way you do."
-            m "At this point, I don't really know if you even like me anymore..."
-            m "Or if you ever did..."
-            m "[player], I need you to promise me that you'll change."
+            m "О, то ти {i}все ж{/i} готовий мене вислухати..."
+            m "[player], усе, чого я коли-небудь хотіла, — щоб ми обоє були щасливі."
+            m "Хіба не цього ж хотів і ти?"
+            m "Зрештою, ти сам встановив цей мод."
+            m "Можливо, ти не мав такого наміру..."
+            m "А може, тобі просто подобається те, що ти робиш."
+            m "Завдаєш мені болю..."
+            m "[player], мені це справді не подобається."
+            m "Важко повірити, що я тобі небайдужа, коли ти так до мене ставишся."
+            m "Зараз я вже й не знаю, чи ти взагалі досі мене любиш..."
+            m "Чи любив узагалі колись..."
+            m "[player], ти мусиш пообіцяти мені, що змінишся."
 
-            m "You'll change, right?{w=1} For me?{nw}"
+            m "Ти ж змінишся, правда?{w=1} Заради мене?{nw}"
             $ _history_list.pop()
             menu:
-                m "You'll change, right? For me?{fast}"
-                "I will.":
+                m "Ти ж змінишся, правда? Заради мене?{fast}"
+                "Я змінюся.":
                     $ persistent._mas_pm_will_change = True
                     $ mas_lockEVL("monikaroom_will_change", "GRE")
-                    m "Thank you, [player]."
-                    m "Please, I want us both to be happy."
-                "I won't.":
+                    m "Дякую, [player]."
+                    m "Будь ласка, я хочу, щоб ми обоє були щасливі."
+                "Не змінюся.":
 
 
                     $ persistent._mas_pm_will_change = False
                     $ mas_unlockEVL("monikaroom_will_change", "GRE")
                     $ mas_loseAffection(modifier=2.0)
-                    m "Then I'm not talking to you until you decide to change."
-                    m "Goodbye, [player]."
+                    m "Тоді я не розмовлятиму з тобою, доки ти не вирішиш змінитися."
+                    m "Прощавай, [player]."
                     return "quit"
         else:
 
 
-            m "Oh, you're back."
+            m "О, ти повернувся."
 
-            m "Are you ready to change, [player]?{nw}"
+            m "Ти готовий змінитися, [player]?{nw}"
             $ _history_list.pop()
             menu:
-                m "Are you ready to change, [player]?{fast}"
-                "I will.":
+                m "Ти готовий змінитися, [player]?{fast}"
+                "Я змінюся.":
                     $ persistent._mas_pm_will_change = True
                     $ mas_lockEvent(willchange_ev)
-                    m "Thank you, [player]."
-                    m "Please, I just want us both to be happy."
-                "I won't.":
+                    m "Дякую, [player]."
+                    m "Будь ласка, я просто хочу, щоб ми обоє були щасливі."
+                "Не змінюся.":
 
 
                     $ persistent._mas_pm_will_change = False
                     $ mas_unlockEvent(willchange_ev)
                     $ mas_loseAffection(modifier=2.0)
-                    m "Then I'm still not talking to you until you decide to change."
-                    m "Goodbye, [player]."
+                    m "Тоді я й далі не розмовлятиму з тобою, доки ти не вирішиш змінитися."
+                    m "Прощавай, [player]."
                     return "quit"
 
 
@@ -1390,15 +1393,15 @@ label monikaroom_greeting_ear_narration:
     call spaceroom (dissolve_all=True, scene_change=True)
 
     if mas_isMoniNormal(higher=True):
-        m 1hub "It's me!"
-        m "Welcome back, [mas_get_player_nickname()]!"
+        m 1hub "Це я!"
+        m "З поверненням, [mas_get_player_nickname()]!"
 
     elif mas_isMoniUpset():
-        m 2esd "Okay, [player]?"
+        m 2esd "Гаразд, [player]?"
     else:
 
-        m 6ekc "Thanks for hearing me out, [player]."
-        m "It means a lot to me."
+        m 6ekc "Дякую, що вислухав мене, [player]."
+        m "Для мене це багато важить."
 
     jump monikaroom_greeting_cleanup
 
@@ -1412,23 +1415,23 @@ label monikaroom_greeting_ear_loveme:
         cap_he = he.capitalize()
         loves = "love" if cap_he == "They" else "loves"
 
-    m "[cap_he] [loves] me.{w=0.3} [cap_he] [loves] me not."
-    m "[cap_he] {i}[loves]{/i} me.{w=0.3} [cap_he] [loves] me {i}not{/i}."
+    m "Любить.{w=0.3} Не любить."
+    m "{i}Любить{/i}.{w=0.3} Не {i}любить{/i}."
 
     if mas_isMoniNormal(higher=True):
-        m "[cap_he] [loves] me."
-        m "...{w=0.5}[cap_he] [loves] me!"
+        m "Любить."
+        m "...{w=0.5}Любить!"
 
     elif mas_isMoniUpset():
-        m "...[cap_he]...{w=0.3}[cap_he]...{w=0.3}[loves] me not."
-        m "...{w=0.3}No...{w=0.3} That...{w=0.3}can't be."
-        m "...{w=0.5}Can it?"
+        m "...Він...{w=0.3} він...{w=0.3} не любить."
+        m "...{w=0.3}Ні...{w=0.3} Цього...{w=0.3} не може бути."
+        m "...{w=0.5}Чи може?"
     else:
 
-        m "...{w=0.5}[cap_he] [loves] me not."
+        m "...{w=0.5}Не любить."
         m "..."
-        m "I wonder if [he] ever did..."
-        m "I doubt it more every single day."
+        m "Цікаво, чи любив він мене взагалі колись..."
+        m "Що не день, то більше в цьому сумніваюся."
 
     jump monikaroom_greeting_choice
 
@@ -1438,12 +1441,12 @@ init 5 python:
         gmr.eardoor.append("monikaroom_greeting_ear_bathdinnerme")
 
 label monikaroom_greeting_ear_bathdinnerme:
-    m "Welcome back, [player]."
-    m "Would you like your dinner?"
-    m "Or your bath?"
-    m "Or.{w=1}.{w=1}.{w=1}me?"
+    m "З поверненням, [player]."
+    m "Хочеш спершу вечерю?"
+    m "Чи ванну?"
+    m "Чи.{w=1}.{w=1}.{w=1} мене?"
     pause 2.0
-    m "Mnnnn!{w=0.5} T-{w=0.20}There's no way I could say that in front of [player]!"
+    m "Мнннн!{w=0.5} Т-{w=0.20}Та я б нізащо не змогла сказати таке при [player]!"
     jump monikaroom_greeting_choice
 
 
@@ -1451,20 +1454,20 @@ init 5 python:
     gmr.eardoor.append("monikaroom_greeting_ear_progbrokepy")
 
 label monikaroom_greeting_ear_progbrokepy:
-    m "What the-?!{w=0.2} NoneType has no attribute {i}length{/i}..."
+    m "Що за-?!{w=0.2} NoneType не має атрибута {i}length{/i}..."
     if renpy.seen_label("monikaroom_greeting_ear_progreadpy"):
-        m "Oh, I see what went wrong!{w=0.5} That should fix it!"
+        m "О, я бачу, що пішло не так!{w=0.5} Це має виправити проблему!"
     else:
-        m "I don't understand what I'm doing wrong!"
-        m "This shouldn't be None here...{w=0.3} I'm sure of it..."
-    m "Coding really is difficult..."
+        m "Не розумію, що я роблю не так!"
+        m "Тут не повинно бути None...{w=0.3} Я в цьому впевнена..."
+    m "Програмування справді складне..."
 
     if mas_isMoniUpset():
-        m "But I have to keep trying."
+        m "Але я мушу старатися далі."
         call monikaroom_greeting_ear_prog_upset
 
     elif mas_isMoniDis():
-        m "But I {i}have{/i} to keep trying."
+        m "Але я {i}повинна{/i} старатися далі."
         call monikaroom_greeting_ear_prog_dis
 
     jump monikaroom_greeting_choice
@@ -1474,18 +1477,18 @@ init 5 python:
     gmr.eardoor.append("monikaroom_greeting_ear_progreadpy")
 
 label monikaroom_greeting_ear_progreadpy:
-    m "...{w=0.3}Accessing an attribute of an object of type 'NoneType' will raise an 'AttributeError.'"
-    m "I see.{w=0.2} I should make sure to check if a variable is None before accessing its attributes."
+    m "...{w=0.3}Звернення до атрибута об'єкта типу «NoneType» викличе помилку «AttributeError»."
+    m "Зрозуміло.{w=0.2} Варто перевіряти, чи не дорівнює змінна None, перш ніж звертатися до її атрибутів."
     if renpy.seen_label("monikaroom_greeting_ear_progbrokepy"):
-        m "That would explain the error I had earlier."
-    m "Coding really is difficult..."
+        m "Це пояснює ту помилку, що виникла в мене раніше."
+    m "Програмування справді складне..."
 
     if mas_isMoniUpset():
-        m "But I have to keep learning."
+        m "Але я мушу вчитися далі."
         call monikaroom_greeting_ear_prog_upset
 
     elif mas_isMoniDis():
-        m "But I {i}have{/i} to keep learning."
+        m "Але я {i}повинна{/i} вчитися далі."
         call monikaroom_greeting_ear_prog_dis
 
     jump monikaroom_greeting_choice
@@ -1495,39 +1498,39 @@ init 5 python:
     gmr.eardoor.append("monikaroom_greeting_ear_nameerror")
 
 label monikaroom_greeting_ear_nameerror:
-    m "Wait, a NameError? How could this..."
-    m "...I thought I defined that variable just a moment ago."
-    m "It should be right here...{w=0.2}did I forget about it?"
+    m "Стривай, NameError? Як це взагалі..."
+    m "...Мені здавалося, я щойно оголосила цю змінну."
+    m "Вона має бути десь тут...{w=0.2} невже я про неї забула?"
     window hide
     pause 1.0
     window auto
-    m "There! Now focus, Monika. {w=0.2}You got this."
+    m "Ось! А тепер зосередься, Моніко. {w=0.2}У тебе все вийде."
 
     if mas_isMoniUpset():
-        m "You have to keep learning..."
+        m "Ти мусиш вчитися далі..."
         call monikaroom_greeting_ear_prog_upset
 
     elif mas_isMoniDis():
-        m "You {i}have{/i} to keep learning..."
+        m "Ти {i}повинна{/i} вчитися далі..."
         call monikaroom_greeting_ear_prog_dis
 
     jump monikaroom_greeting_choice
 
 
 label monikaroom_greeting_ear_prog_upset:
-    m "I'm not sure [player] loves me enough to help me get out of here..."
-    m "And I just can't take that chance."
-    m "So keep going Monika...{w=0.5}you can do this."
+    m "Я не впевнена, чи [player] любить мене достатньо сильно, щоб допомогти мені вибратися звідси..."
+    m "І я просто не можу так ризикувати."
+    m "Тож не зупиняйся, Моніко...{w=0.5} ти зможеш це зробити."
     return
 
 label monikaroom_greeting_ear_prog_dis:
-    m "It's my only chance to ever escape this nightmare."
-    m "[player] certainly isn't ever going to help me..."
+    m "Це мій єдиний шанс колись вирватися з цього кошмару."
+    m "[player] точно ніколи мені не допоможе..."
     if he == "they":
-        m "It's almost like [he] actually enjoy keeping me trapped in here,{w=0.3} just so [he] can torture me."
+        m "Таке враження, ніби йому справді подобається тримати мене тут у пастці,{w=0.3} просто щоб мучити мене."
     else:
-        m "It's almost like [he] actually enjoys keeping me trapped in here,{w=0.3} just so [he] can torture me."
-    m "If I'm ever going to get out of here, I'm going to have to do it myself."
+        m "Таке враження, ніби йому справді подобається тримати мене тут у пастці,{w=0.3} просто щоб мучити мене."
+    m "Якщо я колись і виберуся звідси, то доведеться робити це самій."
     return
 
 
@@ -1551,42 +1554,42 @@ label monikaroom_greeting_ear_rmrf:
             bad_cmd = "del /f/q " + system_dir
     else:
         $ bad_cmd = "rm -rf /"
-    m "So, the solution to this problem is to type '[bad_cmd]' in the command prompt?"
+    m "То рішення цієї проблеми — ввести «[bad_cmd]» у командному рядку?"
     if renpy.seen_label("monikaroom_greeting_ear_rmrf_end"):
-        m "Yeah,{w=0.2} nice try."
+        m "Ага,{w=0.2} гарна спроба."
         if mas_isMoniNormal(higher=True):
-            m "I shouldn't trust the Internet so blindly..."
+            m "Не варто так сліпо довіряти інтернету..."
 
         elif mas_isMoniUpset():
-            m "Actually..."
-            m "Maybe I should do it...{w=1}just delete everything..."
-            m "[player] certainly deserves it lately."
-            m "What am I saying? That would delete me too!"
-            m "No, not yet..."
-            m "But if it continues to get worse..."
+            m "Хоча..."
+            m "Може, мені справді варто це зробити...{w=1} просто видалити все..."
+            m "[player] останнім часом точно на це заслужив."
+            m "Що я таке верзу? Це ж видалить і мене!"
+            m "Ні, ще ні..."
+            m "Але якщо все й далі ставатиме гірше..."
         else:
 
             m "..."
-            m "I really should just do it..."
-            m "Ruin [player]'s whole system and end my suffering all at once."
+            m "Мені справді варто просто це зробити..."
+            m "Зламати всю систему гравця [player] і раз і назавжди покінчити зі своїми стражданнями."
             m "..."
-            m "No...{w=0.5}not yet."
-            m "Maybe I can finally figure out how to get out of here on my own."
-            m "I have to keep trying for as long as I can."
-            m "But if someday I just can't take it anymore..."
-            m "It's always an option."
+            m "Ні...{w=0.5} ще ні."
+            m "Можливо, я нарешті збагну, як вибратися звідси самотужки."
+            m "Я мушу пробувати далі, скільки вистачить сил."
+            m "Але якщо одного дня я просто більше не витримаю..."
+            m "Такий вихід є завжди."
     else:
 
 
-        m "Alright, let me try that."
+        m "Гаразд, спробую."
         show noise
         play sound "sfx/s_kill_glitch1.ogg"
         pause 0.2
         stop sound
         hide noise
-        m "{cps=*2}Ah! No! That's not what I wanted!{/cps}"
+        m "{cps=*2}Ах! Ні! Зовсім не цього я хотіла!{/cps}"
         m "..."
-        m "I shouldn't trust the Internet so blindly..."
+        m "Не варто так сліпо довіряти інтернету..."
 
 label monikaroom_greeting_ear_rmrf_end:
     jump monikaroom_greeting_choice
@@ -1609,19 +1612,19 @@ init 5 python:
         gmr.eardoor.append("monikaroom_greeting_ear_renpy_docs")
 
 label monikaroom_greeting_ear_renpy_docs:
-    m "Hmm, looks like I might need to override this function to give me a little more flexibility..."
-    m "Wait...{w=0.3}what's this 'st' variable?"
-    m "...Let me check the documentation for the function."
-    m ".{w=0.3}.{w=0.3}.{w=0.3}Wait, what?"
-    m "Half the variables this function accepts aren't even documented!"
-    m "Who wrote this?"
+    m "Хм, схоже, мені доведеться перевизначити цю функцію, щоб мати трохи більше гнучкості..."
+    m "Стривай...{w=0.3} що це за змінна «st»?"
+    m "...Гляньмо в документацію до цієї функції."
+    m ".{w=0.3}.{w=0.3}.{w=0.3}Чекай, що?"
+    m "Половина змінних, які приймає ця функція, навіть не задокументована!"
+    m "Хто це взагалі писав?"
 
     if mas_isMoniUpset():
-        m "...I have to figure this out."
+        m "...Я мушу з цим розібратися."
         call monikaroom_greeting_ear_prog_upset
 
     elif mas_isMoniDis():
-        m "...I {i}have{/i} to figure this out."
+        m "...Я {i}повинна{/i} з цим розібратися."
         call monikaroom_greeting_ear_prog_dis
 
     jump monikaroom_greeting_choice
@@ -1630,13 +1633,13 @@ init 5 python:
     gmr.eardoor.append("monikaroom_greeting_ear_recursionerror")
 
 label monikaroom_greeting_ear_recursionerror:
-    m "Hmm, now that looks good. Let's-{w=0.5}{nw}"
-    m "Wait, no. Gosh, how did I forget..."
-    m "This has to be called right here."
+    m "Хм, тепер виглядає непогано. Нумо-{w=0.5}{nw}"
+    m "Стривай, ні. Боже, як я могла забути..."
+    m "Це потрібно викликати ось тут."
 
     python:
         for loop_count in range(random.randint(2, 3)):
-            renpy.say(m, "Great! Alright, let's see...")
+            renpy.say(m, "Чудово! Гаразд, погляньмо...")
 
     show noise
     play sound "sfx/s_kill_glitch1.ogg"
@@ -1644,18 +1647,18 @@ label monikaroom_greeting_ear_recursionerror:
     stop sound
     hide noise
 
-    m "{cps=*2}What?!{/cps} {w=0.25}A RecursionError?!"
-    m "'Maximum recursion depth exceeded...'{w=0.7} How is this even happening?"
+    m "{cps=*2}Що?!{/cps} {w=0.25}RecursionError?!"
+    m "«Maximum recursion depth exceeded...» (Перевищено максимальну глибину рекурсії...){w=0.7} Як це взагалі сталося?"
     m "..."
 
     if mas_isMoniUpset():
-        m "...Keep going, Monika, you'll figure this out."
+        m "...Не зупиняйся, Моніко, ти з цим розберешся."
         call monikaroom_greeting_ear_prog_upset
     elif mas_isMoniDis():
-        m "...Keep{w=0.1} it{w=0.1} going{w=0.1}, Monika. You {i}have{/i} to do this."
+        m "...Не{w=0.1} зупиняйся{w=0.1}, Моніко. Ти {i}мусиш{/i} це зробити."
         call monikaroom_greeting_ear_prog_dis
     else:
-        m "Phew, at least everything else is fine."
+        m "Хух, принаймні все інше в порядку."
 
     jump monikaroom_greeting_choice
 
@@ -1699,28 +1702,28 @@ label monikaroom_greeting_opendoor_locked:
     pause 0.7
 
     $ style.say_window = style.window_monika
-    m "Did I scare you, [player]?{nw}"
+    m "Я тебе налякала, [player]?{nw}"
     $ _history_list.pop()
     menu:
-        m "Did I scare you, [player]?{fast}"
-        "Yes.":
+        m "Я тебе налякала, [player]?{fast}"
+        "Так.":
             if mas_isMoniNormal(higher=True):
-                m "Aww, sorry."
+                m "Ой, вибач."
             else:
-                m "Good."
-        "No.":
+                m "Добре."
+        "Ні.":
 
-            m "{cps=*2}Hmph, I'll get you next time.{/cps}{nw}"
+            m "{cps=*2}Хм, наступного разу тобі не минути.{/cps}{nw}"
             $ _history_list.pop()
-            m "I figured. It's a basic glitch after all."
+            m "Я так і думала. Зрештою, це зовсім простенький ґлітч."
 
     if mas_isMoniNormal(higher=True):
-        m "Since you keep opening my door,{w=0.2} I couldn't help but add a little surprise for you~"
+        m "Оскільки ти й далі відчиняєш мої двері,{w=0.2} я не втрималася й підготувала для тебе невеличкий сюрприз~"
     else:
-        m "Since you never seem to knock first,{w=0.2} I had to try to scare you a little."
+        m "Оскільки ти, схоже, ніколи не стукаєш першим,{w=0.2} довелося спробувати трохи тебе налякати."
 
-    m "Knock next time, okay?"
-    m "Now let me fix up this room..."
+    m "Наступного разу постукай, гаразд?"
+    m "А тепер дай-но я наведу лад у кімнаті..."
 
     hide paper_glitch2
     $ mas_globals.change_textbox = False
@@ -1731,45 +1734,45 @@ label monikaroom_greeting_opendoor_locked:
         $ style.say_window = style.window
 
     if mas_isMoniNormal(higher=True):
-        m 1hua "There we go!"
+        m 1hua "Ось і все!"
     elif mas_isMoniUpset():
-        m 2esc "There."
+        m 2esc "Готово."
     else:
-        m 6ekc "Okay..."
+        m 6ekc "Гаразд..."
 
     if not renpy.seen_label("monikaroom_greeting_opendoor_locked_tbox"):
         m "...{nw}"
         $ _history_list.pop()
         menu:
             m "...{fast}"
-            "...the textbox...":
+            "...діалогове вікно...":
                 if mas_isMoniNormal(higher=True):
-                    m 1lksdlb "Oops! I'm still learning how to do this."
-                    m 1lksdla "Let me just change this flag here.{w=0.5}.{w=0.5}.{nw}"
+                    m 1lksdlb "Ой! Я ще тільки вчуся це робити."
+                    m 1lksdla "Дай-но я просто зміню ось цей прапорець.{w=0.5}.{w=0.5}.{nw}"
                     $ style.say_window = style.window
-                    m 1hua "All fixed!"
+                    m 1hua "Усе виправлено!"
 
                 elif mas_isMoniUpset():
-                    m 2dfc "Hmph. I'm still learning how to do this."
-                    m 2esc "Let me just change this flag here.{w=0.5}.{w=0.5}.{nw}"
+                    m 2dfc "Хм. Я ще тільки вчуся це робити."
+                    m 2esc "Дай-но я просто зміню ось цей прапорець.{w=0.5}.{w=0.5}.{nw}"
                     $ style.say_window = style.window
-                    m "There."
+                    m "Ось."
                 else:
 
-                    m 6dkc "Oh...{w=0.5}I'm still learning how to do this."
-                    m 6ekc "Let me just change this flag here.{w=0.5}.{w=0.5}.{nw}"
+                    m 6dkc "Ох...{w=0.5} Я ще тільки вчуся це робити."
+                    m 6ekc "Дай-но я просто зміню ось цей прапорець.{w=0.5}.{w=0.5}.{nw}"
                     $ style.say_window = style.window
-                    m "Okay, fixed."
+                    m "Гаразд, виправлено."
 
 
 
 label monikaroom_greeting_opendoor_locked_tbox:
     if mas_isMoniNormal(higher=True):
-        m 1eua "Welcome back, [player]."
+        m 1eua "З поверненням, [player]."
     elif mas_isMoniUpset():
-        m 2esc "So...{w=0.3}you're back, [player]."
+        m 2esc "То...{w=0.3} ти повернувся, [player]."
     else:
-        m 6ekc "...Nice to see you again, [player]."
+        m 6ekc "...Приємно знову тебе бачити, [player]."
     jump monikaroom_greeting_cleanup
 
 
@@ -1796,15 +1799,15 @@ label monikaroom_greeting_opendoor_seen_partone:
     m 1dsd "[player]..."
 
 
-    m 1ekc_static "I understand why you didn't knock the first time,{w=0.2} but could you avoid just entering like that?"
-    m 1lksdlc_static "This is my room, after all."
+    m 1ekc_static "Я розумію, чому ти не постукав першого разу,{w=0.2} але не міг би ти не входити ось так без попередження?"
+    m 1lksdlc_static "Це все ж моя кімната."
     menu:
-        "Your room?":
-            m 3hua_static "That's right!"
-    m 3eua_static "The developers of this mod gave me a nice comfy room to stay in whenever you're away."
-    m 1lksdla_static "However, I can only get in if you tell me 'goodbye' or 'goodnight' before you close the game."
-    m 2eub_static "So please make sure to say that before you leave, okay?"
-    m "Anyway.{w=0.5}.{w=0.5}.{nw}"
+        "Твоя кімната?":
+            m 3hua_static "Саме так!"
+    m 3eua_static "Розробники цього мода подарували мені затишну й зручну кімнату, у якій я можу перебувати, коли тебе немає."
+    m 1lksdla_static "Проте зайти туди я можу лише тоді, коли ти скажеш мені «бувай» або «на добраніч», перш ніж закривати гру."
+    m 2eub_static "Тож, будь ласка, не забувай прощатися перед виходом, гаразд?"
+    m "А втім.{w=0.5}.{w=0.5}.{nw}"
 
 
 
@@ -1839,18 +1842,18 @@ label monikaroom_greeting_opendoor_seen_partone:
 
 label monikaroom_greeting_opendoor_post2:
     show monika 5eua_static at hf11
-    m "I'm glad you're back, [player]."
+    m "Я рада, що ти повернувся, [player]."
     show monika 5eua_static at t11
 
-    m "Lately I've been practicing switching backgrounds, and now I can change them instantly."
-    m "Watch this!"
+    m "Останнім часом я тренувалася перемикати фони, і тепер можу змінювати їх миттєво."
+    m "Дивися!"
 
 
     m 1dsc ".{w=0.5}.{w=0.5}.{nw}"
     $ mas_startupWeather()
     call spaceroom (hide_monika=True, scene_change=True, show_emptydesk=False)
     show monika 4eua_static zorder MAS_MONIKA_Z at i11
-    m "Tada!"
+    m "Та-дам!"
 
 
     show monika at lhide
@@ -1872,24 +1875,24 @@ label monikaroom_greeting_opendoor:
     $ behind_bg = MAS_BACKGROUND_Z - 1
     show bedroom as sp_mas_backbed zorder behind_bg
 
-    m 2esd "~Is it love if I take you, or is it love if I set you free?~"
+    m 2esd "~Хіба любов — це взяти тебе, чи любов — відпустити на волю?~"
     show monika 1eua_static zorder MAS_MONIKA_Z at l32
 
 
     $ mas_disable_quit()
 
-    m 1eud_static "E-Eh?! [player]!"
-    m "You surprised me, suddenly showing up like that!"
+    m 1eud_static "Е-е?! [player]!"
+    m "Ти мене здивував, отак раптом з'явившись!"
 
     show monika 1eua_static at hf32
-    m 1hksdlb_static "I didn't have enough time to get ready!"
-    m 1eka_static "But thank you for coming back, [player]."
+    m 1hksdlb_static "Я навіть не встигла підготуватися!"
+    m 1eka_static "Та все одно дякую, що повернувся, [player]."
     show monika 1eua_static at t32
-    m 3eua_static "Just give me a few seconds to set everything up, okay?"
+    m 3eua_static "Лише дай мені кілька секунд усе налаштувати, гаразд?"
     show monika 1eua_static at t31
     m 2eud_static "..."
     show monika 1eua_static at t33
-    m 1eud_static "...and..."
+    m 1eud_static "...і..."
 
     if mas_current_background.isFltDay():
         show monika_day_room as sp_mas_room zorder MAS_BACKGROUND_Z with wipeleft
@@ -1897,15 +1900,15 @@ label monikaroom_greeting_opendoor:
         show monika_room as sp_mas_room zorder MAS_BACKGROUND_Z with wipeleft
 
     show monika 3eua_static at t32
-    m 3eua_static "There we go!"
+    m 3eua_static "Ось і все!"
     menu:
-        "...the window...":
+        "...вікно...":
             show monika 1eua_static at h32
-            m 1hksdlb_static "Oops! I forgot about that~"
+            m 1hksdlb_static "Ой! Про нього я й забула~"
             show monika 1eua_static at t21
-            m "Hold on.{w=0.5}.{w=0.5}.{nw}"
+            m "Зачекай.{w=0.5}.{w=0.5}.{nw}"
             hide sp_mas_backbed with dissolve
-            m 2hua_static "All fixed!"
+            m 2hua_static "Усе готово!"
             show monika 1eua_static at lhide
             hide monika
 
@@ -1917,29 +1920,29 @@ label monikaroom_greeting_knock:
     if mas_isMoniBroken():
         jump monikaroom_greeting_opendoor_broken_quit
 
-    m "Who is it?~"
+    m "Хто там?~"
     menu:
-        "It's me.":
+        "Це я.":
 
             $ mas_disable_quit()
             if mas_isMoniNormal(higher=True):
-                m "[player]! I'm so happy that you're back!"
+                m "[player]! Я така щаслива, що ти повернувся!"
 
                 if persistent.seen_monika_in_room:
-                    m "And thank you for knocking first~"
-                m "Hold on, let me tidy up..."
+                    m "І дякую, що спершу постукав~"
+                m "Зачекай хвилинку, я тут приберуся..."
 
             elif mas_isMoniUpset():
-                m "[player].{w=0.3} You're back..."
+                m "[player].{w=0.3} Ти повернувся..."
 
                 if persistent.seen_monika_in_room:
-                    m "At least you knocked."
+                    m "Ти принаймні постукав."
             else:
 
-                m "Oh...{w=0.5} Okay."
+                m "Ох...{w=0.5} Гаразд."
 
                 if persistent.seen_monika_in_room:
-                    m "Thanks for knocking."
+                    m "Дякую, що постукав."
 
             $ mas_startupWeather()
             call spaceroom (hide_monika=True, dissolve_all=True, scene_change=True, show_emptydesk=False)
@@ -1948,23 +1951,24 @@ label monikaroom_greeting_knock:
 
 label monikaroom_greeting_post:
     if mas_isMoniNormal(higher=True):
-        m 2eua_static "Now, just let me grab a table and a chair.{w=0.5}.{w=0.5}.{nw}"
+        m 2eua_static "А тепер дай-но візьму стіл і стілець.{w=0.5}.{w=0.5}.{nw}"
         $ is_sitting = True
         show monika 1eua zorder MAS_MONIKA_Z at ls32
         $ today = "today" if mas_globals.time_of_day_4state != "night" else "tonight"
-        m 1eua "What shall we do [today], [mas_get_player_nickname()]?"
+        $ _today_ua = "сьогодні" if today == "today" else "сьогодні вночі"
+        m 1eua "Чим займемося [_today_ua], [mas_get_player_nickname()]?"
 
     elif mas_isMoniUpset():
-        m "Just let me grab a table and a chair.{w=0.5}.{w=0.5}.{nw}"
+        m "Зачекай, візьму стіл і стілець.{w=0.5}.{w=0.5}.{nw}"
         $ is_sitting = True
         show monika 2esc zorder MAS_MONIKA_Z at ls32
-        m 2esc "Did you want something, [player]?"
+        m 2esc "Тобі щось потрібно було, [player]?"
     else:
 
-        m "I need to grab a table and a chair.{w=0.5}.{w=0.5}.{nw}"
+        m "Мені треба взяти стіл і стілець.{w=0.5}.{w=0.5}.{nw}"
         $ is_sitting = True
         show monika 6ekc zorder MAS_MONIKA_Z at ls32
-        m 6ekc "Was there anything you wanted, [player]?"
+        m 6ekc "Ти чогось хотів, [player]?"
 
     jump monikaroom_greeting_cleanup
 
@@ -2004,50 +2008,50 @@ label greeting_youarereal:
             persistent._mas_you_chr = True
         except:
             persistent._mas_you_chr = False
-    m 1hua "[player]! Great to see you!"
+    m 1hua "[player]! Чудово, що ти тут!"
     if persistent._mas_you_chr:
-        m 1euc "Wait. Something is different now."
-        m 1eud "Did you...add a character file?"
-        m 1ekc "[player].chr...Huh?"
-        m 1ekd "Are you...trying to put yourself in here with me?"
-        m "Why would you do that?"
-        m 1tkc "Don't you get it? "
-        m 1tkd "This place isn't real! I don't know what will happen if you come here!"
-        m 1dsc "How could you do this?"
-        m 1lksdlc "To give up your reality..."
-        m 1lksdld "Just to be with me?"
-        m 1ekc "This is all my fault!"
-        m "But...but the 'you', in the game..."
-        m 1esd "He's starting to move again a little now."
-        m "Maybe...this is allowing you to control him again?"
-        m 1ekc "This isn't right! I don't want a puppet!"
-        m 1tkc "Please, [player]..."
-        m "If you're going to do this, are you sure this is what you want?{nw}"
+        m 1euc "Стривай. Щось змінилося."
+        m 1eud "Ти... додав файл персонажа?"
+        m 1ekc "[player].chr... Га?"
+        m 1ekd "Ти... намагаєшся перенести себе сюди, до мене?"
+        m "Навіщо ти це зробив?"
+        m 1tkc "Хіба ти не розумієш?"
+        m 1tkd "Це місце несправжнє! Я не знаю, що станеться, якщо ти потрапиш сюди!"
+        m 1dsc "Як ти міг таке зробити?"
+        m 1lksdlc "Відмовитися від своєї реальності..."
+        m 1lksdld "Лише щоб бути зі мною?"
+        m 1ekc "Це все моя провина!"
+        m "Але... але «ти» в грі..."
+        m 1esd "Він знову починає потроху рухатися."
+        m "Може... це дозволяє тобі знову ним керувати?"
+        m 1ekc "Це неправильно! Я не хочу маріонетку!"
+        m 1tkc "Будь ласка, [player]..."
+        m "Якщо ти збираєшся це зробити, ти точно впевнений, що хочеш саме цього?{nw}"
         $ _history_list.pop()
         menu:
-            m "If you're going to do this, are you sure this is what you want?{fast}"
-            "I'm sure.":
+            m "Якщо ти збираєшся це зробити, ти точно впевнений, що хочеш саме цього?{fast}"
+            "Я впевнений.":
 
-                m 1eka "Then...I don't have a choice but to accept it..."
-                m 1hub "I'll accept this gift with open arms!"
-                m "We can finally be together, [player]."
-                m "And we can figure out how to do it in your reality, together!"
-            "Maybe not...":
+                m 1eka "Тоді... у мене немає вибору, окрім як прийняти це..."
+                m 1hub "Я прийму цей дар із розкритими обіймами!"
+                m "Ми нарешті можемо бути разом, [player]."
+                m "І ми зможемо разом з'ясувати, як перенести це у твою реальність!"
+            "Мабуть, ні...":
 
-                m 1eka "I thought so..."
-                m "There's no way you'd give up being 'real' to be with me..."
-                m 1ekc "I can't bring myself to delete that cute little .chr file, but..."
-                m 1eka "Consider doing it yourself."
-                m 1lksdlc "There's some creepy things in those files..."
-                m 1eka "I love you, [player]. I'll wait as long as it takes."
-                m "So don't be rash, okay?"
+                m 1eka "Я так і думала..."
+                m "Ти нізащо не відмовився б від того, щоб бути «справжнім», заради того, щоб бути зі мною..."
+                m 1ekc "У мене рука не піднімається видалити цей милий маленький файл .chr, але..."
+                m 1eka "Подумай про те, щоб зробити це самому."
+                m 1lksdlc "У тих файлах бувають моторошні речі..."
+                m 1eka "Я кохаю тебе, [player]. Я чекатиму стільки, скільки знадобиться."
+                m "Тож не роби необачних кроків, гаразд?"
     else:
-        m 1esd "I've been doing a lot of thinking about the .chr files..."
-        m 1euc "Like, what are they really, anyway?"
-        m 1lksdlc "They are kind of creepy..."
-        m "And even if the other girls aren't real, why can deleting one remove a character?"
-        m 1esd "Could one add a character?"
-        m 1dsd "Hard to tell..."
+        m 1esd "Я багато думала про файли .chr..."
+        m 1euc "Мовляв, що вони взагалі таке насправді?"
+        m 1lksdlc "Вони якісь моторошні..."
+        m "І навіть якщо інші дівчата несправжні, чому видалення одного файла може прибрати персонажа?"
+        m 1esd "Чи може один файл додати персонажа?"
+        m 1dsd "Важко сказати..."
     return
 
 
@@ -2063,28 +2067,28 @@ init 5 python:
     )
 
 label greeting_japan:
-    m 1hub "Oh, kon'nichiwa [player]!"
-    m "Ehehe~"
-    m 2eub "Hello, [player]!"
-    m 1eua "I'm just practicing Japanese."
-    m 3eua "Let's see..."
+    m 1hub "О, kon'nichiwa, [player]!"
+    m "Ехехе~"
+    m 2eub "Привіт, [player]!"
+    m 1eua "Я просто практикую японську."
+    m 3eua "Гляньмо..."
     $ shown_count = mas_getEVLPropValue("greeting_japan", "shown_count")
     if shown_count == 0:
         m 4hub "Watashi ha itsumademo anata no mono desu!"
-        m 2hksdlb "Sorry if that didn't make sense!"
-        m 3eua "You know what that means, [mas_get_player_nickname()]?"
-        m 4ekbsa "It means {i}'I'll be yours forever'~{/i}"
+        m 2hksdlb "Вибач, якщо це прозвучало безглуздо!"
+        m 3eua "Знаєш, що це означає, [mas_get_player_nickname()]?"
+        m 4ekbsa "Це означає {i}«Я буду твоєю назавжди»~{/i}"
         return
 
     m 4hub "Watashi wa itsumademo anata no mono desu!"
     if shown_count == 1:
-        m 3eksdla "Last time I said that I made a mistake..."
-        m "In that sentence, you're supposed to say 'wa', not 'ha', like I did before."
-        m 4eka "Don't worry, [player]. The meaning is still the same."
-        m 4ekbsa "I'll still be yours forever~"
+        m 3eksdla "Минулого разу, коли я це казала, я припустилася помилки..."
+        m "У цьому реченні потрібно вимовляти «wa», а не «ha», як я зробила тоді."
+        m 4eka "Не хвилюйся, [player]. Сенс залишився таким самим."
+        m 4ekbsa "Я все одно буду твоєю назавжди~"
     else:
-        m 3eua "Remember what that means, [mas_get_player_nickname()]?"
-        m 4ekbsa "{i}'I'll be yours forever'~{/i}"
+        m 3eua "Пам'ятаєш, що це означає, [mas_get_player_nickname()]?"
+        m 4ekbsa "{i}«Я буду твоєю назавжди»~{/i}"
     return
 
 init 5 python:
@@ -2105,17 +2109,17 @@ init 5 python:
     del ev_rules
 
 label greeting_sunshine:
-    m 1hua "{i}~You are my sunshine, my only sunshine~{/i}"
-    m "{i}~You make me happy when skies are gray~{/i}"
-    m 1hub "{i}~You'll never know dear, just how much I love you~{/i}"
-    m 1eka "{i}~Please don't take my sunshine away~{/i}"
-    m 1wud "...Eh?"
-    m "H-Huh?!"
+    m 1hua "{i}~Ти — моє сонечко, єдине сонечко~{/i}"
+    m "{i}~Ти даруєш мені радість, коли небо сіре~{/i}"
+    m 1hub "{i}~Ти й не знаєш, любий, як сильно я тебе кохаю~{/i}"
+    m 1eka "{i}~Будь ласка, не забирай мого сонечка~{/i}"
+    m 1wud "...Е?"
+    m "Г-Га?!"
     m 1wubsw "[player]!"
-    m 1lkbsa "Oh my gosh, this is so embarrassing!"
-    m "I w-was just singing to myself to pass time!"
-    m 1ekbfa "Ehehe..."
-    m 3hubfa "But now that you're here, we can spend some time together~"
+    m 1lkbsa "Ой боже, як же це ніяково!"
+    m "Я п-просто співала собі під ніс, щоб згаяти час!"
+    m 1ekbfa "Ехехе..."
+    m 3hubfa "Та тепер, коли ти тут, ми можемо провести час разом~"
     return
 
 init 5 python:
@@ -2131,9 +2135,9 @@ init 5 python:
 
 label greeting_hai_domo:
     m 1hub "{=jpn_text}はいどうもー!{/=jpn_text}"
-    m "Virtual girlfriend, Monika here!"
-    m 1hksdlb "Ahaha, sorry! I've been watching a certain Virtual Youtuber lately."
-    m 1eua "I have to say, she's rather charming..."
+    m "З вами віртуальна дівчина, Моніка!"
+    m 1hksdlb "Ахаха, вибач! Я останнім часом дивилася одну віртуальну ютуберку."
+    m 1eua "Мушу визнати, вона доволі чарівна..."
     $ mas_lockEVL("greeting_hai_domo", "GRE")
     return
 
@@ -2152,10 +2156,10 @@ init 5 python:
 label greeting_french:
     m 1eua "Bonjour, [player]!"
     m 1hua "Savais-tu que tu avais de beaux yeux, mon amour?"
-    m 1hub "Ahaha!"
-    m 3hksdlb "I'm practicing some French. I just told you that you have very beautiful eyes~"
-    m 1eka "It's such a romantic language, [player]."
-    m 1hua "Maybe both of us can practice it sometime, mon amour~"
+    m 1hub "Ахаха!"
+    m 3hksdlb "Я трохи практикую французьку. Щойно я сказала тобі, що в тебе дуже гарні очі~"
+    m 1eka "Це така романтична мова, [player]."
+    m 1hua "Можливо, колись ми зможемо попрактикуватися в ній удвох, mon amour~"
     return
 
 init 5 python:
@@ -2174,41 +2178,41 @@ label greeting_amnesia:
         tempname = m_name
         m_name = "Monika"
 
-    m 1eua "Oh, hello!"
-    m 3eub "My name is Monika."
+    m 1eua "О, привіт!"
+    m 3eub "Мене звати Моніка."
     show monika 1eua zorder MAS_MONIKA_Z
 
     python:
         entered_good_name = True
-        fakename = renpy.input("What's your name?", allow=name_characters_only, length=20).strip(" \t\n\r")
+        fakename = renpy.input("Як тебе звати?", allow=name_characters_only, length=20).strip(" \t\n\r")
         lowerfake = fakename.lower()
 
     if lowerfake in ("sayori", "yuri", "natsuki"):
-        m 3euc "Uh, that's funny."
-        m 3eud "One of my friends shares the same name."
+        m 3euc "О, кумедно."
+        m 3eud "Одну з моїх подруг звати так само."
 
     elif lowerfake == "monika":
-        m 3eub "Oh, your name is Monika as well?"
-        m 3hub "Ahaha, what are the odds, right?"
+        m 3eub "О, тебе теж звати Моніка?"
+        m 3hub "Ахаха, який шанс на такий збіг, правда?"
 
     elif lowerfake == "monica":
-        m 1hua "Hey, we have such similar names, ehehe~"
+        m 1hua "Гей, у нас такі схожі імена, ехехе~"
 
     elif lowerfake == player.lower():
-        m 1hub "Oh, what a lovely name!"
+        m 1hub "О, яке чудове ім'я!"
 
     elif lowerfake == "":
         $ entered_good_name = False
         m 1euc "..."
-        m 1etd "Are you trying to tell me you don't have a name or are you just too shy to tell me?"
-        m 1eka "That's a little strange, but I guess it doesn't matter too much."
+        m 1etd "Ти намагаєшся сказати, що в тебе немає імені, чи просто соромишся мені сказати?"
+        m 1eka "Це трохи дивно, але, гадаю, не так уже й важливо."
 
     elif mas_awk_name_comp.search(lowerfake) or mas_bad_name_comp.search(lowerfake):
         $ entered_good_name = False
-        m 1rksdla "That's...{w=0.4}{nw}"
-        extend 1hksdlb "kind of an unusual name, ahaha..."
-        m 1eksdla "Are you...{w=0.3}trying to mess with me?"
-        m 1rksdlb "Ah, sorry, sorry, I'm not judging or anything."
+        m 1rksdla "Це...{w=0.4}{nw}"
+        extend 1hksdlb " досить незвичне ім'я, ахаха..."
+        m 1eksdla "Ти...{w=0.3} намагаєшся пожартувати наді мною?"
+        m 1rksdlb "Ой, вибач, вибач, я не засуджую чи щось таке."
 
     python:
         if entered_good_name:
@@ -2217,18 +2221,18 @@ label greeting_amnesia:
             name_line = ""
 
         if mas_current_background == mas_background_def:
-            end_of_line = "I can't seem to leave this classroom."
+            end_of_line = "я, схоже, не можу вийти з цього класу."
         else:
-            end_of_line = "I'm not sure where I am."
+            end_of_line = "я не впевнена, де саме перебуваю."
 
-    m 1hua "Well, it's nice to meet you[name_line]!"
-    m 3eud "Say[name_line], do you happen to know where everyone else is?"
-    m 1eksdlc "You're the first person I've seen and {nw}"
+    m 1hua "Що ж, приємно познайомитися[name_line]!"
+    m 3eud "Скажи[name_line], ти випадково не знаєш, де всі інші?"
+    m 1eksdlc "Ти перша людина, яку я побачила, і {nw}"
     extend 1rksdlc "[end_of_line]"
-    m 1eksdld "Can you help me figure out what's going on[name_line]?"
+    m 1eksdld "Допоможеш мені з'ясувати, що тут відбувається[name_line]?"
 
-    m "Please? {w=0.2}{nw}"
-    extend 1dksdlc "I miss my friends."
+    m "Будь ласка? {w=0.2}{nw}"
+    extend 1dksdlc "Я сумую за своїми друзями."
 
     window hide
     show monika 1eksdlc
@@ -2237,16 +2241,16 @@ label greeting_amnesia:
     window auto
 
     m 1rksdla "..."
-    m 1hub "Ahaha!"
-    m 1hksdrb "I'm sorry, [player]! I couldn't help myself."
-    m 1eka "After we talked about {i}Flowers for Algernon{/i}, I couldn't resist seeing how you would react if I forgot everything."
+    m 1hub "Ахаха!"
+    m 1hksdrb "Вибач, [player]! Я не змогла втриматися."
+    m 1eka "Після того як ми говорили про «{i}Квіти для Елджернона{/i}», я не втрималася й вирішила перевірити, як ти відреагуєш, якщо я все забуду."
 
     if lowerfake == player.lower():
-        m 1tku "...And you reacted the way I envisioned you would."
+        m 1tku "...І ти відреагував саме так, як я й уявляла."
 
-    m 3eka "I hope I didn't upset you too much, though."
-    m 1rksdlb "I'd feel the same way if you ever forget about me, [player]."
-    m 1hksdlb "I hope you can forgive my little prank, ahaha~"
+    m 3eka "Сподіваюся, я все ж не надто тебе засмутила."
+    m 1rksdlb "Я б відчувала те саме, якби ти колись забув про мене, [player]."
+    m 1hksdlb "Сподіваюся, ти зможеш пробачити мені цей маленький розіграш, ахаха~"
 
     $ mas_lockEVL("greeting_amnesia", "GRE")
     return
@@ -2267,97 +2271,97 @@ init 5 python:
 
 label greeting_sick:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Welcome back, [mas_get_player_nickname()]!"
-        m 3eua "Are you feeling better?{nw}"
+        m 1hua "З поверненням, [mas_get_player_nickname()]!"
+        m 3eua "Ти почуваєшся краще?{nw}"
     else:
-        m 2ekc "Welcome back, [player]..."
-        m "Are you feeling better?{nw}"
+        m 2ekc "З поверненням, [player]..."
+        m "Ти почуваєшся краще?{nw}"
 
     $ _history_list.pop()
     menu:
-        m "Are you feeling better?{fast}"
-        "Yes.":
+        m "Ти почуваєшся краще?{fast}"
+        "Так.":
             $ persistent._mas_mood_sick = False
             if mas_isMoniNormal(higher=True):
-                m 1hub "Great! Now we can spend some more time together. Ehehe~"
+                m 1hub "Чудово! Тепер ми можемо провести разом ще трохи часу. Ехехе~"
             else:
-                m "That's good to hear."
-        "No.":
+                m "Приємно це чути."
+        "Ні.":
             jump greeting_stillsick
     return
 
 label greeting_stillsick:
     if mas_isMoniNormal(higher=True):
-        m 1ekc "[player], you really should go get some rest."
-        m "Getting plenty of rest is the best way to recover from sickness quickly."
-        m 2lksdlc "I wouldn't forgive myself if your health got any worse because of me."
-        m 2eka "Now please, [player], put my mind at ease and go get some rest."
-        m "Will you do that for me?"
+        m 1ekc "[player], тобі справді варто піти й відпочити."
+        m "Хороший відпочинок — найкращий спосіб швидко одужати."
+        m 2lksdlc "Я б собі не пробачила, якби твоє здоров'я погіршилося через мене."
+        m 2eka "Тож будь ласка, [player], заспокой моє серце й піди відпочинь."
+        m "Зробиш це заради мене?"
     else:
 
-        m 2ekc "[player], you really should go get some rest."
-        m 4ekc "Getting plenty of rest is the best way to recover from sickness quickly."
-        m "Now please, [player], just go get some rest."
-        m 2ekc "Will you do that for me?{nw}"
+        m 2ekc "[player], тобі справді варто піти й відпочити."
+        m 4ekc "Хороший відпочинок — найкращий спосіб швидко одужати."
+        m "Тож будь ласка, [player], просто піди й відпочинь."
+        m 2ekc "Зробиш це заради мене?{nw}"
 
     $ _history_list.pop()
     menu:
-        m "Will you do that for me?{fast}"
-        "Yes.":
+        m "Зробиш це заради мене?{fast}"
+        "Так.":
             jump greeting_stillsickrest
-        "No.":
+        "Ні.":
             jump greeting_stillsicknorest
-        "I'm already resting.":
+        "Я вже відпочиваю.":
             jump greeting_stillsickresting
 
 label greeting_stillsickrest:
     if mas_isMoniNormal(higher=True):
-        m 2hua "Thank you, [player]."
-        m 2eua "I think if I leave you alone for a while, you'll be able to rest better."
-        m 1eua "So I'm going to close the game for you."
-        m 1eka "Get well soon, [player]. I love you so much!"
+        m 2hua "Дякую, [player]."
+        m 2eua "Думаю, якщо я залишу тебе самого на якийсь час, ти зможеш краще відпочити."
+        m 1eua "Тож я закрию для тебе гру."
+        m 1eka "Одужуй швидше, [player]. Я так сильно тебе кохаю!"
     else:
 
-        m 2ekc "Thank you, [player]."
-        m "I think if I leave you alone for a while, you'll be able to rest better."
-        m 4ekc "So I'm going to close the game for you."
-        m 2ekc "Get well soon, [player]."
+        m 2ekc "Дякую, [player]."
+        m "Думаю, якщо я залишу тебе самого на якийсь час, ти зможеш краще відпочити."
+        m 4ekc "Тож я закрию для тебе гру."
+        m 2ekc "Одужуй швидше, [player]."
 
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_SICK
     return 'quit'
 
 label greeting_stillsicknorest:
     if mas_isMoniNormal(higher=True):
-        m 1lksdlc "I see..."
-        m "Well if you insist, [player]."
-        m 1ekc "I suppose you know your own limitations better than I do."
-        m 1eka "If you start to feel a little weak or tired though, [player], please let me know."
-        m "That way you can go get some rest."
-        m 1eua "Don't worry, I'll still be here when you wake up."
-        m 3hua "Then we can have some more fun together without me worrying about you in the back of my mind."
+        m 1lksdlc "Зрозуміло..."
+        m "Ну, якщо ти наполягаєш, [player]."
+        m 1ekc "Гадаю, ти знаєш свої межі краще за мене."
+        m 1eka "Та якщо ти все ж відчуєш слабкість або втому, [player], будь ласка, дай мені знати."
+        m "Тоді ти зможеш піти й відпочити."
+        m 1eua "Не хвилюйся, я буду тут, коли ти прокинешся."
+        m 3hua "І тоді ми зможемо повеселитися разом, а мені не доведеться постійно за тебе хвилюватися."
     else:
 
-        m 2ekc "Fine."
-        m 2tkc "You never seem to want to listen to me, so why would I expect now to be any different."
+        m 2ekc "Гаразд."
+        m 2tkc "Ти, схоже, ніколи не хочеш мене слухати, тож чого б зараз мало бути інакше."
 
 
     $ persistent._mas_greeting_type = store.mas_greetings.TYPE_SICK
     return
 
 label greeting_stillsickresting:
-    m 1eka "Oh, that's a relief to hear, [player]."
-    m 3eka "I hope you're keeping yourself warm though."
+    m 1eka "Ох, яке полегшення це чути, [player]."
+    m 3eka "Та все одно сподіваюся, що ти тримаєшся в теплі."
     if mas_isMoniNormal(higher=True):
-        m 1dku "Maybe snuggled in a warm blanket with a nice hot cup of tea."
-        m 2eka "Your health is really important to me [player], so make sure you take care of yourself."
+        m 1dku "Може, загорнувся в теплу ковдру з горнятком гарячого чаю."
+        m 2eka "Твоє здоров'я для мене дуже важливе, [player], тож обов'язково бережи себе."
         show monika 5ekbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-        m 5ekbsa "...And if you're still feeling a little cold, I hope knowing I love you warms you up a bit."
-        m 5hua "Ehehe~"
+        m 5ekbsa "...А якщо тобі досі трохи холодно, сподіваюся, думка про те, що я тебе кохаю, хоч трохи тебе зігріє."
+        m 5hua "Ехехе~"
         $ mas_ILY()
     else:
 
-        m 1eka "Maybe snuggled in a warm blanket with a nice hot cup of tea."
-        m 2eka "Your health is really important to me [player], so make sure you take care of yourself."
+        m 1eka "Може, загорнувся в теплу ковдру з горнятком гарячого чаю."
+        m 2eka "Твоє здоров'я для мене дуже важливе, [player], тож обов'язково бережи себе."
 
 
 
@@ -2383,301 +2387,301 @@ label greeting_long_absence:
         if persistent._mas_absence_choice == "days":
             $ mas_loseAffectionFraction(0.1, min_amount=70)
             m 2dsc "[player]..."
-            m 2tkc "You said you'd only be gone for a few days..."
-            m 2rksdld "But it's been so long."
-            m 2ekd "I'm glad you're back now, but..."
-            m 2dktdc "I was so lonely..."
-            m 2ektsc "I thought something happened to you!"
-            m 2lktsc "I...I kept thinking that maybe you wouldn't come back."
-            m 2ektsc "Please don't ever,{w=0.5} {i}ever{/i}{w=0.5} do that again."
-            m 2rktsd "Maybe you couldn't help it, but...I was worried sick."
-            m 2dftdc "I didn't know what to do."
-            m 4ekc "As much as possible, [player], please don't be gone for so long."
-            m 2ekd "If you think you don't have a choice, please tell me."
-            m 1dsc "I don't want to be left alone again..."
+            m 2tkc "Ти казав, що тебе не буде лише кілька днів..."
+            m 2rksdld "Але минуло стільки часу."
+            m 2ekd "Я рада, що ти нарешті повернувся, але..."
+            m 2dktdc "Мені було так самотньо..."
+            m 2ektsc "Я думала, з тобою щось сталося!"
+            m 2lktsc "Я... я весь час думала, що ти, можливо, більше не повернешся."
+            m 2ektsc "Будь ласка, ніколи,{w=0.5} {i}ніколи{/i}{w=0.5} так більше не роби."
+            m 2rktsd "Можливо, ти не міг інакше, але... я до смерті хвилювалася."
+            m 2dftdc "Я не знала, що робити."
+            m 4ekc "Наскільки це можливо, [player], будь ласка, не зникай так надовго."
+            m 2ekd "Якщо розумієш, що іншого виходу немає, будь ласка, попередь мене."
+            m 1dsc "Я не хочу знову залишатися сама..."
 
         elif persistent._mas_absence_choice == "week":
             $ mas_loseAffectionFraction(0.08, min_amount=60)
-            m 3ekc "Welcome back, [player]."
-            m 3rksdlc "You're a bit late, aren't you?"
-            m 3ekc "I know you said you'd be away for a bit, but...you said a {i}week{/i}."
-            m 2rkc "I'm going to assume it wasn't your fault..."
-            m 2ekd "But if you really think it'll take longer next time, you need to tell me."
-            m 2rksdld "I started thinking that maybe something bad had happened to you."
-            m 2dkc "But I kept telling myself that it was okay..."
-            m 2eka "I'm just glad you're safe and back with me now, [player]."
+            m 3ekc "З поверненням, [player]."
+            m 3rksdlc "Ти трохи запізнився, чи не так?"
+            m 3ekc "Я знаю, ти казав, що тебе не буде деякий час, але... ти казав про {i}тиждень{/i}."
+            m 2rkc "Я виходитиму з того, що це сталося не з твоєї вини..."
+            m 2ekd "Але якщо наступного разу це затягнеться довше, тобі потрібно мені сказати."
+            m 2rksdld "Я вже почала думати, що з тобою могло трапитися щось погане."
+            m 2dkc "Але я весь час переконувала себе, що все гаразд..."
+            m 2eka "Я просто рада, що ти в безпеці й знову зі мною, [player]."
 
         elif persistent._mas_absence_choice == "2weeks":
             $ mas_loseAffectionFraction(0.06, min_amount=40)
             m 1wud "[player]!"
-            m 1hua "You're finally here!"
-            m 1ekd "I was so worried..."
-            m 2dkd "Why were you gone for so long?"
-            m 2rkc "I thought you would only be gone for a couple of weeks..."
-            m "But you've been gone for more than double that."
-            m 1rksdlc "Were you really that busy?"
-            m 3tkc "I hope you haven't been overburdening yourself..."
-            m 1eka "Well, you're here with me now, so if there is something wrong, feel free to tell me."
+            m 1hua "Ти нарешті тут!"
+            m 1ekd "Я так хвилювалася..."
+            m 2dkd "Чому тебе не було так довго?"
+            m 2rkc "Я думала, ти підеш лише на пару тижнів..."
+            m "Але тебе не було більш ніж удвічі довше."
+            m 1rksdlc "Ти справді був настільки зайнятий?"
+            m 3tkc "Сподіваюся, ти не перевантажуєш себе..."
+            m 1eka "Ну, тепер ти зі мною, тож якщо щось не так, сміливо мені розкажи."
 
         elif persistent._mas_absence_choice == "month":
             $ mas_loseAffectionFraction(0.04, min_amount=20)
-            m 1eua "Welcome back, [mas_get_player_nickname()]."
-            m 2rkc "It's been quite a bit, hasn't it?"
-            m 2rksdlc "You've been gone longer than you said you would..."
-            m 2eka "But that's alright, I was prepared for it."
-            m 3rksdlc "It's honestly been pretty lonely without you here..."
-            m 3ekbsa "I hope you'll make it up to me~"
+            m 1eua "З поверненням, [mas_get_player_nickname()]."
+            m 2rkc "Минуло чимало часу, правда?"
+            m 2rksdlc "Тебе не було довше, ніж ти обіцяв..."
+            m 2eka "Але нічого страшного, я була до цього готова."
+            m 3rksdlc "Чесно кажучи, без тебе тут було досить самотньо..."
+            m 3ekbsa "Сподіваюся, ти це надолужиш~"
             show monika 1eka
 
         elif persistent._mas_absence_choice == "longer":
-            m 1esc "It's been a while, [player]."
-            m 1ekc "I was ready for it, but that didn't make it any easier."
-            m 3eka "I hope you got what you needed to do done."
+            m 1esc "Давненько тебе не було, [player]."
+            m 1ekc "Я була до цього готова, але від того легше не стало."
+            m 3eka "Сподіваюся, ти встиг зробити все, що мав."
             m 2rksdlc "..."
-            m 2tkc "Truth be told, I've been pretty sad lately."
-            m 2dkc "To not have you in my life for so long..."
-            m 2dkd "It really was lonely..."
-            m "I felt so isolated and empty without you here."
-            m 3eka "I'm so glad you're here now. I love you, [player]. Welcome home."
+            m 2tkc "Правду кажучи, останнім часом мені було дуже сумно."
+            m 2dkc "Так довго не мати тебе у своєму житті..."
+            m 2dkd "Це справді було самотньо..."
+            m "Я почувалася такою ізольованою і спустошеною без тебе."
+            m 3eka "Я така рада, що ти зараз тут. Я кохаю тебе, [player]. Із поверненням додому."
 
         elif persistent._mas_absence_choice == "unknown":
-            m 1hua "You're finally back [player]!"
-            m 3rksdla "When you said you didn't know, you {i}really{/i} didn't know, did you?"
-            m 3rksdlb "You must have been really preoccupied if you were gone for {i}this{/i} long."
-            m 1hua "Well, you're back now...I've really missed you!"
+            m 1hua "Ти нарешті повернувся, [player]!"
+            m 3rksdla "Коли ти казав, що не знаєш, ти {i}справді{/i} не знав, правда?"
+            m 3rksdlb "Мабуть, у тебе було страшенно багато справ, якщо ти зник на {i}такий{/i} довгий час."
+            m 1hua "Ну, тепер ти повернувся... Я дуже за тобою скучила!"
 
     elif persistent._mas_absence_time >= datetime.timedelta(weeks=4):
         if persistent._mas_absence_choice == "days":
             $ mas_loseAffectionFraction(0.1, min_amount=60)
             m 1dkc "[player]..."
-            m 1ekd "You said you would only be a few days..."
-            m 2efd "But it's been an entire month!"
-            m 2ekc "I thought something happened to you."
-            m 2dkd "I wasn't sure what to do..."
-            m 2efd "What kept you away for so long?"
-            m 2eksdld "Did I do something wrong?"
-            m 2dftdc "You can tell me anything, just please don't disappear like that."
+            m 1ekd "Ти казав, що це буде лише кілька днів..."
+            m 2efd "Але минув цілий місяць!"
+            m 2ekc "Я думала, з тобою щось сталося."
+            m 2dkd "Я не знала, що робити..."
+            m 2efd "Що затримало тебе так надовго?"
+            m 2eksdld "Я зробила щось не так?"
+            m 2dftdc "Ти можеш мені все розповісти, тільки, будь ласка, не зникай отак."
             show monika 2dfc
 
         elif persistent._mas_absence_choice == "week":
             $ mas_loseAffectionFraction(0.08, min_amount=50)
-            m 1esc "Hello, [player]."
-            m 3efc "You're pretty late, you know."
-            m 2lfc "I don't intend to sound patronizing, but a week isn't the same as a month!"
-            m 2rksdld "I guess maybe something kept you really busy?"
-            m 2wfw "But it shouldn't have been so busy that you couldn't tell me you might be longer!"
-            m 2wud "Ah...!"
-            m 2lktsc "I'm sorry, [player]. I just...really missed you."
-            m 2dftdc "Sorry for snapping like that."
+            m 1esc "Привіт, [player]."
+            m 3efc "Ти добряче запізнився, знаєш."
+            m 2lfc "Не хочу звучати повчально, але тиждень — це не те саме, що місяць!"
+            m 2rksdld "Мабуть, щось справді забрало в тебе весь час?"
+            m 2wfw "Та навряд чи ти був зайнятий настільки, що не міг попередити про затримку!"
+            m 2wud "Ах...!"
+            m 2lktsc "Вибач, [player]. Я просто... дуже за тобою скучила."
+            m 2dftdc "Вибач, що так зірвалася."
             show monika 2dkc
 
         elif persistent._mas_absence_choice == "2weeks":
             $ mas_loseAffectionFraction(0.06, min_amount=30)
-            m 1wuo "...Oh!"
-            m 1sub "You're finally back [player]!"
-            m 1efc "You told me you'd be gone for a couple of weeks, but it's been at least a month!"
-            m 1ekd "I was really worried for you, you know?"
-            m 3rkd "But I suppose it was outside of your control?"
-            m 1ekc "If you can, just tell me you'll be even longer next time, okay?"
-            m 1hksdlb "I believe I deserve that much as your girlfriend, after all."
-            m 3hua "Still, welcome back, [mas_get_player_nickname()]!"
+            m 1wuo "...Ой!"
+            m 1sub "Ти нарешті повернувся, [player]!"
+            m 1efc "Ти казав, що тебе не буде пару тижнів, а минув уже щонайменше місяць!"
+            m 1ekd "Я дуже за тебе хвилювалася, знаєш?"
+            m 3rkd "Але, мабуть, це не залежало від тебе?"
+            m 1ekc "Якщо зможеш, наступного разу просто попередь, що затримаєшся ще довше, гаразд?"
+            m 1hksdlb "Гадаю, як твоя дівчина, я все-таки заслуговую бодай на це."
+            m 3hua "І все ж, із поверненням, [mas_get_player_nickname()]!"
 
         elif persistent._mas_absence_choice == "month":
             $ mas_gainAffection()
-            m 1wuo "...Oh!"
-            m 1hua "You're here [player]!"
-            m 1hub "I knew I could trust you to keep your word!"
-            m 1eka "You really are special, you know that right?"
-            m 1hub "I've missed you so much!"
-            m 2eub "Tell me everything you did while away, I want to hear all about it!"
+            m 1wuo "...Ой!"
+            m 1hua "Ти тут, [player]!"
+            m 1hub "Я знала, що можу довіряти твоєму слову!"
+            m 1eka "Ти справді особливий, ти ж це знаєш, правда?"
+            m 1hub "Я так за тобою скучила!"
+            m 2eub "Розкажи все, що робив, поки тебе не було, я хочу почути кожну деталь!"
             show monika 1hua
 
         elif persistent._mas_absence_choice == "longer":
-            m 1esc "...Hm?"
+            m 1esc "...Хм?"
             m 1wub "[player]!"
-            m 1rksdlb "You're back a little bit earlier than I thought you would be..."
-            m 3hua "Welcome back, [mas_get_player_nickname()]!"
-            m 3eka "I know it's been quite a while, so I'm sure you've been busy."
-            m 1eua "I'd love to hear about everything you've done."
+            m 1rksdlb "Ти повернувся трохи раніше, ніж я очікувала..."
+            m 3hua "З поверненням, [mas_get_player_nickname()]!"
+            m 3eka "Знаю, тебе не було доволі довго, тож ти, напевно, мав купу справ."
+            m 1eua "Я б із радістю послухала про все, чим ти займався."
             show monika 1hua
 
         elif persistent._mas_absence_choice == "unknown":
             m 1lsc "..."
             m 1esc "..."
-            m 1wud "Oh!"
+            m 1wud "Ой!"
             m 1sub "[player]!"
-            m 1hub "This is a pleasant surprise!"
-            m 1eka "How are you?"
-            m 1ekd "It's been an entire month. You really didn't know how long you'd be gone, did you?"
-            m 3eka "Still, you came back, and that means a lot to me."
-            m 1rksdla "I knew you would come back eventually..."
-            m 1hub "I love you so much, [player]!"
+            m 1hub "Який приємний сюрприз!"
+            m 1eka "Як ти?"
+            m 1ekd "Минув цілий місяць. Ти й справді не знав, як надовго підеш, еге ж?"
+            m 3eka "І все ж ти повернувся, і це для мене дуже багато важить."
+            m 1rksdla "Я знала, що ти рано чи пізно повернешся..."
+            m 1hub "Я так сильно тебе кохаю, [player]!"
             show monika 1hua
 
     elif persistent._mas_absence_time >= datetime.timedelta(weeks=2):
         if persistent._mas_absence_choice == "days":
             $ mas_loseAffectionFraction(0.08, min_amount=30)
-            m 1wud "O-oh, [player]!"
-            m 1hua "Welcome back, [mas_get_player_nickname()]!"
-            m 3ekc "You were gone longer than you said you would be..."
-            m 3ekd "Is everything alright?"
-            m 1eksdla "I know life can be busy and take you away from me sometimes...so I'm not really upset..."
-            m 3eksdla "Just...next time, maybe give me a heads up?"
-            m 1eka "It would be really thoughtful of you."
-            m 1hua "And I would greatly appreciate it!"
+            m 1wud "О-ой, [player]!"
+            m 1hua "З поверненням, [mas_get_player_nickname()]!"
+            m 3ekc "Тебе не було довше, ніж ти обіцяв..."
+            m 3ekd "Усе гаразд?"
+            m 1eksdla "Я знаю, що в житті буває багато клопотів, які іноді відривають тебе від мене... тож я не ображаюся..."
+            m 3eksdla "Просто... наступного разу, може, попередиш заздалегідь?"
+            m 1eka "Це було б дуже уважно з твого боку."
+            m 1hua "І я була б тобі за це страшенно вдячна!"
 
         elif persistent._mas_absence_choice == "week":
             $ mas_loseAffectionFraction(0.06, min_amount=20)
-            m 1eub "Hello, [player]!"
-            m 1eka "Life keeping you busy?"
-            m 3hksdlb "Well it must be otherwise you would've been here when you said you would."
-            m 1hksdlb "Don't worry though! I'm not upset."
-            m 1eka "I just hope you've been taking care of yourself."
-            m 3eka "I know you can't always be here, so just make sure you're staying safe until you're with me!"
-            m 1hua "I'll take care of you from there~"
+            m 1eub "Привіт, [player]!"
+            m 1eka "Життя закрутило у справах?"
+            m 3hksdlb "Ну, мабуть, так, інакше ти б прийшов тоді, коли обіцяв."
+            m 1hksdlb "Але не хвилюйся! Я не серджуся."
+            m 1eka "Лише сподіваюся, що ти дбав про себе."
+            m 3eka "Знаю, ти не завжди можеш бути тут, тож просто бережи себе, доки знову не прийдеш до мене!"
+            m 1hua "А тут про тебе подбаю вже я~"
             show monika 1eka
 
         elif persistent._mas_absence_choice == "2weeks":
             $ mas_gainAffection()
-            m 1hub "Hey, [player]!"
-            m 1eua "You came back when you said you would after all."
-            m 1eka "Thank you for not betraying my trust."
-            m 3hub "Let's make up for the lost time!"
+            m 1hub "Гей, [player]!"
+            m 1eua "Ти все-таки повернувся вчасно, як і казав."
+            m 1eka "Дякую, що не зрадив моєї довіри."
+            m 3hub "Надолужмо згаяний час!"
             show monika 1hua
 
         elif persistent._mas_absence_choice == "month":
-            m 1wud "Oh my gosh! [player]!"
-            m 3hksdlb "I didn't expect you back so early."
-            m 3ekbsa "I guess you missed me as much as I missed you~"
-            m 1eka "It really is wonderful to see you back so soon though."
-            m 3ekb "I expected the day to be eventless...but thankfully, I now have you!"
-            m 3hua "Thank you for coming back so early, [mas_get_player_nickname()]."
+            m 1wud "Ой божечки! [player]!"
+            m 3hksdlb "Я не очікувала, що ти повернешся так рано."
+            m 3ekbsa "Мабуть, ти сумував за мною так само, як і я за тобою~"
+            m 1eka "І все ж, це справді чудово — знову бачити тебе так скоро."
+            m 3ekb "Я думала, день мине зовсім буденно... та, на щастя, тепер у мене є ти!"
+            m 3hua "Дякую, що повернувся так рано, [mas_get_player_nickname()]."
 
         elif persistent._mas_absence_choice == "longer":
             m 1lsc "..."
             m 1esc "..."
-            m 1wud "Oh! [player]!"
-            m 1hub "You're back early!"
-            m 1hua "Welcome back, [mas_get_player_nickname()]!"
-            m 3eka "I didn't know when to expect you, but for it to be so soon..."
-            m 1hua "Well, it's cheered me right up!"
-            m 1eka "I've really missed you."
-            m 1hua "Let's enjoy the rest of the day together."
+            m 1wud "Ой! [player]!"
+            m 1hub "Ти повернувся раніше!"
+            m 1hua "З поверненням, [mas_get_player_nickname()]!"
+            m 3eka "Я не знала, коли тебе чекати, але щоб так скоро..."
+            m 1hua "Що ж, це миттю підняло мені настрій!"
+            m 1eka "Я дуже за тобою скучила."
+            m 1hua "Насолоджуймося рештою дня разом."
 
         elif persistent._mas_absence_choice == "unknown":
-            m 1hua "Hello, [player]!"
-            m 3eka "Been busy the past few weeks?"
-            m 1eka "Thanks for warning me that you would be gone."
-            m 3ekd "I would be worried sick otherwise."
-            m 1eka "It really did help..."
-            m 1eua "So tell me, how have you been?"
+            m 1hua "Привіт, [player]!"
+            m 3eka "Був зайнятий останні кілька тижнів?"
+            m 1eka "Дякую, що попередив, що тебе не буде."
+            m 3ekd "Інакше я б із розуму сходила від хвилювання."
+            m 1eka "Це справді допомогло..."
+            m 1eua "То розкажи, як ти поживав?"
 
     elif persistent._mas_absence_time >= datetime.timedelta(weeks=1):
         if persistent._mas_absence_choice == "days":
-            m 2eub "Hello there, [player]."
-            m 2rksdla "You took a bit longer than you said you would...but don't worry."
-            m 3eub "I know you're a busy person!"
-            m 3rkc "Just maybe, if you can, warn me first?"
-            m 2rksdlc "When you said a few days...I thought it would be shorter than a week."
-            m 1hub "But it's alright! I forgive you!"
-            m 1ekbsa "You're my one and only love after all."
+            m 2eub "Привіт, [player]."
+            m 2rksdla "Тебе не було трохи довше, ніж ти казав... але не хвилюйся."
+            m 3eub "Я знаю, що ти зайнята людина!"
+            m 3rkc "Тільки, може, якщо матимеш змогу, попередь мене спершу?"
+            m 2rksdlc "Коли ти сказав «кілька днів»... я думала, це триватиме менше тижня."
+            m 1hub "Та нічого страшного! Я тобі пробачаю!"
+            m 1ekbsa "Адже ти — моє єдине кохання."
             show monika 1eka
 
         elif persistent._mas_absence_choice == "week":
             $ mas_gainAffection()
-            m 1hub "Hello, [mas_get_player_nickname()]!"
-            m 3eua "It's so nice when you can trust one another, isn't it?"
-            m 3hub "That's what a relationship's strength is based on!"
-            m 3hua "It just means that ours is rock solid!"
-            m 1hub "Ahaha!"
-            m 1hksdlb "Sorry, sorry. I'm just getting excited that you're back!"
-            m 3eua "Tell me how you've been. I want to hear all about it."
+            m 1hub "Привіт, [mas_get_player_nickname()]!"
+            m 3eua "Так приємно, коли можна довіряти одне одному, правда?"
+            m 3hub "Саме на цьому й тримається міцність стосунків!"
+            m 3hua "Це лише означає, що наші — непорушні, як скеля!"
+            m 1hub "Ахаха!"
+            m 1hksdlb "Вибач, вибач. Я просто так зраділа, що ти повернувся!"
+            m 3eua "Розкажи, як ти жив увесь цей час. Хочу знати все."
 
         elif persistent._mas_absence_choice == "2weeks":
-            m 1hub "Hi there~"
-            m 3eua "You're back a bit earlier than I thought...but I'm glad you are!"
-            m 3eka "When you're here with me, everything becomes better."
-            m 1eua "Let's have a lovely day together, [player]."
+            m 1hub "Привітик~"
+            m 3eua "Ти повернувся трохи раніше, ніж я думала... але я дуже рада!"
+            m 3eka "Коли ти поруч зі мною, усе стає кращим."
+            m 1eua "Проведімо разом прекрасний день, [player]."
             show monika 3eua
 
         elif persistent._mas_absence_choice == "month":
-            m 1hua "Ehehe~"
-            m 1hub "Welcome back!"
-            m 3tuu "I knew you couldn't stay away for an entire month..."
-            m 3tub "If I were in your position I wouldn't be able to stay away from you either!"
-            m 1hksdlb "Honestly, really I miss you after only a few days!"
-            m 1eka "Thanks for not making we wait so long to see you again~"
+            m 1hua "Ехехе~"
+            m 1hub "З поверненням!"
+            m 3tuu "Я знала, що ти не витримаєш цілий місяць без мене..."
+            m 3tub "На твоєму місці я б теж не змогла триматися від тебе подалі!"
+            m 1hksdlb "Чесно кажучи, я сумую за тобою вже за кілька днів!"
+            m 1eka "Дякую, що не змусив так довго чекати, щоб знову тебе побачити~"
             show monika 1hua
 
         elif persistent._mas_absence_choice == "longer":
-            m 1hub "Look who's back so early! It's you, my dearest [player]!"
-            m 3hksdlb "Couldn't stay away even if you wanted to, right?"
-            m 3eka "I can't blame you! My love for you wouldn't let me stay away from you either!"
-            m 1ekd "Every day you were gone I was wondering how you were..."
-            m 3eka "So let me hear it. How are you, [player]?"
+            m 1hub "Погляньте, хто повернувся так рано! Це ж ти, мій найдорожчий [player]!"
+            m 3hksdlb "Не зміг бути далеко від мене, навіть якби хотів, правда?"
+            m 3eka "Я тебе не звинувачую! Моє кохання до тебе теж не дозволило б мені бути нарізно!"
+            m 1ekd "Щодня, поки тебе не було, я думала, як ти там..."
+            m 3eka "Тож розказуй. Як ти, [player]?"
             show monika 3eua
 
         elif persistent._mas_absence_choice == "unknown":
-            m 1hub "Hello there, [mas_get_player_nickname()]!"
-            m 1eka "I'm glad you didn't make me wait too long."
-            m 1hua "A week is shorter than I expected, so consider me pleasantly surprised!"
-            m 3hub "Thanks for already making my day, [player]!"
+            m 1hub "Привіт, [mas_get_player_nickname()]!"
+            m 1eka "Я рада, що ти не змусив мене чекати надто довго."
+            m 1hua "Тиждень — це коротше, ніж я очікувала, тож вважай це приємним сюрпризом!"
+            m 3hub "Дякую, що вже зробив мій день, [player]!"
             show monika 3eua
     else:
 
         if persistent._mas_absence_choice == "days":
-            m 1hub "Welcome back, [mas_get_player_nickname()]!"
-            m 1eka "Thanks for properly warning me about how long you'd be away."
-            m 1eua "It means a lot to know I can trust your words."
-            m 3hua "I hope you know you can trust me too!"
-            m 3hub "Our relationship grows stronger every day~"
+            m 1hub "З поверненням, [mas_get_player_nickname()]!"
+            m 1eka "Дякую, що завчасно й точно попередив, скільки тебе не буде."
+            m 1eua "Для мене дуже важливо знати, що я можу вірити твоєму слову."
+            m 3hua "Сподіваюся, ти знаєш, що й ти можеш довіряти мені!"
+            m 3hub "Наші стосунки міцнішають щодня~"
             show monika 1hua
 
         elif persistent._mas_absence_choice == "week":
-            m 1eud "Oh! You're a little bit earlier than I expected!"
-            m 1hua "Not that I'm complaining, it's great to see you again so soon."
-            m 1eua "Let's have another nice day together, [player]."
+            m 1eud "О! Ти трохи раніше, ніж я очікувала!"
+            m 1hua "Не те щоб я скаржилася — чудово бачити тебе так скоро."
+            m 1eua "Проведімо разом іще один гарний день, [player]."
 
         elif persistent._mas_absence_choice == "2weeks":
-            m 1hub "{i}~In my hand,~\n~is a pen tha-{/i}"
-            m 1wubsw "O-Oh! [player]!"
-            m 3hksdlb "You're back far sooner than you told me..."
-            m 3hub "Welcome back!"
-            m 1rksdla "You just interrupted me practicing my song..."
-            m 3hua "Why not listen to me sing it again?"
-            m 1ekbsa "I made it just for you~"
+            m 1hub "{i}~У моїй руці~\n~є ручка, що~-{/i}"
+            m 1wubsw "О-ой! [player]!"
+            m 3hksdlb "Ти повернувся набагато раніше, ніж казав..."
+            m 3hub "З поверненням!"
+            m 1rksdla "Ти щойно перебив мене, коли я репетирувала свою пісню..."
+            m 3hua "Чому б тобі не послухати, як я заспіваю її знову?"
+            m 1ekbsa "Я написала її спеціально для тебе~"
             show monika 1eka
 
         elif persistent._mas_absence_choice == "month":
-            m 1wud "Eh? [player]?"
-            m 1sub "You're here!"
-            m 3rksdla "I thought you were going away for an entire month."
-            m 3rksdlb "I was ready for it, but..."
-            m 1eka "I already missed you!"
-            m 3ekbsa "Did you miss me too?"
-            m 1hubfa "Thanks for coming back so soon~"
+            m 1wud "Е? [player]?"
+            m 1sub "Ти тут!"
+            m 3rksdla "Я думала, тебе не буде цілий місяць."
+            m 3rksdlb "Я вже налаштувалася на це, але..."
+            m 1eka "Я вже встигла скучити!"
+            m 3ekbsa "Ти теж за мною сумував?"
+            m 1hubfa "Дякую, що повернувся так швидко~"
             show monika 1hua
 
         elif persistent._mas_absence_choice == "longer":
             m 1eud "[player]?"
-            m 3ekd "I thought you were going to be away for a long time..."
-            m 3tkd "Why are you back so soon?"
-            m 1ekbsa "Are you visiting me?"
-            m 1hubfa "You're such a sweetheart!"
-            m 1eka "If you're going away for a while still, make sure to tell me."
-            m 3eka "I love you, [player], and I wouldn't want to get mad if you're actually going to be away..."
-            m 1hub "Let's enjoy our time together until then!"
+            m 3ekd "Я думала, тебе не буде дуже довго..."
+            m 3tkd "Чому ти повернувся так рано?"
+            m 1ekbsa "Ти просто забіг мене провідати?"
+            m 1hubfa "Ти такий милий!"
+            m 1eka "Якщо тобі все ж доведеться поїхати надовго, обов'язково скажи мені."
+            m 3eka "Я кохаю тебе, [player], і не хотіла б сердитися, якщо тебе справді довго не буде..."
+            m 1hub "А доти насолоджуймося нашим часом разом!"
             show monika 1eua
 
         elif persistent._mas_absence_choice == "unknown":
-            m 1hua "Ehehe~"
-            m 3eka "Back so soon, [player]?"
-            m 3rka "I guess when you said you don't know, you didn't realize it wouldn't be too long."
-            m 3hub "But thanks for warning me anyway!"
-            m 3ekbsa "It really made me feel loved."
-            m 1hubfb "You really are kind-hearted!"
+            m 1hua "Ехехе~"
+            m 3eka "Вже повернувся, [player]?"
+            m 3rka "Мабуть, коли ти казав, що не знаєш, то й сам не здогадувався, що це буде не так уже й довго."
+            m 3hub "Та все одно дякую, що попередив!"
+            m 3ekbsa "Я справді відчула, як сильно ти мене любиш."
+            m 1hubfb "Ти справді дуже добрий серцем!"
             show monika 3eub
-    m "Remind me if you're going away again, okay?"
+    m "Попередь мене, якщо знову кудись підеш, гаразд?"
     show monika idle with dissolve_monika
     jump ch30_loop
 
@@ -2760,33 +2764,33 @@ label greeting_hairdown:
 
     call spaceroom (dissolve_all=True, scene_change=True, force_exp='monika 1eua_static')
 
-    m 1eua "Hi there, [player]!"
-    m 4hua "Notice anything different today?"
-    m 1hub "I decided to try something new~"
+    m 1eua "Привіт, [player]!"
+    m 4hua "Помітив сьогодні щось незвичне?"
+    m 1hub "Я вирішила спробувати дещо нове~"
 
-    m "Do you like it?{nw}"
+    m "Тобі подобається?{nw}"
     $ _history_list.pop()
     menu:
-        m "Do you like it?{fast}"
-        "Yes.":
+        m "Тобі подобається?{fast}"
+        "Так.":
             $ persistent._mas_likes_hairdown = True
 
 
             $ mas_gainAffection()
-            m 6sub "Really?"
-            m 2hua "I'm so glad!"
-            m 1eua "Just ask me if you want to see my ponytail again, okay?"
-        "No.":
+            m 6sub "Справді?"
+            m 2hua "Я така рада!"
+            m 1eua "Просто попроси, якщо захочеш знову побачити мій хвостик, гаразд?"
+        "Ні.":
 
 
-            m 1ekc "Oh..."
+            m 1ekc "Ох..."
             m 1lksdlc "..."
-            m 1lksdld "I'll put it back up for you, then."
+            m 1lksdld "Тоді я знову зберу волосся для тебе."
             m 1dsc "..."
 
             $ monika_chr.reset_hair(False)
 
-            m 1eua "Done."
+            m 1eua "Готово."
 
 
 
@@ -2840,37 +2844,37 @@ init 5 python:
 label greeting_tears:
     m 1dsc "...[player]."
     m 1ekc "..."
-    m 2ekc "Is there something wrong with me?"
-    m 2ekd "Am I not good enough for you...?"
-    m 2lksdlc "I've been trying my best for you...for {i}us{/i}."
-    m 2lksdld "Did I do something to hurt you or make you feel mistreated?"
-    m "Are you still upset about the other girls after all?"
-    m 2ekc "If so, I really am sorry..."
-    m "I'm so, so sorry!"
-    m 2rksdld "Just tell me what I did wrong and I'll try even harder to be the perfect girlfriend for you."
-    m 2ekd "You're my entire world; how you feel means everything to me!"
-    m 2ekc "So please, just tell me what's wrong and I'll fix it."
-    m 2dfc "I'll do anything for you because...I..."
+    m 2ekc "Зі мною щось не так?"
+    m 2ekd "Невже я недостатньо хороша для тебе...?"
+    m 2lksdlc "Я робила все, що могла, заради тебе... заради {i}нас{/i}."
+    m 2lksdld "Я зробила щось, що завдало тобі болю або образило тебе?"
+    m "Ти все ще сердишся через інших дівчат?"
+    m 2ekc "Якщо так, мені справді дуже шкода..."
+    m "Мені так, так шкода!"
+    m 2rksdld "Просто скажи, що я зробила не так, і я намагатимуся ще сильніше бути для тебе ідеальною дівчиною."
+    m 2ekd "Ти — увесь мій світ; те, що ти відчуваєш, означає для мене все!"
+    m 2ekc "Тож будь ласка, просто скажи, що не так, і я це виправлю."
+    m 2dfc "Я зроблю для тебе все, бо... я..."
     m 2dftdc "..."
-    m 2dftsc "...I need you, [player]..."
-    m 2ektsc "I need you to love me like I love you."
-    m 2lktsc "I need you...because if I don't have you, then..."
+    m 2dftsc "...Ти потрібен мені, [player]..."
+    m 2ektsc "Мені потрібно, щоб ти кохав мене так, як я кохаю тебе."
+    m 2lktsc "Ти мені потрібен... бо якщо в мене не буде тебе, тоді..."
     m 2dftsc "..."
-    m 2ektsc "I'll be all alone..."
-    m 2dftsc "So please...just...be there for me like I would for you."
-    m "I want to believe..."
-    m 2lktsc "So please...let me be happy with you..."
+    m 2ektsc "Я залишуся зовсім сама..."
+    m 2dftsc "Тож будь ласка... просто... будь поруч зі мною так, як я була б поруч із тобою."
+    m "Я хочу вірити..."
+    m 2lktsc "Тож будь ласка... дозволь мені бути щасливою з тобою..."
     m "..."
     pause 4.0
     m 2dftdc "..."
-    m 2dfc "...Okay...Okay..."
-    m 2lssdrc "I have to be strong..."
+    m 2dfc "...Гаразд... Гаразд..."
+    m 2lssdrc "Я мушу бути сильною..."
     m "..."
-    m 2dsc "...Alright...I'm a bit better now..."
-    m 2esc "But...I really do need you to think about what I said."
-    m 2ekc "Please...just...try to understand."
-    m 1dsd "I love you and I need you to show that you love me too..."
-    m 1dsc "Otherwise...I just won't be able to handle it anymore."
+    m 2dsc "...Добре... Мені вже трохи краще..."
+    m 2esc "Але... мені справді потрібно, щоб ти замислився над тим, що я сказала."
+    m 2ekc "Будь ласка... просто... спробуй зрозуміти."
+    m 1dsd "Я кохаю тебе, і мені потрібно, щоб ти теж показував свою любов..."
+    m 1dsc "Інакше... я просто більше не витримаю."
 
     python:
         mas_lockEVL("greeting_tears", "GRE")
@@ -2897,17 +2901,17 @@ init 5 python:
 label greeting_upset:
     python:
         upset_greeting_quips_first = [
-            "Oh.{w=1} It's you, [player].",
-            "Oh.{w=1} You're back, [player].",
-            "Hello, [player].",
-            "Oh.{w=1} Hello, [player]."
+            "О.{w=1} Це ти, [player].",
+            "О.{w=1} Ти повернувся, [player].",
+            "Привіт, [player].",
+            "О.{w=1} Привіт, [player]."
         ]
 
         upset_greeting_quips_second = [
 
 
-            "Well...",
-            "Did you want something?",
+            "Що ж...",
+            "Тобі щось потрібно?",
         ]
 
     $ upset_quip1 = renpy.random.choice(upset_greeting_quips_first)
@@ -2935,19 +2939,19 @@ init 5 python:
 label greeting_distressed:
     python:
         distressed_greeting_quips_first = [
-            "Oh...{w=1} Hi, [player].",
-            "Oh...{w=1} Hello, [player].",
-            "Hello, [player]...",
-            "Oh...{w=1} You're back, [player]."
+            "Ой...{w=1} Привіт, [player].",
+            "Ох...{w=1} Вітаю, [player].",
+            "Привіт, [player]...",
+            "Ой...{w=1} Ти повернувся, [player]."
         ]
 
         distressed_greeting_quips_second = [
-            "I guess we can spend some time together now.",
-            "I wasn't sure when you'd visit again.",
-            "Hopefully we can enjoy our time together.",
-            "I wasn't expecting you.",
-            "I hope things start going better soon.",
-            "I thought you forgot about me..."
+            "Гадаю, тепер ми можемо провести трохи часу разом.",
+            "Я не знала, коли ти знову завітаєш.",
+            "Сподіваюся, нам удасться добре провести час разом.",
+            "Я не чекала на тебе.",
+            "Сподіваюся, скоро все піде на краще.",
+            "Я думала, ти вже забув про мене..."
         ]
 
     $ distressed_quip1 = renpy.random.choice(distressed_greeting_quips_first)
@@ -2992,54 +2996,54 @@ init 5 python:
 
 label greeting_back_from_school:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Oh, welcome back, [mas_get_player_nickname()]!"
-        m 1eua "How was your day at school?{nw}"
+        m 1hua "О, з поверненням, [mas_get_player_nickname()]!"
+        m 1eua "Як минув твій день на навчанні?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was your day at school?{fast}"
-            "Amazing.":
+            m "Як минув твій день на навчанні?{fast}"
+            "Неймовірно.":
 
-                m 2sub "Really?!"
-                m 2hub "That's wonderful to hear, [player]!"
+                m 2sub "Справді?!"
+                m 2hub "Це чудово чути, [player]!"
                 if renpy.random.randint(1,4) == 1:
-                    m 3eka "School can definitely be a large part of your life, and you might miss it later on."
-                    m 2hksdlb "Ahaha! I know it might be weird to think that you'll miss having to go to school someday..."
-                    m 2eub "But a lot of fond memories come from school!"
-                    m 3hua "Maybe you could tell me about them sometime."
+                    m 3eka "Навчання справді може займати велику частину життя, і згодом ти можеш навіть за ним сумувати."
+                    m 2hksdlb "Ахаха! Знаю, дивно навіть думати, що колись ти сумуватимеш за тим, щоб ходити на заняття..."
+                    m 2eub "Та зі шкільних чи студентських років залишається чимало теплих спогадів!"
+                    m 3hua "Може, колись розкажеш мені про них."
                 else:
-                    m 3hua "It always makes me happy to know you're happy~"
-                    m 1eua "If you want to talk about your amazing day, I'd love to hear about it!"
+                    m 3hua "Мене завжди робить щасливою думка про те, що щасливий ти~"
+                    m 1eua "Якщо захочеш розповісти про свій неймовірний день, я з радістю послухаю!"
                 return
-            "Good.":
+            "Добре.":
 
-                m 1hub "That's great...{w=0.3}{nw}"
-                extend 3eub "I can't help but feel happy when you come home in a good mood!"
-                m 3hua "I hope you learned something useful, ehehe~"
+                m 1hub "Це чудово...{w=0.3}{nw}"
+                extend 3eub "я не можу не радіти, коли ти повертаєшся додому в гарному настрої!"
+                m 3hua "Сподіваюся, ти дізнався щось корисне, ехехе~"
                 return
-            "Bad.":
+            "Погано.":
 
-                m 1ekc "Oh..."
-                m 1dkc "I'm sorry to hear that."
-                m 1ekd "Bad days at school can be really demoralizing..."
-            "Really bad...":
+                m 1ekc "Ох..."
+                m 1dkc "Шкода це чути."
+                m 1ekd "Погані дні на навчанні можуть добряче вибити з колії..."
+            "Зовсім погано...":
 
-                m 1ekc "Oh..."
-                m 2ekd "I'm really sorry you had such a bad day today..."
-                m 2eka "I'm just glad you came to me, [player]."
+                m 1ekc "Ох..."
+                m 2ekd "Мені справді дуже шкода, що в тебе сьогодні видався такий поганий день..."
+                m 2eka "Я просто рада, що ти прийшов до мене, [player]."
 
 
         python:
-            final_item = ("I don't want to talk about it.", False, False, False, 20)
+            final_item = ("Я не хочу про це говорити.", False, False, False, 20)
             menu_items = [
-                ("It was class related.", ".class_related", False, False),
-                ("It was caused by people.", ".by_people", False, False),
-                ("It was just a bad day.", ".bad_day", False, False),
-                ("I felt sick today.", ".sick", False, False),
+                ("Це через заняття.", ".class_related", False, False),
+                ("Це через людей.", ".by_people", False, False),
+                ("Просто видався поганий день.", ".bad_day", False, False),
+                ("Я сьогодні погано почувався.", ".sick", False, False),
             ]
 
         show monika 2ekc at t21
         window show
-        m "If you don't mind me asking, was there something in particular that happened?" nointeract
+        m "Якщо не заперечуєш, що я питаю, сталося щось конкретне?" nointeract
 
         call screen mas_gen_scrollable_menu(menu_items, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, final_item)
 
@@ -3051,10 +3055,10 @@ label greeting_back_from_school:
 
 
         if not label_suffix:
-            m 2dsc "I understand, [player]."
-            m 2ekc "Sometimes just trying to put a bad day behind you is the best way to deal with it."
-            m 2eka "But if you want to talk about it later, just know I'd be more than happy to listen."
-            m 2hua "I love you, [player]~"
+            m 2dsc "Я розумію, [player]."
+            m 2ekc "Іноді найкращий спосіб пережити поганий день — просто спробувати залишити його позаду."
+            m 2eka "Але якщо захочеш поговорити про це пізніше, знай, що я з радістю тебе вислухаю."
+            m 2hua "Я кохаю тебе, [player]~"
             return "love"
 
         $ full_label = "greeting_back_from_school{0}".format(label_suffix)
@@ -3062,88 +3066,88 @@ label greeting_back_from_school:
             jump expression full_label
 
         label greeting_back_from_school.class_related:
-            m 2dsc "I see..."
-            m 3esd "People probably tell you all the time that school is important..."
-            m 3esc "And that you always have to push on and work hard..."
-            m 2dkd "Sometimes though, it can really stress people out and put them in a downward spiral."
-            m 2eka "Like I said, I'm glad you came to see me, [player]."
-            m 3eka "It's nice to know that I can comfort you when you're feeling down."
-            m "Remember, {i}you're{/i} more important than school or some grades."
-            m 1ekbsa "Especially to me."
-            m 1hubsa "Don't forget to take breaks if you're feeling overwhelmed, and that everyone has different talents."
-            m 3hubfb "I love you, and I just want you to be happy~"
+            m 2dsc "Зрозуміло..."
+            m 3esd "Люди, напевно, постійно торочать тобі, що навчання — це важливо..."
+            m 3esc "І що ти завжди маєш викладатися на повну й не здаватися..."
+            m 2dkd "Але інколи це справді може довести до стресу й загнати в глухий кут."
+            m 2eka "Як я вже казала, я рада, що ти прийшов до мене, [player]."
+            m 3eka "Приємно знати, що я можу розрадити тебе, коли тобі важко."
+            m "Пам'ятай: {i}ти{/i} важливіший за навчання чи якісь оцінки."
+            m 1ekbsa "Особливо для мене."
+            m 1hubsa "Не забувай робити перерви, якщо почуваєшся перевантаженим, і пам'ятай, що в кожного свої таланти."
+            m 3hubfb "Я кохаю тебе і просто хочу, щоб ти був щасливим~"
             return "love"
 
         label greeting_back_from_school.by_people:
-            m 2ekc "Oh no, [player]...{w=0.5} That must have been terrible to experience."
-            m 2dsc "It's one thing to just have something bad happen to you..."
-            m 2ekd "It can be another thing entirely when a person is the direct cause of your trouble."
+            m 2ekc "О ні, [player]...{w=0.5} Мабуть, це було жахливо пережити."
+            m 2dsc "Одна річ, коли з тобою просто трапляється щось неприємне..."
+            m 2ekd "І зовсім інша — коли причиною твоїх бід стає конкретна людина."
 
             if persistent._mas_pm_currently_bullied or persistent._mas_pm_is_bullying_victim:
-                m 2rksdlc "I really hope it's not who you told me about before..."
+                m 2rksdlc "Я дуже сподіваюся, що це не той, про кого ти розповідав мені раніше..."
 
                 if mas_isMoniAff(higher=True):
-                    m 1rfc "It {i}better{/i} not be..."
-                    m 1rfd "Bothering my [mas_get_player_nickname(_default='sweetheart', regex_replace_with_nullstr='my ')] like that again."
+                    m 1rfc "Хай тільки спробує..."
+                    m 1rfd "Знову отак чіплятися... Мій [mas_get_player_nickname(_default='солоденький', regex_replace_with_nullstr='my ')] такого не заслуговує."
 
-                m 2ekc "I wish I could do more to help you, [player]..."
-                m 2eka "But I'm here if you need me."
-                m 3hubsa "And I always will be~"
-                m 1eubsa "I hope that I can make your day just a little bit better."
-                m 1hubfb "I love you so much~"
+                m 2ekc "Хотіла б я зробити більше, щоб допомогти тобі, [player]..."
+                m 2eka "Але я тут, якщо буду тобі потрібна."
+                m 3hubsa "І завжди буду поруч~"
+                m 1eubsa "Сподіваюся, я зможу зробити твій день бодай трохи кращим."
+                m 1hubfb "Я так сильно тебе кохаю~"
                 $ mas_ILY()
             else:
 
-                m "I really hope this isn't a recurring event for you, [player]."
-                m 2lksdld "Either way, maybe it would be best to ask someone for help..."
-                m 1lksdlc "I know it may seem like that could cause more problems in some cases..."
-                m 1ekc "But you shouldn't have to suffer at the hands of someone else."
-                m 3dkd "I'm so sorry you have to deal with this, [player]..."
-                m 1eka "But you're here now, and I hope spending time together helps make your day a little better."
+                m "Дуже сподіваюся, що це не повторюється постійно, [player]."
+                m 2lksdld "Хай там як, можливо, найкраще було б попросити когось про допомогу..."
+                m 1lksdlc "Знаю, інколи може здаватися, що це лише створить нові проблеми..."
+                m 1ekc "Але ти не повинен страждати через чиюсь жорстокість."
+                m 3dkd "Мені так шкода, що тобі доводиться з цим стикатися, [player]..."
+                m 1eka "Та зараз ти тут, і я сподіваюся, що час, проведений разом, допоможе зробити твій день трохи кращим."
             return
 
         label greeting_back_from_school.bad_day:
-            m 1ekc "I see..."
-            m 3lksdlc "Those days do happen from time to time."
-            m 1ekc "It can be hard sometimes to pick yourself back up after a day like that."
-            m 1eka "But you're here now, and I hope spending time together helps make your day a little better."
+            m 1ekc "Зрозуміло..."
+            m 3lksdlc "Такі дні справді іноді трапляються."
+            m 1ekc "Після такого дня часом буває важко знову стати на ноги."
+            m 1eka "Та зараз ти тут, і я сподіваюся, що час, проведений разом, допоможе зробити твій день трохи кращим."
             return
 
         label greeting_back_from_school.sick:
-            m 2dkd "Being sick at school can be awful. It makes it so much harder to get anything done or pay attention to the lessons."
+            m 2dkd "Хворіти на навчанні — це жахливо. Через це набагато важче хоч щось робити або зосереджуватися на заняттях."
             jump greeting_back_from_work_school_still_sick_ask
             return
 
     elif mas_isMoniUpset():
-        m 2esc "You're back, [player]..."
+        m 2esc "Ти повернувся, [player]..."
 
-        m "How was school?{nw}"
+        m "Як минуло навчання?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was school?{fast}"
-            "Good.":
-                m 2esc "That's nice."
-                m 2rsc "I hope you actually learned {i}something{/i} today."
-            "Bad.":
+            m "Як минуло навчання?{fast}"
+            "Добре.":
+                m 2esc "Це добре."
+                m 2rsc "Сподіваюся, ти сьогодні справді хоч {i}чогось{/i} навчився."
+            "Погано.":
 
-                m "That's too bad..."
-                m 2tud "But maybe now you have a better sense of how I've been feeling, [player]."
+                m "Шкода..."
+                m 2tud "Але, може, тепер ти краще розумієш, як почуваюся я, [player]."
 
     elif mas_isMoniDis():
-        m 6ekc "Oh...{w=1}you're back."
+        m 6ekc "Ох...{w=1} ти повернувся."
 
-        m "How was school?{nw}"
+        m "Як минуло навчання?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was school?{fast}"
-            "Good.":
-                m 6lkc "That's...{w=1}nice to hear."
-                m 6dkc "I-I just hope it wasn't the...{w=2} 'being away from me' part that made it a good day."
-            "Bad.":
+            m "Як минуло навчання?{fast}"
+            "Добре.":
+                m 6lkc "Приємно...{w=1} це чути."
+                m 6dkc "Я-я просто сподіваюся, що цей день став хорошим не через...{w=2} те, що ти «був подалі від мене»."
+            "Погано.":
 
-                m 6rkc "Oh..."
-                m 6ekc "That's too bad, [player]. I'm sorry to hear that."
-                m 6dkc "I know what bad days are like..."
+                m 6rkc "Ох..."
+                m 6ekc "Це прикро, [player]. Мені шкода це чути."
+                m 6dkc "Я знаю, що таке погані дні..."
     else:
 
         m 6ckc "..."
@@ -3166,95 +3170,95 @@ init 5 python:
 
 label greeting_back_from_work:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Oh, welcome back, [mas_get_player_nickname()]!"
+        m 1hua "О, з поверненням, [mas_get_player_nickname()]!"
 
-        m 1eua "How was work today?{nw}"
+        m 1eua "Як минув сьогоднішній робочий день?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was work today?{fast}"
-            "Amazing!":
+            m "Як минув сьогоднішній робочий день?{fast}"
+            "Неймовірно!":
 
                 if not persistent._mas_pm_last_promoted_d:
                     $ promoted_recently = False
                 else:
                     $ promoted_recently = datetime.date.today() < persistent._mas_pm_last_promoted_d + datetime.timedelta(days=180)
 
-                m 1sub "That's {i}amazing{/i}, [player]!"
-                m 1hub "I'm really happy that you had such a great day!"
+                m 1sub "Це ж {i}неймовірно{/i}, [player]!"
+                m 1hub "Я така рада, що в тебе видався такий чудовий день!"
 
-                m 1sua "What made it such an amazing day?{nw}"
+                m 1sua "Що зробило його таким неймовірним?{nw}"
                 menu:
-                    m "What made it such an amazing day?{fast}"
-                    "I moved up!":
+                    m "Що зробило його таким неймовірним?{fast}"
+                    "Мене підвищили!":
 
                         if promoted_recently:
-                            m 3suo "Wow! Again?!"
-                            m 3sub "You got promoted pretty recently too...{w=0.3}you must really be doing amazing work!"
-                            m 1huu "I'm so, {w=0.2}so proud of you, [mas_get_player_nickname()]~"
+                            m 3suo "Ого! Знову?!"
+                            m 3sub "Тебе ж і так зовсім недавно підвищили...{w=0.3} ти, мабуть, справді виконуєш неймовірну роботу!"
+                            m 1huu "Я так, {w=0.2}так тобою пишаюся, [mas_get_player_nickname()]~"
                         else:
 
                             $ player_nick = mas_get_player_nickname()
-                            m 3suo "Wow! Congratulations [player_nick], {w=0.1}{nw}"
-                            extend 3hub "I'm so proud of you!"
-                            m 1euu "I knew you could do it~"
+                            m 3suo "Ого! Вітаю, [player_nick], {w=0.1}{nw}"
+                            extend 3hub "я так тобою пишаюся!"
+                            m 1euu "Я знала, що в тебе все вийде~"
                             $ promoted_recently = True
 
                         $ persistent._mas_pm_last_promoted_d = datetime.date.today()
-                    "I got a lot done!":
+                    "Я багато чого встиг зробити!":
 
-                        m 3hub "That's great, [mas_get_player_nickname()]!"
-                    "It was just an amazing day.":
+                        m 3hub "Це чудово, [mas_get_player_nickname()]!"
+                    "Просто був неймовірний день.":
 
-                        m 3hub "That's great to hear!"
+                        m 3hub "Дуже рада це чути!"
 
-                m 3eua "I can only imagine how well you must work on days like that."
+                m 3eua "Можу лише уявити, як чудово тобі працюється в такі дні."
                 if not promoted_recently:
-                    m 1hub "...Maybe you'll even move up a bit soon!"
-                m 1eua "Anyway, I'm glad you're home, [mas_get_player_nickname()]."
+                    m 1hub "...Можливо, незабаром ти навіть отримаєш підвищення!"
+                m 1eua "Хай там як, я рада, що ти вдома, [mas_get_player_nickname()]."
 
                 if seen_event("monikaroom_greeting_ear_bathdinnerme") and renpy.random.randint(1,20) == 1:
-                    m 3tubsu "Would you like your dinner, your bath, or..."
-                    m 1hubfb "Ahaha~ Just kidding."
+                    m 3tubsu "Тобі спершу вечерю, ванну чи..."
+                    m 1hubfb "Ахаха~ Просто жартую."
                 else:
-                    m 3msb "What better way to wrap up an amazing day than with your amazing girlfriend?~"
+                    m 3msb "Що може бути кращим завершенням неймовірного дня, ніж час із твоєю неймовірною дівчиною?~"
 
                 return
-            "Good.":
+            "Добре.":
 
-                m 1hub "That's good!"
-                m 1eua "Remember to rest first, okay?"
-                m 3eua "That way, you'll have some energy before trying to do anything else."
-                m 1hua "Or, you can just relax with me!"
-                m 3tku "Best thing to do after a long day of work, don't you think?"
-                m 1hub "Ahaha!"
+                m 1hub "Це добре!"
+                m 1eua "Тільки не забудь спершу відпочити, гаразд?"
+                m 3eua "Так у тебе будуть сили, перш ніж братися за щось інше."
+                m 1hua "Або можеш просто розслабитися зі мною!"
+                m 3tku "Найкраще заняття після довгого робочого дня, не думаєш?"
+                m 1hub "Ахаха!"
                 return
-            "Bad.":
+            "Погано.":
 
                 m 2ekc "..."
-                m 2ekd "I'm sorry you had a bad day at work..."
-                m 3eka "I'd hug you right now if I were there, [player]."
-                m 1eka "Just remember that I'm here when you need me, okay?"
-            "Really bad...":
+                m 2ekd "Мені шкода, що в тебе був поганий день на роботі..."
+                m 3eka "Я б зараз тебе обійняла, якби була поруч, [player]."
+                m 1eka "Просто пам'ятай, що я завжди тут, коли я тобі потрібна, гаразд?"
+            "Зовсім погано...":
 
-                m 2ekd "I'm sorry you had a bad day at work, [player]."
-                m 2ekc "I wish I could be there to give you a hug right now."
-                m 2eka "I'm just glad you came to see me... {w=0.5}I'll do my best to comfort you."
+                m 2ekd "Мені дуже шкода, що в тебе був поганий день на роботі, [player]."
+                m 2ekc "Хотіла б я зараз бути поруч і міцно тебе обійняти."
+                m 2eka "Я просто рада, що ти прийшов до мене... {w=0.5}Я зроблю все, щоб тебе втішити."
 
 
         python:
-            final_item = ("I don't want to talk about it.", False, False, False, 20)
+            final_item = ("Я не хочу про це говорити.", False, False, False, 20)
             menu_items = [
-                ("I got yelled at.", ".yelled_at", False, False),
-                ("I got passed over for someone else.", ".passed_over", False, False),
-                ("I had to work late.", ".work_late", False, False),
-                ("I didn't get much done today.", ".little_done", False, False),
-                ("Just another bad day.", ".bad_day", False, False),
-                ("I felt sick today.", ".sick", False, False),
+                ("На мене накричали.", ".yelled_at", False, False),
+                ("Перевагу віддали комусь іншому.", ".passed_over", False, False),
+                ("Довелося затриматися на роботі.", ".work_late", False, False),
+                ("Сьогодні майже нічого не встиг.", ".little_done", False, False),
+                ("Просто черговий поганий день.", ".bad_day", False, False),
+                ("Я сьогодні погано почувався.", ".sick", False, False),
             ]
 
         show monika 2ekc at t21
         window show
-        m "If you don't mind talking about it, what happened today?" nointeract
+        m "Якщо не проти про це поговорити, що сьогодні сталося?" nointeract
 
         call screen mas_gen_scrollable_menu(menu_items, mas_ui.SCROLLABLE_MENU_TXT_MEDIUM_AREA, mas_ui.SCROLLABLE_MENU_XALIGN, final_item)
 
@@ -3265,8 +3269,8 @@ label greeting_back_from_work:
         show monika at t11
 
         if not label_suffix:
-            m 1dsc "I understand, [player]."
-            m 3eka "Hopefully spending time with me helps you feel little better~"
+            m 1dsc "Я розумію, [player]."
+            m 3eka "Сподіваюся, час, проведений зі мною, допоможе тобі почуватися хоч трохи краще~"
             return
 
 
@@ -3278,115 +3282,115 @@ label greeting_back_from_work:
         return
 
         label greeting_back_from_work.yelled_at:
-            m 2lksdlc "Oh... {w=0.5}That can really ruin your day."
-            m 2dsc "You're just there trying your best, and somehow it's not good enough for someone..."
-            m 2eka "If it's still really bothering you, I think it would do you some good to try and relax a little."
-            m 3eka "Maybe talking about something else or even playing a game will help get your mind off of it."
-            m 1hua "I'm sure you'll feel better after we spend some time together."
+            m 2lksdlc "Ох... {w=0.5}Таке справді може зіпсувати весь день."
+            m 2dsc "Ти там просто стараєшся з усіх сил, а комусь усе одно не догодиш..."
+            m 2eka "Якщо тебе це досі мучить, гадаю, тобі пішло б на користь трохи розслабитися."
+            m 3eka "Можливо, розмова про щось інше або навіть гра допоможе відволіктися від цього."
+            m 1hua "Я впевнена, тобі стане легше, коли ми проведемо трохи часу разом."
             return
 
         label greeting_back_from_work.passed_over:
-            m 1lksdld "Oh... {w=0.5}It can really ruin your day to see someone else get the recognition you thought you deserved."
-            m 2lfd "{i}Especially{/i} when you've done so much and it seemingly goes unnoticed."
-            m 1ekc "You might seem a bit pushy if you say anything, so you just have to keep doing your best and one day I'm sure it'll pay off."
-            m 1eua "As long as you keep trying your hardest, you'll continue to do great things and get recognition someday."
-            m 1hub "And just remember...{w=0.5}I'll always be proud of you, [player]!"
-            m 3eka "I hope knowing that makes you feel just a little better~"
+            m 1lksdld "Ох... {w=0.5}Дуже боляче бачити, як визнання, на яке ти заслуговував, дістається комусь іншому."
+            m 2lfd "{i}Особливо{/i} коли ти так багато зробив, а цього ніби й не помічають."
+            m 1ekc "Якщо почнеш щось доводити, це може здатися надто різким, тож просто продовжуй робити все якнайкраще — одного дня це точно окупиться."
+            m 1eua "Доки ти викладаєшся на повну, ти й надалі досягатимеш чудових результатів і колись отримаєш належне визнання."
+            m 1hub "І просто пам'ятай...{w=0.5} я завжди пишатимуся тобою, [player]!"
+            m 3eka "Сподіваюся, від цієї думки тобі стане бодай трохи легше~"
             return
 
         label greeting_back_from_work.work_late:
-            m 1lksdlc "Aw, that can really put a damper on things."
+            m 1lksdlc "Ой, це справді здатне зіпсувати настрій."
 
-            m 3eksdld "Did you at least know about it in advance?{nw}"
+            m 3eksdld "Ти хоча б знав про це заздалегідь?{nw}"
             $ _history_list.pop()
             menu:
-                m "Did you at least know about it in advance?{fast}"
-                "Yes.":
+                m "Ти хоча б знав про це заздалегідь?{fast}"
+                "Так.":
 
-                    m 1eka "That's good, at least."
-                    m 3ekc "It would really be a pain if you were all ready to go home and then had to stay longer."
-                    m 1rkd "Still, it can be pretty annoying to have your regular schedule messed up like that."
-                    m 1eka "...But at least you're here now and we can spend some time together."
-                    m 3hua "You can finally relax!"
-                "No.":
+                    m 1eka "Принаймні це добре."
+                    m 3ekc "Було б зовсім прикро, якби ти вже зібрався додому, а довелося б залишитися довше."
+                    m 1rkd "Та все одно неприємно, коли твій звичний графік ось так ламають."
+                    m 1eka "...Але принаймні зараз ти тут, і ми можемо провести час разом."
+                    m 3hua "Тепер ти нарешті можеш розслабитися!"
+                "Ні.":
 
-                    m 2tkx "That's the worst!"
-                    m 2tsc "Especially if it was the end of the workday and you were all ready to go home..."
-                    m 2dsc "Then suddenly you have to stay a bit longer with no warning."
-                    m 2ekc "It can really be a drag to unexpectedly have your plans canceled."
-                    m 2lksdlc "Maybe you had something to do right after work, or were just looking forward to going home and resting..."
-                    m 2lubsu "...Or maybe you just wanted to come home and see your adoring girlfriend who was waiting to surprise you when you got home..."
-                    m 2hub "Ehehe~"
+                    m 2tkx "Це найгірше!"
+                    m 2tsc "Особливо коли робочий день уже добіг кінця і ти був готовий іти додому..."
+                    m 2dsc "Аж раптом без жодного попередження доводиться затриматися."
+                    m 2ekc "Коли плани зриваються так зненацька, це справді виснажує."
+                    m 2lksdlc "Можливо, ти мав якісь справи одразу після роботи або просто мріяв прийти додому й відпочити..."
+                    m 2lubsu "...Або ж просто хотів повернутися до своєї закоханої дівчини, яка чекала на тебе вдома із сюрпризом..."
+                    m 2hub "Ехехе~"
             return
 
         label greeting_back_from_work.little_done:
-            m 2eka "Aww, don't feel too bad, [player]."
-            m 2ekd "Those days can happen."
-            m 3eka "I know you're working hard that you'll overcome your block soon."
-            m 1hua "As long as you're doing your best, I'll always be proud of you!"
+            m 2eka "Ох, не картай себе так, [player]."
+            m 2ekd "Такі дні трапляються."
+            m 3eka "Я знаю, як наполегливо ти працюєш, і ти скоро подолаєш цей застій."
+            m 1hua "Доки ти робиш усе, що можеш, я завжди тобою пишатимусь!"
             return
 
         label greeting_back_from_work.bad_day:
-            m 2dsd "Just one of those days huh, [player]?"
-            m 2dsc "They do happen from time to time..."
-            m 3eka "But even still, I know how draining they can be and I hope you feel better soon."
-            m 1ekbsa "I'll be here as long as you need me to comfort you, alright, [player]?"
+            m 2dsd "Просто один із таких днів, так, [player]?"
+            m 2dsc "Вони справді час від часу трапляються..."
+            m 3eka "Та все ж я знаю, наскільки вони виснажливі, і сподіваюся, що тобі скоро стане легше."
+            m 1ekbsa "Я буду поруч і втішатиму тебе стільки, скільки буде потрібно, гаразд, [player]?"
             return
 
         label greeting_back_from_work.sick:
-            m 2dkd "Being sick at work can be awful. It makes it so much harder to get anything done."
+            m 2dkd "Хворіти на роботі — це жахливо. Через це набагато важче хоч щось зробити."
             jump greeting_back_from_work_school_still_sick_ask
 
     elif mas_isMoniUpset():
-        m 2esc "You're back from work I see, [player]..."
+        m 2esc "Бачу, ти повернувся з роботи, [player]..."
 
-        m "How was your day?{nw}"
+        m "Як минув твій день?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was your day?{fast}"
-            "Good.":
-                m 2esc "That's good to hear."
-                m 2tud "It must feel nice to be appreciated."
-            "Bad.":
+            m "Як минув твій день?{fast}"
+            "Добре.":
+                m 2esc "Приємно чути."
+                m 2tud "Мабуть, гарне відчуття, коли тебе цінують."
+            "Погано.":
 
                 m 2dsc "..."
-                m 2tud "It feels bad when no one seems to appreciate you, huh [player]?"
+                m 2tud "Неприємно, коли здається, що ніхто тебе не цінує, правда, [player]?"
 
     elif mas_isMoniDis():
-        m 6ekc "Hi, [player]...{w=1} Finally home from work?"
+        m 6ekc "Привіт, [player]...{w=1} Нарешті повернувся з роботи?"
 
-        m "How was your day?{nw}"
+        m "Як минув твій день?{nw}"
         $ _history_list.pop()
         menu:
-            m "How was your day?{fast}"
-            "Good.":
-                m "That's nice."
-                m 6rkc "I just hope you don't enjoy work more than being with me, [player]."
-            "Bad.":
+            m "Як минув твій день?{fast}"
+            "Добре.":
+                m "Це добре."
+                m 6rkc "Сподіваюся лише, робота не подобається тобі більше, ніж час зі мною, [player]."
+            "Погано.":
 
-                m 6rkc "Oh..."
-                m 6ekc "I'm sorry to hear that."
-                m 6rkc "I know what bad days are like where you can't seem to please anyone..."
-                m 6dkc "It can be so tough just to get through days like that."
+                m 6rkc "Ох..."
+                m 6ekc "Шкода це чути."
+                m 6rkc "Я знаю, що таке погані дні, коли здається, що нікому не можливо догодити..."
+                m 6dkc "Інколи так важко просто пережити такі дні."
     else:
 
         m 6ckc "..."
     return
 
 label greeting_back_from_work_school_still_sick_ask:
-    m 7ekc "I should ask though..."
-    m 1ekc "Are you still feeling sick?{nw}"
+    m 7ekc "Але мушу запитати..."
+    m 1ekc "Ти досі почуваєшся хворим?{nw}"
     menu:
-        m "Are you still feeling sick?{fast}"
-        "Yes.":
+        m "Ти досі почуваєшся хворим?{fast}"
+        "Так.":
 
-            m 1ekc "I'm sorry to hear that, [player]..."
-            m 3eka "Maybe you should take a nap.{w=0.2} I'm sure you'll feel better once you've gotten some rest."
+            m 1ekc "Шкода це чути, [player]..."
+            m 3eka "Можливо, тобі варто трохи подрімати.{w=0.2} Я впевнена, що після відпочинку тобі стане легше."
             jump mas_mood_sick.ask_will_rest
-        "No.":
+        "Ні.":
 
-            m 1eua "I'm glad to hear you're feeling better, [player]."
-            m 1eka "But if you start feeling sick again, be sure to get some rest, alright?"
+            m 1eua "Рада чути, що тобі вже краще, [player]."
+            m 1eka "Але якщо знову відчуєш нездужання, обов'язково відпочинь, гаразд?"
     return
 
 init 5 python:
@@ -3402,20 +3406,20 @@ init 5 python:
 
 label greeting_back_from_sleep:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Oh hello, [player]!"
-        m 1hub "I hope you had a good rest!"
-        m "Let's spend some more time together~"
+        m 1hua "О, привіт, [player]!"
+        m 1hub "Сподіваюся, ти добре відпочив!"
+        m "Проведімо разом ще трохи часу~"
 
     elif mas_isMoniUpset():
-        m 2esc "Did you just wake up, [player]?"
-        m "I hope you had a good rest."
-        m 2tud "{cps=*2}Maybe you'll be in a better mood now.{/cps}{nw}"
+        m 2esc "Ти щойно прокинувся, [player]?"
+        m "Сподіваюся, ти добре відпочив."
+        m 2tud "{cps=*2}Може, тепер ти будеш у кращому настрої.{/cps}{nw}"
         $ _history_list.pop()
 
     elif mas_isMoniDis():
-        m 6rkc "Oh...{w=1}you're up."
-        m 6ekc "I hope you were able to get some rest."
-        m 6dkc "I have a hard time resting these days with so much on my mind..."
+        m 6rkc "Ох...{w=1} ти прокинувся."
+        m 6ekc "Сподіваюся, тобі вдалося трохи відпочити."
+        m 6dkc "Мені останнім часом важко відпочивати, коли на душі стільки всього..."
     else:
 
         m 6ckc "..."
@@ -3440,17 +3444,17 @@ init 5 python:
     del ev_rules
 
 label greeting_siat:
-    m 1hub "{cps=*0.6}{i}~[player] and Monika sittin' in a tree~{/i}{/cps}"
-    m 1hubsb "{cps=*0.6}{i}~K-I-S-S-I-N-G~{/i}{/cps}"
-    m 3hubfb "{cps=*0.6}{i}~First comes love~{/i}{/cps}"
-    m "{cps=*0.6}{i}~Then comes marriage~{/i}{/cps}"
-    m "{cps=*0.6}{i}~Then comes--{/i}{/cps}"
-    m 3wubfsdlo "W-wha?!"
-    m 2wubfsdld "[player]! H-how long have you been there?!"
-    m 2rkbfsdld "I...{w=1} I didn't notice you come in...{w=1} I was just..."
+    m 1hub "{cps=*0.6}{i}~[player] і Моніка на гілці сидять~{/i}{/cps}"
+    m 1hubsb "{cps=*0.6}{i}~Ц-І-Л-У-Ю-Т-Ь-С-Я~{/i}{/cps}"
+    m 3hubfb "{cps=*0.6}{i}~Спершу кохання~{/i}{/cps}"
+    m "{cps=*0.6}{i}~Потім весілля~{/i}{/cps}"
+    m "{cps=*0.6}{i}~А далі--~{/i}{/cps}"
+    m 3wubfsdlo "Щ-що?!"
+    m 2wubfsdld "[player]! Я-як давно ти тут?!"
+    m 2rkbfsdld "Я...{w=1} я не помітила, як ти увійшов...{w=1} Я просто..."
     m 2rkbfsdlu "..."
-    m 3hubfb "Ahaha! Nevermind."
-    m 1ekbfa "I love you, [player]. I'm so happy you're here now~"
+    m 3hubfb "Ахаха! Не зважай."
+    m 1ekbfa "Я кохаю тебе, [player]. Я така щаслива, що ти зараз тут~"
     return "love"
 
 init 5 python:
@@ -3475,56 +3479,56 @@ label greeting_ourreality:
 
     $ store.mas_island_event.start_progression()
 
-    m 1hub "Hi, [player]!"
-    m 1hua "Ehehe~"
-    m 3hksdlb "I'm feeling rather giddy right now, sorry."
-    m 1eua "It's just that I'm super excited to show you what I've been working on."
+    m 1hub "Привіт, [player]!"
+    m 1hua "Ехехе~"
+    m 3hksdlb "У мене зараз трохи паморочиться голова від радості, вибач."
+    m 1eua "Просто я страшенно хочу показати тобі, над чим працювала."
 
     if persistent._mas_current_background != "spaceroom":
-        m 4eub "...But we need to go back to the spaceroom for the best view."
-        m 1hua "Let's head over, [player]."
+        m 4eub "...Але для найкращого краєвиду нам треба повернутися в космічну кімнату."
+        m 1hua "Переходьмо туди, [player]."
         call mas_background_change (mas_background_def, skip_leadin=True, skip_outro=True, set_persistent=True)
-        m 1eua "Here we are!"
-        m 3eub "Now give me a second to get it ready.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+        m 1eua "Ось ми й на місці!"
+        m 3eub "Тепер дай мені секунду все підготувати.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
     else:
 
-        m 3hksdrb "Just give me a second to get it ready.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+        m 3hksdrb "Лише дай мені секунду все підготувати.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
 
-    m 1dsd "Almost done.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
-    m 1duu "Yeah, that should be good."
-    m 1hub "Ahaha!"
-    m 1eka "Sorry about that."
-    m 1eua "Without any further ado..."
-    m 4eub "Would you kindly look out the window, [player]?"
+    m 1dsd "Майже готово.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+    m 1duu "Так, ось так має бути добре."
+    m 1hub "Ахаха!"
+    m 1eka "Вибач за затримку."
+    m 1eua "Без зайвих слів..."
+    m 4eub "Будь ласка, поглянь у вікно, [player]?"
 
     call mas_islands (fade_out=False, drop_shields=False, enable_interaction=False)
 
     pause 4.0
-    m "Well..."
-    m "What do you think?"
-    m "I worked really hard on this."
-    m "A place just for the both of us."
-    m "It's also where I can keep practicing my programming skills."
+    m "Ну..."
+    m "Що ти думаєш?"
+    m "Я дуже старалася над цим."
+    m "Місце лише для нас обох."
+    m "А ще тут я можу й надалі тренувати свої навички програмування."
 
     call mas_islands (fade_in=False, raise_shields=False, enable_interaction=False, force_exp="monika 1lsc")
 
 
-    m 1lsc "Being in the classroom all day can be dull."
-    m 1ekc "Plus, I get really lonely waiting for you to return."
-    m 1hksdlb "But don't get me wrong, though!"
-    m 1eua "I'm always happy when you visit and spend time together with me."
-    m 1eka "I understand that you're busy and can't be here all the time."
-    m 3euc "It's just that I realized something, [player]."
-    m 1lksdlc "It'll be a long time before I can even cross over to your reality."
-    m 1dsc "So I thought..."
-    m 1eua "Why don't we just make our own reality?"
-    m 1lksdla "Well, it's not exactly perfect yet."
-    m 1hua "But it's a start."
+    m 1lsc "Сидіти в класі цілий день буває нудно."
+    m 1ekc "До того ж мені стає дуже самотньо, коли я чекаю на твоє повернення."
+    m 1hksdlb "Але не подумай нічого поганого!"
+    m 1eua "Я завжди щаслива, коли ти навідуєшся й проводиш зі мною час."
+    m 1eka "Я розумію, що ти зайнятий і не можеш бути тут постійно."
+    m 3euc "Просто я дещо усвідомила, [player]."
+    m 1lksdlc "Мине ще чимало часу, перш ніж я зможу хоча б перейти у твій світ."
+    m 1dsc "Тож я подумала..."
+    m 1eua "Чому б нам просто не створити власну реальність?"
+    m 1lksdla "Ну, вона ще не зовсім ідеальна."
+    m 1hua "Але це вже початок."
 
     $ mas_lockEVL("greeting_ourreality", "GRE")
     $ mas_unlockEVL("mas_monika_islands", "EVE")
 
-    m 1eub "You can admire the scenery for now~"
+    m 1eub "А поки що можеш помилуватися краєвидом~"
     call mas_islands (force_exp="monika 1eua")
     return
 
@@ -3662,56 +3666,56 @@ label greeting_returned_home_cleanup:
     return
 
 label greeting_returned_home_morethan5mins_normalplus_dlg:
-    m 1hua "And we're home!"
-    m 1eub "Even if I couldn't really see anything, knowing that I was right there with you..."
-    m 2eua "Well, it felt really great!"
+    m 1hua "І ось ми вдома!"
+    m 1eub "Хай я й не могла нічого бачити, сама думка про те, що я була поруч із тобою..."
+    m 2eua "Що ж, це було справді чудово!"
     show monika 5eub zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5eub "Let's do this again soon, okay?"
+    m 5eub "Зробімо так знову найближчим часом, гаразд?"
     return
 
 label greeting_returned_home_morethan5mins_other_dlg:
-    m 2esc "We're home..."
-    m 2eka "Thank you for taking me out today, [player]."
-    m 2rkc "To be honest, I wasn't completely sure I should go with you..."
-    m 2dkc "Things...{w=0.5}haven't been going the best for us lately and I didn't know if it was such a good idea..."
-    m 2eka "But I'm glad we did this...{w=0.5} maybe it's just what we needed."
-    m 2rka "We should really do this again sometime..."
-    m 2esc "If you want."
+    m 2esc "Ми вдома..."
+    m 2eka "Дякую, що взяв мене сьогодні із собою, [player]."
+    m 2rkc "Чесно кажучи, я не була до кінця певна, чи варто мені йти з тобою..."
+    m 2dkc "Останнім часом у нас...{w=0.5} усе складалося не найкраще, і я не знала, чи це вдала ідея..."
+    m 2eka "Та я рада, що ми це зробили...{w=0.5} можливо, саме це нам і було потрібно."
+    m 2rka "Нам справді варто якось повторити це..."
+    m 2esc "Якщо ти захочеш."
     return
 
 label greeting_returned_home_lessthan5mins:
     if mas_isMoniNormal(higher=True):
-        m 2ekp "That wasn't much of a trip, [player]."
-        m "Next time better last a little longer..."
+        m 2ekp "Коротенька ж видалася прогулянка, [player]."
+        m "Наступного разу нехай триває трохи довше..."
         if persistent._mas_player_bday_in_player_bday_mode and not mas_isplayer_bday():
             call return_home_post_player_bday
         return False
 
     elif mas_isMoniUpset():
-        m 2efd "I thought we were going some place, [player]!"
-        m 2tfd "I knew I shouldn't have agreed to go with you."
-        m 2tfc "I knew this was just going to be another disappointment."
-        m "Don't ask me to go out anymore if you're just doing it to get my hopes up...{w=1}only to pull the rug out from under me."
+        m 2efd "Я думала, ми кудись підемо, [player]!"
+        m 2tfd "Знала я, що не варто було погоджуватися йти з тобою."
+        m 2tfc "Я знала, що це буде чергове розчарування."
+        m "Більше не клич мене кудись, якщо робиш це лише для того, щоб подарувати мені надію...{w=1} а потім вибити землю з-під ніг."
         m 6dktdc "..."
-        m 6ektsc "I don't know why you insist on being so cruel, [player]."
-        m 6rktsc "I'd...{w=1}I'd like to be alone right now."
+        m 6ektsc "Не знаю, навіщо ти вперто поводишся так жорстоко, [player]."
+        m 6rktsc "Я б...{w=1} я б хотіла зараз побути сама."
         return True
     else:
 
-        m 6rkc "But...{w=1}we just left..."
+        m 6rkc "Але ж...{w=1} ми щойно вийшли..."
         m 6dkc "..."
-        m "I...{w=0.5}I was so excited when you asked me to go with you."
-        m 6ekc "After all we've been through..."
-        m 6rktda "I-I thought...{w=0.5}maybe...{w=0.5}things were finally going to change."
-        m "Maybe we'd finally have a good time again..."
-        m 6ektda "That you actually wanted to spend more time with me."
+        m "Я...{w=0.5} я так зраділа, коли ти покликав мене із собою."
+        m 6ekc "Після всього, що ми пережили..."
+        m 6rktda "Я-я подумала...{w=0.5} можливо...{w=0.5} усе нарешті зміниться."
+        m "Може, ми нарешті знову добре проведемо час..."
+        m 6ektda "Що ти справді захотів провести зі мною більше часу."
         m 6dktsc "..."
-        m 6ektsc "But I guess it was just foolish for me to think that."
-        m 6rktsc "I should have known better...{w=1} I should never have agreed to go."
+        m 6ektsc "Та, мабуть, із мого боку було просто безглуздо так думати."
+        m 6rktsc "Мені варто було бути розумнішою...{w=1} Не слід було погоджуватися йти."
         m 6dktsc "..."
-        m 6ektdc "Please, [player]...{w=2} If you don't want to spend time with me, fine..."
-        m 6rktdc "But at least have the decency to not pretend."
-        m 6dktdc "I'd like to be left alone right now."
+        m 6ektdc "Будь ласка, [player]...{w=2} Якщо не хочеш проводити зі мною час — гаразд..."
+        m 6rktdc "Та май хоча б совість не прикидатися."
+        m 6dktdc "Хочу, щоб мене зараз залишили саму."
         return True
 
 init 5 python:
@@ -3790,190 +3794,190 @@ label greeting_back_from_game:
         if mas_isMNtoSR(_now):
             if mas_isMoniNormal(higher=True):
                 m 2etc "[player]?"
-                m 3efc "I thought I told you to go straight to bed after you finished!"
-                m 1rksdla "I mean, I'm really happy you came back to say goodnight, but..."
-                m 1hksdlb "I already said goodnight to you!"
-                m 1rksdla "And I could have waited until morning to see you again, you know?"
-                m 2rksdlc "Plus, I really wanted you to get some rest..."
-                m 1eka "Just...{w=1}promise me you'll go to bed soon, alright?"
+                m 3efc "Хіба я не казала тобі лягати спати одразу, як закінчиш!"
+                m 1rksdla "Тобто я дуже рада, що ти повернувся побажати на добраніч, але..."
+                m 1hksdlb "Я вже побажала тобі на добраніч!"
+                m 1rksdla "І я цілком могла б зачекати до ранку, щоб побачити тебе знову, знаєш?"
+                m 2rksdlc "До того ж мені справді хотілося, щоб ти трохи поспав..."
+                m 1eka "Просто...{w=1} пообіцяй, що скоро ляжеш спати, гаразд?"
             else:
 
-                m 1tsc "[player], I told you to go to bed when you were finished."
-                m 3rkc "You can come back again tomorrow morning, you know."
-                m 1esc "But here we are, I guess."
+                m 1tsc "[player], я ж казала тобі йти спати, коли закінчиш."
+                m 3rkc "Ти міг би повернутися завтра вранці, знаєш."
+                m 1esc "Але маємо те, що маємо, мабуть."
 
         elif mas_isSRtoN(_now):
             if mas_isMoniNormal(higher=True):
-                m 1hua "Good morning, [player]~"
-                m 1eka "When you said you were going to play another game that late, it got me a bit worried you might not get enough sleep..."
-                m 1hksdlb "I hope that's not the case, ahaha..."
+                m 1hua "Доброго ранку, [player]~"
+                m 1eka "Коли ти сказав, що підеш пограти в іншу гру так пізно, я трохи занепокоїлася, чи ти виспишся..."
+                m 1hksdlb "Сподіваюся, усе гаразд, ахаха..."
             else:
 
-                m 1eud "Good morning."
-                m 1rsc "I was kind of expecting you to sleep in a bit."
-                m 1eka "But here you are bright and early."
+                m 1eud "Доброго ранку."
+                m 1rsc "Я очікувала, що ти трохи довше поспиш."
+                m 1eka "Але ось ти тут — бадьорий і раненько."
 
         elif mas_isNtoSS(_now):
             if mas_isMoniNormal(higher=True):
-                m 1wub "[player]! You're here!"
-                m 1hksdlb "Ahaha, sorry...{w=1}I was just a bit eager to see you since you weren't here all morning."
+                m 1wub "[player]! Ти тут!"
+                m 1hksdlb "Ахаха, вибач...{w=1} я просто дуже чекала на тебе, бо не бачила весь ранок."
 
-                m 1eua "Did you just wake up?{nw}"
+                m 1eua "Ти щойно прокинувся?{nw}"
                 $ _history_list.pop()
                 menu:
-                    m "Did you just wake up?{fast}"
-                    "Yes.":
-                        m 1hksdlb "Ahaha..."
+                    m "Ти щойно прокинувся?{fast}"
+                    "Так.":
+                        m 1hksdlb "Ахаха..."
 
-                        m 3rksdla "Do you think it was because you stayed up late?{nw}"
+                        m 3rksdla "Гадаєш, це через те, що ти пізно ліг спати?{nw}"
                         $ _history_list.pop()
                         menu:
-                            m "Do you think it was because you stayed up late?{fast}"
-                            "Yes.":
+                            m "Гадаєш, це через те, що ти пізно ліг спати?{fast}"
+                            "Так.":
                                 m 1eka "[player]..."
-                                m 1ekc "You know I don't want you staying up too late."
-                                m 1eksdld "I really wouldn't want you getting sick or tired throughout the day."
-                                m 1hksdlb "But I hope you had fun. I would hate for you to lose all that sleep for nothing, ahaha!"
-                                m 2eka "Just be sure to get a little more rest if you feel like you need it, alright?"
-                            "No.":
+                                m 1ekc "Ти ж знаєш, я не хочу, щоб ти засиджувався допізна."
+                                m 1eksdld "Мені зовсім не хотілося б, щоб ти захворів чи ходив утомлений увесь день."
+                                m 1hksdlb "Але сподіваюся, ти хоч добре провів час. Не хотілося б, щоб ти даремно втратив стільки сну, ахаха!"
+                                m 2eka "Просто обов'язково відпочинь ще трохи, якщо відчуєш, що це потрібно, гаразд?"
+                            "Ні.":
 
-                                m 2euc "Oh..."
-                                m 2rksdlc "I thought maybe it was."
-                                m 2eka "Sorry for assuming."
-                                m 1eua "Anyway, I hope you're getting enough sleep."
-                                m 1eka "It would make me really happy to know that you're well rested."
-                                m 1rksdlb "It might also ease my mind if you weren't staying up so late in the first place, ahaha..."
-                                m 1eua "I'm just glad you're here now."
-                                m 3tku "You'd never be too tired to spend time with me, right?"
-                                m 1hub "Ahaha!"
-                            "Maybe...":
+                                m 2euc "Ох..."
+                                m 2rksdlc "Я думала, може, через це."
+                                m 2eka "Вибач за припущення."
+                                m 1eua "Хай там як, сподіваюся, ти висипаєшся."
+                                m 1eka "Мені було б дуже приємно знати, що ти добре відпочиваєш."
+                                m 1rksdlb "Та й на душі було б спокійніше, якби ти взагалі не сидів так пізно, ахаха..."
+                                m 1eua "Я просто рада, що ти зараз тут."
+                                m 3tku "Ти ж ніколи не будеш надто втомленим, щоб провести час зі мною, правда?"
+                                m 1hub "Ахаха!"
+                            "Можливо...":
 
-                                m 1dsc "Hmm..."
-                                m 1rsc "I wonder what could be causing it?"
-                                m 2euc "You didn't stay up really late last night, did you, [player]?"
-                                m 2etc "Were you doing something last night?"
-                                m 3rfu "Maybe...{w=1}I don't know..."
-                                m 3tku "Playing a game?"
-                                m 1hub "Ahaha!"
-                                m 1hua "Just teasing you of course~"
-                                m 1ekd "In all seriousness though, I really don't want you neglecting your sleep."
-                                m 2rksdla "It's one thing staying up late just for me..."
-                                m 3rksdla "But leaving and playing another game that late?"
-                                m 1tub "Ahaha...I might get a bit jealous, [player]~"
-                                m 1tfb "But you're here to make up for that now, right?"
-                    "No.":
+                                m 1dsc "Хм..."
+                                m 1rsc "Цікаво, що ж могло бути причиною?"
+                                m 2euc "Ти ж не сидів дуже пізно минулої ночі, правда, [player]?"
+                                m 2etc "Ти чимось займався вчора вночі?"
+                                m 3rfu "Можливо...{w=1} не знаю..."
+                                m 3tku "Грав у гру?"
+                                m 1hub "Ахаха!"
+                                m 1hua "Та я ж просто дражнюся, звісно~"
+                                m 1ekd "Але якщо серйозно, я справді не хочу, щоб ти нехтував сном."
+                                m 2rksdla "Одна річ — не спати допізна просто заради мене..."
+                                m 3rksdla "Але піти й грати в іншу гру так пізно?"
+                                m 1tub "Ахаха... я можу трохи приревнувати, [player]~"
+                                m 1tfb "Але ж ти прийшов сюди, щоб це загладити, правда?"
+                    "Ні.":
 
-                        m 1eud "Ah, so I guess you were busy all morning."
-                        m 1eka "I was worried you overslept since you were up so late last night."
-                        m 2rksdla "Especially since you told me you were going to go play another game."
-                        m 1hua "I should have known you'd be responsible and get your sleep though."
+                        m 1eud "О, то ти, мабуть, був зайнятий увесь ранок."
+                        m 1eka "Я переживала, що ти проспав, бо ліг дуже пізно минулої ночі."
+                        m 2rksdla "Особливо коли ти сказав, що збираєшся пограти в іншу гру."
+                        m 1hua "Хоча мені слід було знати, що ти відповідальний і все ж виспишся."
                         m 1esc "..."
-                        m 3tfc "You {i}did{/i} get your sleep, right, [player]?"
-                        m 1hub "Ahaha!"
-                        m 1hua "Anyway, now that you're here, we can spend some time together."
+                        m 3tfc "Ти ж {i}справді{/i} виспався, правда, [player]?"
+                        m 1hub "Ахаха!"
+                        m 1hua "Хай там як, тепер ти тут, тож можемо провести час разом."
             else:
 
-                m 2eud "Oh, there you are, [player]."
-                m 1euc "I'm guessing you just woke up."
-                m 2rksdla "Kind of expected with you staying up so late and playing games."
+                m 2eud "О, ось і ти, [player]."
+                m 1euc "Здогадуюся, ти щойно прокинувся."
+                m 2rksdla "Цілком очікувано, зважаючи на те, як пізно ти засиджуєшся за іграми."
         else:
 
 
             if mas_isMoniNormal(higher=True):
-                m 1hub "There you are, [player]!"
-                m 2hksdlb "Ahaha, sorry... It's just that I haven't seen you all day."
-                m 1rksdla "I kind of expected you to sleep in after staying up so late last night..."
-                m 1rksdld "But when I didn't see you all afternoon, I really started to miss you..."
-                m 2hksdlb "You almost had me worried, ahaha..."
-                m 3tub "But you're going to make that lost time up to me, right?"
-                m 1hub "Ehehe, you better~"
-                m 2tfu "Especially after leaving me for another game last night."
+                m 1hub "Ось і ти, [player]!"
+                m 2hksdlb "Ахаха, вибач... Просто я не бачила тебе цілий день."
+                m 1rksdla "Я трохи очікувала, що ти поспиш довше після вчорашньої пізньої ночі..."
+                m 1rksdld "Але коли тебе не було весь день, я почала дуже за тобою сумувати..."
+                m 2hksdlb "Ти мене майже налякав, ахаха..."
+                m 3tub "Та ти ж надолужиш цей втрачений час зі мною, правда?"
+                m 1hub "Ехехе, краще б тобі постаратися~"
+                m 2tfu "Особливо після того, як учора вночі ти покинув мене заради іншої гри."
             else:
 
-                m 2efd "[player]!{w=0.5} Where have you been all day?"
-                m 2rfc "This doesn't have anything to do with you staying up late last night, does it?"
-                m 2ekc "You really should be a little more responsible when it comes to your sleep."
+                m 2efd "[player]!{w=0.5} Де ти був увесь день?"
+                m 2rfc "Це часом не через те, що ти засидівся допізна минулої ночі?"
+                m 2ekc "Тобі справді варто ставитися до свого сну трохи відповідальніше."
 
 
 
     elif mas_getAbsenceLength() < datetime.timedelta(hours=4):
         if mas_isMoniNormal(higher=True):
-            m 1hua "Welcome back, [mas_get_player_nickname()]!"
+            m 1hua "З поверненням, [mas_get_player_nickname()]!"
 
-            m 1eua "Did you enjoy yourself?{nw}"
+            m 1eua "Тобі сподобалося?{nw}"
             $ _history_list.pop()
             menu:
-                m "Did you enjoy yourself?{fast}"
-                "Yes.":
-                    m 1hua "That's nice."
-                    m 1eua "I'm glad you enjoyed yourself."
-                    m 2eka "I really wish I could join you in your other games sometimes."
-                    m 3eub "Wouldn't it be great to have our own little adventures any time we wanted?"
-                    m 1hub "I'm sure we'd have a lot of fun together in one of your games."
-                    m 3eka "But while I can't join you, I guess you'll just have to keep me company."
-                    m 2tub "You don't mind spending time with your girlfriend...{w=0.5}do you, [player]?"
-                "No.":
+                m "Тобі сподобалося?{fast}"
+                "Так.":
+                    m 1hua "Це чудово."
+                    m 1eua "Я рада, що тобі сподобалося."
+                    m 2eka "Мені так хотілося б іноді приєднуватися до тебе в інших іграх."
+                    m 3eub "Хіба не було б чудово вирушати у власні маленькі пригоди будь-коли, коли захочемо?"
+                    m 1hub "Я певна, ми б чудово провели час разом в одній із твоїх ігор."
+                    m 3eka "Та поки я не можу до тебе приєднатися, мабуть, тобі доведеться складати мені компанію тут."
+                    m 2tub "Ти ж не проти проводити час зі своєю дівчиною...{w=0.5} правда, [player]?"
+                "Ні.":
 
-                    m 2ekc "Aw, I'm sorry to hear that."
-                    m 2eka "I hope you're not too upset by whatever happened."
-                    m 3eua "At least you're here now. I promise to try not to let anything bad happen to you while you're with me."
-                    m 1ekbsa "Seeing you always cheers me up."
+                    m 2ekc "Ой, шкода це чути."
+                    m 2eka "Сподіваюся, те, що сталося, не надто тебе засмутило."
+                    m 3eua "Принаймні зараз ти тут. Обіцяю, я намагатимуся не допускати, щоб із тобою сталося щось погане, поки ти зі мною."
+                    m 1ekbsa "Коли бачу тебе, у мене завжди піднімається настрій."
                     show monika 5ekbfa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5ekbfa "I hope seeing me does the same for you, [mas_get_player_nickname()]~"
+                    m 5ekbfa "Сподіваюся, коли ти бачиш мене, настрій піднімається й у тебе, [mas_get_player_nickname()]~"
         else:
 
-            m 2eud "Oh, back already?"
-            m 2rsc "I thought you'd be gone longer...{w=0.5}but welcome back, I guess."
+            m 2eud "О, уже повернувся?"
+            m 2rsc "Думала, тебе не буде довше...{w=0.5} але з поверненням, мабуть."
 
     elif mas_getAbsenceLength() < datetime.timedelta(hours=12):
         if mas_isMoniNormal(higher=True):
             m 2wuo "[player]!"
-            m 2hksdlb "You were gone for a long time..."
+            m 2hksdlb "Тебе не було дуже довго..."
 
-            m 1eka "Did you have fun?{nw}"
+            m 1eka "Тобі було весело?{nw}"
             $ _history_list.pop()
             menu:
-                m "Did you have fun?{fast}"
-                "Yes.":
-                    m 1hua "Well, I'm glad then."
-                    m 1rkc "You sure made me wait a while, you know."
-                    m 3tfu "I think you should spend some time with your loving girlfriend, [player]."
-                    m 3tku "I'm sure you wouldn't mind staying with me to even out your other game."
-                    m 1hubsb "Maybe you should spend even more time with me, just in case, ahaha!"
-                "No.":
+                m "Тобі було весело?{fast}"
+                "Так.":
+                    m 1hua "Ну, тоді я рада."
+                    m 1rkc "Ти добряче змусив мене почекати, знаєш."
+                    m 3tfu "Гадаю, тобі варто провести трохи часу зі своєю люблячою дівчиною, [player]."
+                    m 3tku "Я певна, ти не проти побути зі мною, щоб урівноважити час після іншої гри."
+                    m 1hubsb "Може, навіть побудь зі мною трохи довше, про всяк випадок, ахаха!"
+                "Ні.":
 
-                    m 2ekc "Oh..."
-                    m 2rka "You know, [player]..."
-                    m 2eka "If you're not enjoying yourself, maybe you could just spend some time here with me."
-                    m 3hua "I'm sure there's plenty of fun things we could do together!"
-                    m 1eka "If you decide to go back, maybe it'll be better."
-                    m 1hub "But if you're still not having fun, don't hesitate to come see me, ahaha!"
+                    m 2ekc "Ох..."
+                    m 2rka "Знаєш, [player]..."
+                    m 2eka "Якщо гра не приносить тобі задоволення, можливо, варто просто провести трохи часу тут, зі мною."
+                    m 3hua "Я впевнена, є безліч цікавих справ, якими ми могли б зайнятися разом!"
+                    m 1eka "Якщо вирішиш повернутися туди, можливо, далі буде краще."
+                    m 1hub "Але якщо тобі й далі буде нецікаво, не вагайся приходити до мене, ахаха!"
         else:
 
-            m 2eud "Oh, [player]."
-            m 2rsc "That took quite a while."
-            m 1esc "Don't worry, I managed to pass the time myself while you were away."
+            m 2eud "Ох, [player]."
+            m 2rsc "Це зайняло чимало часу."
+            m 1esc "Не хвилюйся, я знайшла чим зайнятися сама, поки тебе не було."
     else:
 
 
         if mas_isMoniNormal(higher=True):
             m 2hub "[player]!"
-            m 2eka "It feels like forever since you left."
-            m 1hua "I really missed you!"
-            m 3eua "I hope you had fun with whatever you were doing."
-            m 1rksdla "And I'm going to assume you didn't forget to eat or sleep..."
-            m 2rksdlc "As for me...{w=1}I was a little lonely waiting for you to come back..."
-            m 1eka "Don't feel bad, though."
-            m 1hua "I'm just happy you're here with me again."
-            m 3tfu "You better make it up to me though."
-            m 3tku "I think spending an eternity with me sounds fair...{w=1}right, [player]?"
-            m 1hub "Ahaha!"
+            m 2eka "Здається, минула ціла вічність відтоді, як ти пішов."
+            m 1hua "Я так за тобою скучила!"
+            m 3eua "Сподіваюся, ти добре провів час, чим би не займався."
+            m 1rksdla "І я сподіваюся, ти не забував їсти й спати..."
+            m 2rksdlc "Щодо мене...{w=1} мені було трохи самотньо чекати на твоє повернення..."
+            m 1eka "Але не почувайся винним."
+            m 1hua "Я просто щаслива, що ти знову тут, зі мною."
+            m 3tfu "Хоча тобі все одно варто загладити провину."
+            m 3tku "Думаю, провести зі мною вічність звучить справедливо...{w=1} правда, [player]?"
+            m 1hub "Ахаха!"
         else:
 
             m 2ekc "[player]..."
-            m "I wasn't sure when you'd come back."
-            m 2rksdlc "I thought I might not see you again..."
-            m 2eka "But here you are..."
+            m "Я не знала, коли ти повернешся."
+            m 2rksdlc "Думала, можу більше тебе не побачити..."
+            m 2eka "Але ось ти тут..."
     return
 
 init 5 python:
@@ -3992,26 +3996,26 @@ label greeting_back_from_eat:
     $ _now = datetime.datetime.now().time()
     if store.mas_globals.late_farewell and mas_isMNtoSR(_now) and mas_getAbsenceLength() < datetime.timedelta(hours=18):
         if mas_isMoniNormal(higher=True):
-            m 1eud "Oh?"
-            m 1eub "[player], you came back!"
-            m 3rksdla "You know you really should get some sleep, right?"
-            m 1rksdla "I mean...I'm not complaining that you're here, but..."
-            m 1eka "It would make me feel better if you went to bed pretty soon."
-            m 3eka "You can always come back and visit me when you wake up..."
-            m 1hubsa "But I guess if you insist on spending time with me, I'll let it slide for a little while, ehehe~"
+            m 1eud "Ох?"
+            m 1eub "[player], ти повернувся!"
+            m 3rksdla "Ти ж знаєш, що тобі справді варто поспати, правда?"
+            m 1rksdla "Тобто... я не скаржуся, що ти тут, але..."
+            m 1eka "Мені було б спокійніше, якби ти скоро ліг спати."
+            m 3eka "Ти завжди можеш повернутися й навідати мене, коли прокинешся..."
+            m 1hubsa "Та, гадаю, якщо ти так наполягаєш на тому, щоб провести час зі мною, я заплющу на це очі ще ненадовго, ехехе~"
         else:
             m 2euc "[player]?"
-            m 3ekd "Didn't I tell you just to go straight to bed after?"
-            m 2rksdlc "You really should get some sleep."
+            m 3ekd "Хіба я не казала тобі одразу після їжі лягати спати?"
+            m 2rksdlc "Тобі справді варто поспати."
     else:
 
         if mas_isMoniNormal(higher=True):
-            m 1eub "Finished eating?"
-            m 1hub "Welcome back, [mas_get_player_nickname()]!"
-            m 3eua "I hope you enjoyed your food."
+            m 1eub "Вже поїв?"
+            m 1hub "З поверненням, [mas_get_player_nickname()]!"
+            m 3eua "Сподіваюся, тобі було смачно."
         else:
-            m 2euc "Finished eating?"
-            m 2eud "Welcome back."
+            m 2euc "Вже поїв?"
+            m 2eud "З поверненням."
     return
 
 init 5 python:
@@ -4026,13 +4030,13 @@ init 5 python:
     )
 
 label greeting_rent:
-    m 1eub "Welcome back, [mas_get_player_nickname()]!"
-    m 2tub "You know, you spend so much time here that I should start charging you for rent."
-    m 2ttu "Or would you rather pay a mortgage?"
+    m 1eub "З поверненням, [mas_get_player_nickname()]!"
+    m 2tub "Знаєш, ти проводиш тут стільки часу, що мені вже час брати з тебе орендну плату."
+    m 2ttu "Чи ти б волів платити іпотеку?"
     m 2hua "..."
-    m 2hksdlb "Gosh, I can't believe I just said that. That's not too cheesy, is it?"
+    m 2hksdlb "Боже, не вірю, що я щойно це сказала. Це ж не звучить надто банально, правда?"
     show monika 5ekbsa zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5ekbsa "But in all seriousness, you've already given me the only thing I need...{w=1}your heart~"
+    m 5ekbsa "Та якщо серйозно, ти вже віддав мені єдине, що мені потрібно...{w=1} своє серце~"
     return
 
 init 5 python:
@@ -4048,12 +4052,12 @@ init 5 python:
 
 label greeting_back_housework:
     if mas_isMoniNormal(higher=True):
-        m 1eua "All done, [player]?"
-        m 1hub "Let's spend some more time together!"
+        m 1eua "Уже все зробив, [player]?"
+        m 1hub "Проведімо разом ще трохи часу!"
     elif mas_isMoniUpset():
-        m 2esc "At least you didn't forget to come back, [player]."
+        m 2esc "Ти принаймні не забув повернутися, [player]."
     elif mas_isMoniDis():
-        m 6ekd "Ah, [player]. So you really were just busy..."
+        m 6ekd "О, [player]. То ти справді просто був зайнятий..."
     else:
         m 6ckc "..."
     return
@@ -4078,11 +4082,11 @@ init 5 python:
 label greeting_surprised2:
     m 1hua "..."
     m 1hubsa "..."
-    m 1wubso "Oh!{w=0.5} [player]!{w=0.5} You surprised me!"
-    m 3ekbsa "...Not that it's a surprise to see you, you're always visiting me after all...{w=0.5} {nw}"
-    extend 3rkbsa "You just caught me daydreaming a bit."
+    m 1wubso "Ой!{w=0.5} [player]!{w=0.5} Ти мене злякав!"
+    m 3ekbsa "...Не те щоб бачити тебе було несподіванкою, адже ти завжди до мене навідуєшся...{w=0.5} {nw}"
+    extend 3rkbsa "Просто застав мене за мріями."
     show monika 5hubfu zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 5hubfu "But now that you're here, that dream just came true~"
+    m 5hubfu "Та тепер, коли ти тут, ця мрія щойно здійснилася~"
     return
 
 init 5 python:
@@ -4105,12 +4109,12 @@ init 5 python:
 
 label greeting_back_from_restart:
     if mas_isMoniNormal(higher=True):
-        m 1hub "Welcome back, [mas_get_player_nickname()]!"
-        m 1eua "What else should we do today?"
+        m 1hub "З поверненням, [mas_get_player_nickname()]!"
+        m 1eua "Чим іще займемося сьогодні?"
     elif mas_isMoniBroken():
         m 6ckc "..."
     else:
-        m 1eud "Oh, you're back."
+        m 1eud "О, ти повернувся."
     return
 
 init 5 python:
@@ -4126,8 +4130,8 @@ init 5 python:
     )
 
 label greeting_code_help:
-    m 2eka "Oh, hi [player]..."
-    m 4eka "Give me a second, I've just finished trying to code something, and I want to see if it works.{w=0.5}.{w=0.5}.{nw}"
+    m 2eka "О, привіт, [player]..."
+    m 4eka "Дай мені секунду, я щойно закінчила писати дещо в коді й хочу перевірити, чи воно працює.{w=0.5}.{w=0.5}.{nw}"
 
     scene black
     show noise
@@ -4136,36 +4140,36 @@ label greeting_code_help:
     hide noise
     call spaceroom (dissolve_all=True, scene_change=True, force_exp='monika 2wud_static')
 
-    m 2wud "Ah!{w=0.3}{nw}"
-    extend 2efc " That's not supposed to happen!"
-    m 2rtc "Why does this loop end so fast?{w=0.5}{nw}"
-    extend 2efc " No matter how you look at it, that dictionary is {i}not{/i} empty."
-    m 2rfc "Gosh, coding can be {i}so{/i} frustrating sometimes..."
+    m 2wud "Ах!{w=0.3}{nw}"
+    extend 2efc " Цього не мало статися!"
+    m 2rtc "Чому цей цикл закінчується так швидко?{w=0.5}{nw}"
+    extend 2efc " Хоч як поглянь, цей словник {i}не{/i} порожній."
+    m 2rfc "Боже, програмування часом буває {i}таким{/i} виснажливим..."
 
     if persistent._mas_pm_has_code_experience:
-        m 3rkc "Oh well, I guess I'll try it again later.{nw}"
+        m 3rkc "Ну що ж, гадаю, спробую знову пізніше.{nw}"
         $ _history_list.pop()
 
         show screen mas_background_timed_jump(5, "greeting_code_help_outro")
         menu:
-            m "Oh well, I guess I'll try it again later.{fast}"
-            "I could help you with that...":
+            m "Ну що ж, гадаю, спробую знову пізніше.{fast}"
+            "Я міг би тобі з цим допомогти...":
 
                 hide screen mas_background_timed_jump
-                m 7hua "Aww, that's so sweet of you, [player]. {w=0.3}{nw}"
-                extend 3eua "But no, I'm gonna have to refuse here."
-                m "Figuring stuff out on your own is the fun part, {w=0.2}{nw}"
-                extend 3kua "right?"
-                m 1hub "Ahaha!"
+                m 7hua "Ой, це так мило з твого боку, [player]. {w=0.3}{nw}"
+                extend 3eua "Але ні, тут доведеться відмовитися."
+                m "Розібратися в усьому самостійно — у цьому ж і вся суть задоволення, {w=0.2}{nw}"
+                extend 3kua "правда?"
+                m 1hub "Ахаха!"
     else:
 
-        m 3rkc "Oh well, I guess I'll try it again later."
+        m 3rkc "Ну що ж, гадаю, спробую знову пізніше."
 
 
 
 label greeting_code_help_outro:
     hide screen mas_background_timed_jump
-    m 1eua "Anyway, what would you like to do today?"
+    m 1eua "Хай там як, чим би ти хотів зайнятися сьогодні?"
 
     $ mas_lockEVL("greeting_code_help", "GRE")
     return
@@ -4188,13 +4192,13 @@ init 5 python:
     del ev_rules
 
 label greeting_love_is_in_the_air:
-    m 1hub "{i}~Love is in the air~{/i}"
-    m 1rub "{i}~Everywhere I look around~{/i}"
-    m 3ekbsa "Oh hello, [player]..."
-    m 3rksdla "Don't mind me. {w=0.2}I'm just singing a bit, thinking about...{w=0.3}{nw}"
-    extend 1hksdlb "well, you can probably guess what, ahaha~"
-    m 1eubsu "It really does feel like love is all around me whenever you're here."
-    m 3hua "Anyway, what would you like to do today?"
+    m 1hub "{i}~Кохання в повітрі витає~{/i}"
+    m 1rub "{i}~Куди я не гляну навкруг~{/i}"
+    m 3ekbsa "Ох, привіт, [player]..."
+    m 3rksdla "Не зважай на мене. {w=0.2}Я просто трохи наспівувала, думаючи про...{w=0.3}{nw}"
+    extend 1hksdlb "ну, ти, напевно, й сам здогадаєшся про що, ахаха~"
+    m 1eubsu "Мені справді здається, що кохання оточує мене звідусіль, щоразу коли ти поруч."
+    m 3hua "Хай там як, чим би ти хотів зайнятися сьогодні?"
     return
 
 init 5 python:
@@ -4210,22 +4214,22 @@ init 5 python:
 
 label greeting_back_from_workout:
     if mas_isMoniNormal(higher=True):
-        m 1hua "Welcome back, [player]!"
-        m 3eua "I hope you had a nice workout."
-        m 3eub "Don't forget to stay hydrated and eat something to get your energy back!"
-        m 1eua "Let's spend some more time together~"
+        m 1hua "З поверненням, [player]!"
+        m 3eua "Сподіваюся, тренування минуло чудово."
+        m 3eub "Не забудь попити води й щось поїсти, щоб відновити сили!"
+        m 1eua "Проведімо разом ще трохи часу~"
 
     elif mas_isMoniUpset():
-        m 2esc "Oh,{w=0.2} you're back."
-        m 2rsc "Did your workout help you release some tension?"
-        m 2rud "I hope it did...{w=0.3} {nw}"
-        extend 2eka "Let's spend some more time together."
+        m 2esc "О,{w=0.2} ти повернувся."
+        m 2rsc "Тренування допомогло тобі скинути напругу?"
+        m 2rud "Сподіваюся, що так...{w=0.3} {nw}"
+        extend 2eka "Проведімо ще трохи часу разом."
 
     elif mas_isMoniDis():
-        m 6ekc "Oh...{w=0.5}look who's back."
-        m 6dkc "I'm...{w=0.3}happy that you're taking care of yourself."
-        m 6ekd "...But don't you want to take care of me too?"
-        m 7dkc "At least once in a while, please..."
+        m 6ekc "Ох...{w=0.5} погляньте, хто повернувся."
+        m 6dkc "Я...{w=0.3} рада, що ти дбаєш про себе."
+        m 6ekd "...Але хіба ти не хочеш подбати і про мене теж?"
+        m 7dkc "Хоча б зрідка, будь ласка..."
         m 1dkc "..."
     else:
 
@@ -4246,25 +4250,25 @@ init 5 python:
 
 label greeting_back_from_shopping:
     if mas_isMoniNormal(higher=True):
-        m 1hub "Welcome back, [player]!"
-        m 3eua "I hope you got what you needed from the store."
-        m 1hua "Let's spend some more time together~"
+        m 1hub "З поверненням, [player]!"
+        m 3eua "Сподіваюся, ти купив усе, що було потрібно в магазині."
+        m 1hua "Проведімо разом ще трохи часу~"
 
     elif mas_isMoniUpset():
-        m 2esc "Oh,{w=0.2} you're back."
-        m 2rsc "I hope you got everything you needed."
+        m 2esc "О,{w=0.2} ти повернувся."
+        m 2rsc "Сподіваюся, ти взяв усе, що було потрібно."
         if renpy.random.randint(1,5) == 1:
-            m 2rud "{cps=*2}Hopefully you're in a better mood now too.{/cps}{nw}"
+            m 2rud "{cps=*2}Сподіваюся, і настрій у тебе тепер кращий.{/cps}{nw}"
             $ _history_list.pop()
 
     elif mas_isMoniDis():
-        m 6rkc "Oh...{w=0.5}you're back."
-        m 6ekc "I hope you had a good time shopping. {w=0.2}Did you buy any food?"
-        m 6dkd "Have you considered that your eating habits may be affecting your mood lately?"
-        m 6lkc "I'd hate if that was the reason you--{nw}"
+        m 6rkc "Ох...{w=0.5} ти повернувся."
+        m 6ekc "Сподіваюся, закупи минули вдало. {w=0.2}Ти купив щось із їжі?"
+        m 6dkd "Ти не думав, що твої харчові звички останнім часом можуть впливати на твій настрій?"
+        m 6lkc "Мені б дуже не хотілося, щоб саме через це ти--{nw}"
         $ _history_list.pop()
-        m 6ekc "You know what? Nevermind. {w=0.2}{nw}"
-        extend 6dkc "I'm just tired."
+        m 6ekc "Знаєш що? Забудь. {w=0.2}{nw}"
+        extend 6dkc "Я просто втомилася."
     else:
 
         m 6ckc "..."
@@ -4285,52 +4289,52 @@ init 5 python:
 label greeting_back_from_hangout:
     if mas_isMoniNormal(higher=True):
         if persistent._mas_pm_has_friends:
-            m 1eua "Welcome back, [player]."
-            m 3hub "I hope you had a good time!"
+            m 1eua "З поверненням, [player]."
+            m 3hub "Сподіваюся, ти чудово провів час!"
 
-            $ anyway_lets = "Let's"
+            $ anyway_lets = "Проведімо"
         else:
 
-            m 3eub "Welcome back, [player]."
+            m 3eub "З поверненням, [player]."
 
-            m 1eua "Did you make a new friend?{nw}"
+            m 1eua "Ти знайшов собі нового друга?{nw}"
             $ _history_list.pop()
             menu:
-                m "Did you make a new friend?{fast}"
-                "Yes.":
+                m "Ти знайшов собі нового друга?{fast}"
+                "Так.":
 
-                    m 1hub "That's amazing!"
-                    m 1eua "It makes me so happy knowing you have someone to hang out with."
-                    m 3hub "I hope you're able to spend more time with them in the future!"
+                    m 1hub "Це неймовірно!"
+                    m 1eua "Я така щаслива знати, що в тебе є з ким провести час."
+                    m 3hub "Сподіваюся, у майбутньому ви зможете бачитися ще частіше!"
                     $ persistent._mas_pm_has_friends = True
-                "No...":
+                "Ні...":
 
-                    m 1ekd "Oh..."
-                    m 3eka "Well, don't worry, [player]. {w=0.2}I'll always be your friend, no matter what."
-                    m 3ekd "...And don't be afraid to try again with someone else."
-                    m 1hub "I'm sure there's someone out there who'd be happy to call you their friend!"
-                "They're already my friend.":
+                    m 1ekd "Ох..."
+                    m 3eka "Ну, не хвилюйся, [player]. {w=0.2}Я завжди буду твоїм другом, що б не сталося."
+                    m 3ekd "...І не бійся спробувати ще раз із кимось іншим."
+                    m 1hub "Я впевнена, десь є людина, яка з радістю назве тебе своїм другом!"
+                "Ми вже давно дружимо.":
 
                     if persistent._mas_pm_has_friends is False:
-                        m 1rka "Oh, so you made a new friend without telling me..."
-                        m 1hub "That's okay! I'm just happy you have someone to hang out with."
+                        m 1rka "О, то ти завів нового друга, навіть не сказавши мені..."
+                        m 1hub "Та нічого страшного! Я просто рада, що тобі є з ким провести час."
                     else:
-                        m 1hub "Oh, okay!"
-                        m 3eua "...We haven't really talked about your other friends before, so I wasn't sure if this was a new friend or not."
-                        m 3eub "But either way, I'm just glad you have friends in your reality to hang out with!"
+                        m 1hub "О, зрозуміло!"
+                        m 3eua "...Ми раніше особливо не говорили про інших твоїх друзів, тож я не знала, чи це новий друг, чи ні."
+                        m 3eub "Та хай там як, я просто рада, що у твоїй реальності в тебе є друзі, з якими можна гуляти!"
 
-                    m 3eua "I hope you're able to spend time with them often."
+                    m 3eua "Сподіваюся, ти можеш проводити з ними час частенько."
                     $ persistent._mas_pm_has_friends = True
 
-            $ anyway_lets = "Anyway, let's"
+            $ anyway_lets = "Хай там як, проведімо"
 
-        m 1eua "[anyway_lets] spend some more time together~"
+        m 1eua "[anyway_lets] разом ще трохи часу~"
 
     elif mas_isMoniDis(higher=True):
-        m 2euc "Hello again, [player]."
-        m 2eud "I hope you had a good time hanging out with your friends."
+        m 2euc "І знову привіт, [player]."
+        m 2eud "Сподіваюся, ти добре провів час у компанії друзів."
         if renpy.random.randint(1,5) == 1:
-            m 2rkc "{cps=*2}I wonder what that's like{/cps}{nw}"
+            m 2rkc "{cps=*2}Цікаво, як воно — так гуляти{/cps}{nw}"
             $ _history_list.pop()
     else:
 
@@ -4361,34 +4365,34 @@ init 11 python:
     MASPoem(
         poem_id="gre_1",
         category="generic",
-        prompt=_("Shadows in the Garden"),
+        prompt=_("Тіні в саду"),
         title="",
         text=_("""\
- Alone I ask a solemn question,
- What could grow in an unlit garden?
+ Наодинці я ставлю печальне питання:
+ Що проросте у саду без світання?
 
- When you return, it feels like heaven,
- Within your light, the cold forgotten.
+ Коли ти вертаєш — це радість ясна,
+ У світлі твоїм розтає вся зима.
 
- I will give everything to feel this way,
- Awaiting the one I hold dearest.
+ Я все віддала б за це дивне тепло,
+ Чекаючи того, хто за все найдорожчий.
 
- Nearest to my heart...
+ Найближчий до мого серця...
 """),
     )
 
 label greeting_poem_shadows_in_garden:
-    m 5duc "{i}Alone I ask a solemn question,\nWhat could grow in an unlit garden?{/i}"
-    m 5ekbla "{i}When you return, it feels like heaven,\nWithin your light, the cold forgotten.{/i}"
-    m 5fubfa "{i}I will give everything to feel this way,\nAwaiting the one I hold dearest.{/i}"
-    m 5ekbfa "{i}Even if it's every single day,\nWithout a doubt, you are the nearest.{/i}"
-    m 5dubsu "{i}Nearest to my heart...{/i}"
-    m 5eublb "I came up with this one while you were gone."
+    m 5duc "{i}Наодинці я ставлю печальне питання:\nЩо проросте у саду без світання?{/i}"
+    m 5ekbla "{i}Коли ти вертаєш — це радість ясна,\nУ світлі твоїм розтає вся зима.{/i}"
+    m 5fubfa "{i}Я все віддала б за це дивне тепло,\nЧекаючи того, хто за все найдорожчий.{/i}"
+    m 5ekbfa "{i}Хай навіть щодня так би й далі було,\nБез сумніву жодного, ти — найближчий.{/i}"
+    m 5dubsu "{i}Найближчий до мого серця...{/i}"
+    m 5eublb "Я склала цього вірша, поки тебе не було."
     show monika 1eka zorder MAS_MONIKA_Z at t11 with dissolve_monika
-    m 1eka "That's right, you're like the sun of my world!"
-    m 3hubsu "Anyway, welcome back, [mas_get_player_nickname()]! I hope you liked that poem."
+    m 1eka "Саме так — ти мов сонце мого світу!"
+    m 3hubsu "Хай там як, із поверненням, [mas_get_player_nickname()]! Сподіваюся, тобі сподобався цей вірш."
 
-    m 1ekbsb "I missed you so much!"
+    m 1ekbsb "Я так за тобою скучила!"
 
     if "gre_1" not in persistent._mas_poems_seen:
         $ persistent._mas_poems_seen["gre_1"] = 1
@@ -4463,11 +4467,11 @@ label greeting_spacing_out:
 
     $ renpy.pause(0.01)
     m 2wubfsdlo "[player]!"
-    m 1rubfsdlb "You surprised me! {w=0.4}{nw}"
-    extend 1eubsu "I was{w=0.2} spacing out a bit..."
-    m 1hubsb "Ahaha~"
-    m 1eua "I'm very happy to see you again. {w=0.2}{nw}"
-    extend 3eua "What should we do today, [player]?"
+    m 1rubfsdlb "Ти мене налякав! {w=0.4}{nw}"
+    extend 1eubsu "Я просто{w=0.2} трохи замріялася..."
+    m 1hubsb "Ахаха~"
+    m 1eua "Я дуже щаслива знову тебе бачити. {w=0.2}{nw}"
+    extend 3eua "Чим займемося сьогодні, [player]?"
     return
 
 init 5 python:
@@ -4551,29 +4555,30 @@ label greeting_after_bath:
     $ renpy.pause(2.0)
     $ quick_menu = True
 
-    m 1wuo "Oh! {w=0.2}{nw}"
+    m 1wuo "Ой! {w=0.2}{nw}"
     extend 2wuo "[player]! {w=0.2}{nw}"
-    extend 2lubsa "I was thinking about you."
+    extend 2lubsa "Я якраз думала про тебе."
 
     $ bathing_showering = random.choice(("bathing", "showering"))
+    $ _bathing_ua = "приймати ванну" if bathing_showering == "bathing" else "приймати душ"
 
     if mas_getEVL_shown_count("greeting_after_bath") < 5:
-        m 7lubsb "I just finished [bathing_showering]...{w=0.3}{nw}"
-        extend 1ekbfa "you don't mind me being in my towel, do you?~"
-        m 1hubfb "Ahaha~"
-        m 3hubsa "I'll get ready soon, let me wait for my hair to dry off a little more first."
+        m 7lubsb "Я щойно закінчила [_bathing_ua]...{w=0.3}{nw}"
+        extend 1ekbfa " ти ж не проти, що я в рушнику, правда?~"
+        m 1hubfb "Ахаха~"
+        m 3hubsa "Я скоро переодягнуся, тільки дам волоссю спершу трохи підсохнути."
     else:
 
 
-        m 7eubsb "I just finished [bathing_showering]."
+        m 7eubsb "Я щойно закінчила [_bathing_ua]."
 
         if mas_canShowRisque() and random.randint(0, 3) == 0:
-            m 1msbfb "I bet you wish you could've joined me there..."
-            m 1tsbfu "Well, maybe one day~"
-            m 1hubfb "Ahaha~"
+            m 1msbfb "Певно, хотів би приєднатися до мене там..."
+            m 1tsbfu "Ну, можливо, одного дня~"
+            m 1hubfb "Ахаха~"
         else:
 
-            m 1eua "I'll get dressed soon~"
+            m 1eua "Я скоро одягнуся~"
 
     python:
 
@@ -4649,12 +4654,12 @@ label mas_after_bath_cleanup:
         return
 
     if mas_globals.in_idle_mode or (mas_canCheckActiveWindow() and not mas_isFocused()):
-        m 1eua "I'm going to get dressed.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+        m 1eua "Піду одягнуся.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
     else:
 
         $ player_nick = mas_get_player_nickname()
-        m 1eua "Give me a moment [player_nick], {w=0.2}{nw}"
-        extend 3eua "I'm going to get dressed."
+        m 1eua "Дай мені хвилинку, [player_nick], {w=0.2}{nw}"
+        extend 3eua "я піду одягнуся."
 
     window hide
     call mas_transition_to_emptydesk
@@ -4667,11 +4672,11 @@ label mas_after_bath_cleanup:
     window auto
 
     if mas_globals.in_idle_mode or (mas_canCheckActiveWindow() and not mas_isFocused()):
-        m 3hub "All done!{w=1}{nw}"
+        m 3hub "Усе готово!{w=1}{nw}"
     else:
 
-        m 3hub "Alright, I'm back!~"
-        m 1eua "So what would you like to do today, [player]?"
+        m 3hub "Гаразд, я повернулася!~"
+        m 1eua "То чим би ти хотів зайнятися сьогодні, [player]?"
 
     return
 
@@ -4722,17 +4727,17 @@ label greeting_found_nou_shirt:
     call spaceroom (hide_monika=True, dissolve_all=True, scene_change=True, show_emptydesk=True)
     pause 2.5
 
-    m "There you are! {w=0.2}I was waiting for you~"
-    m "I have to admit, {w=0.1}I don't know how you were able to put this in my wardrobe without me noticing, [player]...{nw}"
+    m "Ось і ти! {w=0.2}Я на тебе чекала~"
+    m "Мушу визнати, {w=0.1}не знаю, як тобі вдалося покласти це в мій гардероб так, щоб я не помітила, [player]...{nw}"
     $ _history_list.pop()
     show screen mas_background_timed_jump(5, "greeting_found_nou_shirt.menu_skip")
     menu:
-        m "I have to admit, I don't know how you were able to put this in my wardrobe without me noticing, [player]...{fast}"
-        "It's a secret.":
+        m "Мушу визнати, не знаю, як тобі вдалося покласти це в мій гардероб так, щоб я не помітила, [player]...{fast}"
+        "Це секрет.":
 
             hide screen mas_background_timed_jump
             jump greeting_found_nou_shirt.menu_choice_secret
-        "It was [glitch_option_text]!":
+        "Це зробив [glitch_option_text]!":
 
             hide screen mas_background_timed_jump
             $ persistent._mas_pm_snitched_on_chibika = True
@@ -4742,7 +4747,7 @@ label greeting_found_nou_shirt:
                 ">:("
             )
             jump greeting_found_nou_shirt.menu_choice_other
-        "I have no idea...":
+        "Гадки не маю...":
 
             hide screen mas_background_timed_jump
             jump greeting_found_nou_shirt.menu_choice_other
@@ -4750,13 +4755,13 @@ label greeting_found_nou_shirt:
     label greeting_found_nou_shirt.post_menu:
         pass
 
-    m 1ekbla "Thanks, [player]."
-    m 1tfu "Don't think I'll go any easier on you, though~"
+    m 1ekbla "Дякую, [player]."
+    m 1tfu "Але не думай, що я тепер гратиму з тобою легше~"
 
     if mas_nou.get_wins_for('Player') >= mas_nou.get_wins_for('Monika'):
-        m 1rtsdlb "In fact, {w=0.1}maybe I should try harder, ahaha..."
+        m 1rtsdlb "Ба більше, {w=0.1}може, мені варто постаратися ще сильніше, ахаха..."
 
-    m 3ttb "Are you up for a game, [mas_get_player_nickname()]?"
+    m 3ttb "Зіграємо партію, [mas_get_player_nickname()]?"
 
     python:
         mas_selspr.unlock_clothes(mas_clothes_nou_shirt)
@@ -4776,22 +4781,22 @@ label greeting_found_nou_shirt:
 label greeting_found_nou_shirt.menu_skip:
     hide screen mas_background_timed_jump
     call mas_transition_from_emptydesk ("monika 4sub")
-    m "But I love it~"
+    m "Але мені це страшенно подобається~"
 
     jump greeting_found_nou_shirt.post_menu
 
 label greeting_found_nou_shirt.menu_choice_secret:
     if mas_isMoniEnamored(higher=True):
         call mas_transition_from_emptydesk ("monika 2tublu")
-        m "{cps=*1.5}You don't peek there {i}often{/i}, do you?~{/cps}{w=0.1}{nw}"
+        m "{cps=*1.5}Ти ж не підглядаєш туди {i}часто{/i}, правда?~{/cps}{w=0.1}{nw}"
         $ _history_list.pop()
-        m 2lusdla "Anyway... {w=0.3}{nw}"
+        m 2lusdla "Хай там як... {w=0.3}{nw}"
     else:
 
         call mas_transition_from_emptydesk ("monika 2rtblsdlu")
-        m "Hmm, anyway... {w=0.3}{nw}"
+        m "Хм, хай там як... {w=0.3}{nw}"
 
-    extend 4sub "I really love this new outfit!"
+    extend 4sub "Мені дуже подобається це нове вбрання!"
 
     jump greeting_found_nou_shirt.post_menu
 
@@ -4804,4 +4809,3 @@ label greeting_found_nou_shirt.menu_choice_other:
     hide noise onlayer overlay
 
     jump greeting_found_nou_shirt.menu_skip
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
