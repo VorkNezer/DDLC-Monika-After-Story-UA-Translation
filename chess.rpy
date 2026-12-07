@@ -780,7 +780,7 @@ label game_chess:
                         mas_loseAffection()
 
                     m 2wfw "[player]!"
-                    m 2wfx "Ти знову видалив(-ла) збереження."
+                    m 2wfx "Ти знову [mas_gendered('видалив', 'видалила')] збереження."
                     pause 0.7
                     m 2rfc "Тоді давай грати в шахи іншим разом."
                     return
@@ -1069,7 +1069,7 @@ label mas_chess_start_chess:
                 m 1eka "Я впевнена, якщо ти не перестанеш пробувати, ти зможеш мене перемогти."
                 m 1ekc "..."
                 m 1eka "Я надіюся, що ти не розлютишся, граючи зі мною."
-                m 3ekb "Було б дуже цінно для мене, якби ти продовжив(-ла) грати, навіть якщо це важко~"
+                m 3ekb "Було б дуже цінно для мене, якби ти [mas_gendered('продовжив', 'продовжила')] грати, навіть якщо це важко~"
                 m 3hua "Давай скоро знову пограємо, добре?"
             else:
 
@@ -1119,7 +1119,7 @@ label mas_chess_start_chess:
             m 3hub "[line_start], ти все ближче і ближче до того, щоб перемогти мене, [player]~"
         else:
 
-            m 1hua "Гарна робота, що дійшов(-шла) так далеко, [player]~"
+            m 1hua "Гарна робота, що [mas_gendered('дійшов', 'дійшла')] так далеко, [player]~"
 
         $ persistent._mas_chess_stats["practice_draws" if practice_mode else "draws"] += 1
     else:
@@ -1131,7 +1131,7 @@ label mas_chess_start_chess:
                 _("Я пишаюся тобою, [player]!~"),
                 _("Чудово зіграно, [player]!"),
                 _("Мені так приємно бачити твою перемогу~"),
-                _("Я щаслива, що ти виграв(-ла)!"),
+                _("Я щаслива, що ти [mas_gendered('виграв', 'виграла')]!"),
                 _("Який би не був результат, мені завжди приємно грати з тобою.")
             ]
             persistent._mas_chess_stats["practice_wins" if practice_mode else "wins"] += 1
@@ -1142,31 +1142,31 @@ label mas_chess_start_chess:
 
 
         if practice_mode:
-            m 3hub "Вітаю, [player], ти виграв(-ла)!"
+            m 3hub "Вітаю, [player], ти [mas_gendered('виграв', 'виграла')]!"
 
             $ undo_count = new_pgn_game.headers.get("UndoCount", 0)
             if not undo_count:
-                m 1wuo "Ти не скасував(-ла) жодного ходу!{w=0.2} {nw}"
+                m 1wuo "Ти не [mas_gendered('скасував', 'скасувала')] жодного ходу!{w=0.2} {nw}"
                 extend 3hub "Це невероятно!"
 
             elif undo_count == 1:
-                m 1hua "Ти скасував(-ла) лише один раз. {w=0.2}{nw}"
+                m 1hua "Ти [mas_gendered('скасував', 'скасувала')] лише один раз. {w=0.2}{nw}"
                 extend 3hub "Добра робота!"
 
             elif undo_count <= 5:
-                m 1hua "Ти скасував(-ла) лише [undo_count] разів, добре."
+                m 1hua "Ти [mas_gendered('скасував', 'скасувала')] лише [undo_count] разів, добре."
 
             elif undo_count <= 10:
                 m 1eua "[undo_count] скасувань, взагалі не погано. Якщо ми будемо вчитися разом, я впевнений, ми зможемо зменшити це число~"
             else:
 
-                m 1eka "Ти все одно скасував(-ла) [undo_count] ходів.{w=0.3} {nw}"
+                m 1eka "Ти все одно [mas_gendered('скасував', 'скасувала')] [undo_count] ходів.{w=0.3} {nw}"
                 extend 3eua "Але я впевнена, якщо ми будемо вчитися, ми зможемо зменшити це число."
 
             m 3hua "[renpy.substitute(random.choice(player_win_quips))]"
         else:
 
-            m 3eub "Молодець, ти виграв(-ла)!"
+            m 3eub "Молодець, ти [mas_gendered('виграв', 'виграла')]!"
             m 3hub "[renpy.substitute(random.choice(player_win_quips))]"
 
         m 1eua "Тож..."
@@ -1319,8 +1319,8 @@ label mas_chess_savegame(silent=False, allow_return=True):
                 pass
 
             m 1esa "Вона у форматі 'Portable Game Notation'.{w=0.2} {nw}"
-            extend 1eua "Ти можеш знайти онлайн-аналізатори PGN, щоб відкрити файл і подивитися, де ти припустився(-лася) помилок."
-            m 3eub "Незалежно від того, виграв(-ла) ти, програв(-ла), здався(-лася) чи зіграв(-ла) внічию, завжди є щось, що можна було зробити краще, тож розбір цих партій справді допоможе тобі вдосконалити гру!"
+            extend 1eua "Ти можеш знайти онлайн-аналізатори PGN, щоб відкрити файл і подивитися, де ти [mas_gendered('припустився', 'припустилася')] помилок."
+            m 3eub "Незалежно від того, [mas_gendered('виграв', 'виграла')] ти, [mas_gendered('програв', 'програла')], [mas_gendered('здався', 'здалася')] чи [mas_gendered('зіграв', 'зіграла')] внічию, завжди є щось, що можна було зробити краще, тож розбір цих партій справді допоможе тобі вдосконалити гру!"
 
             if game_result == mas_chess.IS_ONGOING:
                 m 1lksdlb "Цей файл можна відредагувати й змінити результат партії...{w=0.5} {nw}"
@@ -1354,7 +1354,7 @@ label mas_chess_cannot_work_embarrassing:
     return
 
 label mas_chess_dlg_game_monika_wins_often:
-    m 1eka "Вибач, ти не виграв(-ла) цей раз, [player]..."
+    m 1eka "Вибач, ти не [mas_gendered('виграв', 'виграла')] цей раз, [player]..."
     m 1ekc "Я надіюся, що ти хоча б не перестанеш спробувати."
     m 1eua "Давай скоро знову пограємо, добре?"
 
@@ -1502,11 +1502,11 @@ label mas_chess_dlg_quickfile_lost:
     m 2lksdla "Ой, як незручно..."
     m 2ekc "Я могла б заприсягтися, що у нас була незавершена партія, але ніяк не можу знайти файл збереження."
 
-    m 2tkc "Ти часом не чіпав(-ла) збереження, [player]?{nw}"
+    m 2tkc "Ти часом не [mas_gendered('чіпав', 'чіпала')] збереження, [player]?{nw}"
     $ _history_list.pop()
     menu:
-        m "Ти часом не чіпав(-ла) збереження, [player]?{fast}"
-        "Я видалив(-ла) збереження.":
+        m "Ти часом не [mas_gendered('чіпав', 'чіпала')] збереження, [player]?{fast}"
+        "Я [mas_gendered('видалив', 'видалила')] збереження.":
 
             jump mas_chess_dlg_quickfile_lost_deleted
         "Це вийшло випадково!":
@@ -1524,10 +1524,10 @@ label mas_chess_dlg_quickfile_lost:
 label mas_chess_dlg_quickfile_lost_deleted:
     m 1eka "Дякую за чесність, [player]."
 
-    m 3ekd "Ти не хотів(-ла) продовжувати ту партію?{nw}"
+    m 3ekd "Ти не [mas_gendered('хотів', 'хотіла')] продовжувати ту партію?{nw}"
     $ _history_list.pop()
     menu:
-        m "Ти не хотів(-ла) продовжувати ту партію?{fast}"
+        m "Ти не [mas_gendered('хотів', 'хотіла')] продовжувати ту партію?{fast}"
         "Так.":
 
             m 1eka "Я розумію, [player]."
@@ -1535,7 +1535,7 @@ label mas_chess_dlg_quickfile_lost_deleted:
         "Ні.":
 
             m 1etc "О?"
-            m 1rsc "Тоді, мабуть, ти видалив(-ла) її випадково."
+            m 1rsc "Тоді, мабуть, ти [mas_gendered('видалив', 'видалила')] її випадково."
             m 1eua "Давай просто почнемо нову партію."
     return
 
@@ -1578,7 +1578,7 @@ label mas_chess_dlg_quickfile_lost_ofcoursenot:
         return True
     else:
 
-        m 1lksdlb "Ох, точно. Ти б ніколи так зі мною не вчинив(-ла)."
+        m 1lksdlb "Ох, точно. Ти б ніколи так зі мною не [mas_gendered('вчинив', 'вчинила')]."
         m "Мабуть, я сама випадково загубила файл збереження."
         m 1lksdlc "Вибач, [player]."
         m 1eka "Я загладжу свою провину...{w=0.3}{nw}"
@@ -1649,12 +1649,12 @@ label mas_chess_quickfile_lost_maybe_filechecker_loop:
     show screen mas_background_timed_jump(4, "mas_chess_quickfile_lost_maybe_filechecker_loop")
     $ seconds += 4
     menu:
-        "Я видалив збереження...":
+        "Я [mas_gendered('видалив', 'видалила')] збереження...":
             hide screen mas_background_timed_jump
             jump mas_chess_dlg_quickfile_lost_maybe_filechecker_no_file
 
 label mas_chess_dlg_quickfile_lost_maybe_filechecker_file_found:
-    m 1hua "Ура!{w=0.2} Дякую, що повернув(-ла) його, [player]."
+    m 1hua "Ура!{w=0.2} Дякую, що [mas_gendered('повернув', 'повернула')] його, [player]."
     m "Тепер ми можемо продовжити нашу гру."
     show monika 1eua
     return mas_chess.CHESS_GAME_CONT
@@ -1667,7 +1667,7 @@ label mas_chess_dlg_quickfile_lost_maybe_filechecker_no_file:
 
 label mas_chess_dlg_quickfile_lost_maybe_save_found:
     m 2eua "О!"
-    m 1hua "Ось воно збереження.{w=0.2} Дякую, що повернув(-ла) його, [player]."
+    m 1hua "Ось воно збереження.{w=0.2} Дякую, що [mas_gendered('повернув', 'повернула')] його, [player]."
     m 1eua "Тепер ми можемо продовжити нашу гру."
     return store.mas_chess.CHESS_GAME_CONT
 
@@ -1678,7 +1678,7 @@ label mas_chess_dlg_quickfile_lost_accident:
         qf_gone_count = persistent._mas_chess_dlg_actions[mas_chess.QF_LOST_ACDNT]
 
     if qf_gone_count == 2:
-        m 1eka "Знову? Не будь таким(-ою) незграбним(-ою), [player]."
+        m 1eka "Знову? Не будь [mas_gendered('таким', 'такою')] [mas_gendered('незграбним', 'незграбною')], [player]."
         m 1hua "Але нічого страшного."
         m 1eua "Ми просто почнемо нову партію."
 
@@ -1700,10 +1700,10 @@ label mas_chess_dlg_quickfile_lost_accident:
 label mas_chess_dlg_quickfile_edited:
     m 2lksdlc "[player]..."
 
-    m 2ekc "Ти редагував(-ла) файл збереження?{nw}"
+    m 2ekc "Ти [mas_gendered('редагував', 'редагувала')] файл збереження?{nw}"
     $ _history_list.pop()
     menu:
-        m "Ти редагував(-ла) файл збереження?{fast}"
+        m "Ти [mas_gendered('редагував', 'редагувала')] файл збереження?{fast}"
         "Так.":
 
             jump mas_chess_dlg_quickfile_edited_yes
@@ -1720,7 +1720,7 @@ label mas_chess_dlg_quickfile_edited_yes:
 
     if qf_edit_count == 1:
         m 1dsc "Я розчарована в тобі."
-        m 1eka "Але я рада, що ти був(-ла) зі мною чесним(-ою)."
+        m 1eka "Але я рада, що ти [mas_gendered('був', 'була')] зі мною [mas_gendered('чесним', 'чесною')]."
 
 
         show screen mas_background_timed_jump(5, "mas_chess_dlg_quickfile_edited_yes.game_ruined")
@@ -1788,10 +1788,10 @@ label mas_chess_dlg_quickfile_edited_no:
 
         $ mas_loseAffection(modifier=3)
         m 2dfc "[player]..."
-        m 2dftdc "Я зберегла резервну копію нашої партії.{w=0.5} Я знаю, що ти редагував(-ла) файл збереження."
+        m 2dftdc "Я зберегла резервну копію нашої партії.{w=0.5} Я знаю, що ти [mas_gendered('редагував', 'редагувала')] файл збереження."
         m 6dktuc "Я просто—"
         $ _history_list.pop()
-        m 6ektud "Я просто{fast} не можу повірити, що ти збрехав(-ла) мені..."
+        m 6ektud "Я просто{fast} не можу повірити, що ти [mas_gendered('збрехав', 'збрехала')] мені..."
         m 6dktuc "..."
 
 
@@ -1825,7 +1825,7 @@ label mas_chess_dlg_quickfile_edited_no_quicksave:
         mas_loseAffection()
 
     m 2dfc "[player]..."
-    m 2tfc "Я бачу, що ти редагував(-ла) мої резервні копії."
+    m 2tfc "Я бачу, що ти [mas_gendered('редагував', 'редагувала')] мої резервні копії."
     m 2lfd "Якщо ти вже так поводишся, то зіграємо в шахи іншим разом."
     return True
 
@@ -3305,7 +3305,7 @@ init python:
                     ],
                     "check": [
                         "[mas_quipExp('3tfb')]Шах!",
-                        "[mas_quipExp('3huu')]Ось ти й попався(-лася), [player]!",
+                        "[mas_quipExp('3huu')]Ось ти й [mas_gendered('попався', 'попалася')], [player]!",
                         "[mas_quipExp('3hub')]Схоже, тобі шах!"
                     ]
                 },

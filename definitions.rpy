@@ -6761,6 +6761,44 @@ init 21 python:
             selected_nickname = selected_nickname.capitalize()
         return selected_nickname
 
+
+    def mas_gendered(male, female, other=None):
+        """
+        Return a word or phrase formatted for the player's selected gender.
+
+        Args:
+            male: The form to use when the player's gender is male ("M").
+            female: The form to use when the player's gender is female ("F").
+            other: Optional form to use for other gender, including X or unspecified (default: None).
+
+        For any gender other than "M" or "F", return ``other`` when it is not None.
+        Otherwise, when length of their shared prefix is long enough - combine two forms (for example, ``любив(ла)``). 
+        If condition is not met, both complete forms are shown (for example, ``хлопець (дівчина)``).
+
+        P.S. Default gender for the player at the start of the game is "M"
+        """
+        if persistent.gender == "M":
+            return male
+        elif persistent.gender == "F":
+            return female
+        else: # "X" or unspecified
+            if other is not None:
+                return other
+        
+            if male == female:
+                return male
+
+            common_len = 0
+            while common_len < len(male) and common_len < len(female) and male[common_len] == female[common_len]:
+                common_len += 1
+
+            # it is uncommon to have very long alternative suffixes. Having a full alternative word is easier to read
+            if common_len < 2 or len(female) - common_len > 5:
+                return male + " (" + female + ")"
+
+            return male + "(" + female[common_len:] + ")"
+
+
     def mas_input(prompt, default="", allow=None, exclude="{}", length=None, with_none=None, pixel_width=None, screen="input", screen_kwargs={}):
         """
         Calling this function pops up a window asking the player to enter some
