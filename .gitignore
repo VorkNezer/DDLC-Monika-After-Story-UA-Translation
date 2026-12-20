@@ -4,3 +4,5 @@ firstrun
 python-packages/
 
 .vscode/
+cache/
+masrun
