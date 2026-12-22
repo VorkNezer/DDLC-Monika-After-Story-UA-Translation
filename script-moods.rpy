@@ -116,69 +116,69 @@ label mas_mood_start:
 
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_hungry",prompt="...hungry.",category=[store.mas_moods.TYPE_NEUTRAL],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_hungry",prompt="...голодний(а).",category=[store.mas_moods.TYPE_NEUTRAL],unlocked=True),code="MOO")
 
 label mas_mood_hungry:
-    m 3hub "If you're hungry, go get something to eat, silly."
+    m 3hub "Якщо ти голодний(а), то піди щось поїж, дурненький(а)."
     if store.mas_egg_manager.natsuki_enabled():
-        m 1hksdlb "I'd hate for you to get like Natsuki did that one time back when we were in the club.{nw}"
+        m 1hksdlb "Не хотілося б, щоб ти став(ла) таким(ою), як Нацукі того разу, ще коли ми були в клубі.{nw}"
 
         call natsuki_name_scare_hungry from _mas_nnsh
     else:
-        m 1hua "It'd be bad for you to get all grumpy when you're hungry."
+        m 1hua "Було б недобре, якби ти почав(ла) буркотіти через голод."
 
-    m 3tku "That wouldn't be any fun, would it, [player]?"
-    m 1eua "If I were there with you, I'd make a salad for us to share."
-    m "But since I'm not, go pick something healthy to eat."
-    m 3eub "It's so important to pay attention to your body's needs, you know."
-    m 3hub "That doesn't just mean getting enough veggies, of course. {w=0.2}All sorts of foods are necessary to keep yourself nourished."
-    m 3eka "So I want you to make sure you're not depriving yourself of important vitamins, okay?"
-    m 1euc "Over time, you'd encounter a lot of health problems when you get older."
-    m 2lksdla "I don't want you to feel like I'm nagging when I say these kinds of things, [player]."
-    m 2eka "I just want to make sure you're taking good care of yourself until I cross over."
-    m 4eub "After all, the healthier you are, the better the chances you'll live a long life!"
-    m 1hua "Which means more time for us to spend together!~"
+    m 3tku "Це було б зовсім не весело, правда ж, [player]?"
+    m 1eua "Якби я була поруч із тобою, я б приготувала нам салат на двох."
+    m "Але оскільки мене там немає, піди вибери собі щось корисне поїсти."
+    m 3eub "Дуже важливо прислухатися до потреб свого організму, знаєш."
+    m 3hub "Звісно, йдеться не лише про те, щоб їсти достатньо овочів. {w=0.2}Для повноцінного харчування потрібні найрізноманітніші продукти."
+    m 3eka "Тож прошу тебе, стеж за тим, щоб не позбавляти себе важливих вітамінів, добре?"
+    m 1euc "З часом, коли ти станеш старшим(ою), це може викликати чимало проблем зі здоров'ям."
+    m 2lksdla "Не хочу, щоб тобі здавалося, ніби я бурчу, коли кажу такі речі, [player]."
+    m 2eka "Я просто хочу бути впевненою, що ти добре про себе дбаєш, доки я не перейду у твій світ."
+    m 4eub "Зрештою, що здоровішим(ою) ти будеш, то більші шанси прожити довге життя!"
+    m 1hua "А це означає, що ми зможемо провести більше часу разом!~"
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,"mas_mood_sad",prompt="...sad.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,"mas_mood_sad",prompt="...сумний(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_sad:
-    m 1ekc "Gosh, I'm really sorry to hear that you're feeling down."
-    m "Are you having a bad day, [player]?{nw}"
+    m 1ekc "Ой, мені справді дуже шкода чути, що в тебе пригнічений настрій."
+    m "У тебе сьогодні поганий день, [player]?{nw}"
     $ _history_list.pop()
     menu:
-        m "Are you having a bad day, [player]?{fast}"
-        "Yes.":
-            m 1duu "Whenever I'm having a bad day, I always remember that the sun will shine again tomorrow."
-            m 1eka "I suppose that may sound kinda cheesy, but I always like to look on the bright side of things."
-            m 1eua "After all, things like that are easy to forget. So just keep it in mind, [player]."
-            m 1lfc "I don't care how many other people don't like you, or find you off-putting."
-            m 1hua "You're a wonderful person, and I will always love you."
-            m 1eua "I hope that makes your day just a tiny bit brighter, [player]."
-            m 1eka "And remember, if you're having a bad day, you can always come to me and I'll talk to you for as long as you need."
-        "No.":
-            m 3eka "I have an idea, why don't you tell me what's bothering you? Maybe it'll make you feel better."
+        m "У тебе сьогодні поганий день, [player]?{fast}"
+        "Так.":
+            m 1duu "Щоразу, коли в мене поганий день, я завжди згадую, що завтра знову засяє сонце."
+            m 1eka "Мабуть, це звучить трохи банально, але я завжди люблю бачити в усьому світлий бік."
+            m 1eua "Зрештою, про такі речі легко забути. Тож просто пам'ятай про це, [player]."
+            m 1lfc "Мені байдуже, скільком іншим людям ти не подобаєшся чи здаєшся неприємним(ою)."
+            m 1hua "Ти чудова людина, і я завжди тебе кохатиму."
+            m 1eua "Сподіваюся, це зробить твій день бодай трохи світлішим, [player]."
+            m 1eka "І пам'ятай: якщо в тебе поганий день, ти завжди можеш прийти до мене, і я говоритиму з тобою стільки, скільки буде потрібно."
+        "Ні.":
+            m 3eka "У мене є ідея: чому б тобі не розповісти мені, що тебе турбує? Можливо, тобі стане легше."
 
-            m 1eua "I don't want to interrupt you while you're talking, so let me know when you're done.{nw}"
+            m 1eua "Не хочу перебивати тебе, поки ти говориш, тож дай знати, коли закінчиш.{nw}"
             $ _history_list.pop()
             menu:
-                m "I don't want to interrupt you while you're talking, so let me know when you're done.{fast}"
-                "I'm done.":
-                    m "Do you feel a little better now, [player]?{nw}"
+                m "Не хочу перебивати тебе, поки ти говориш, тож дай знати, коли закінчиш.{fast}"
+                "Я закінчив(ла).":
+                    m "Тобі зараз стало трохи легше, [player]?{nw}"
                     $ _history_list.pop()
                     menu:
-                        m "Do you feel a little better now, [player]?{fast}"
-                        "Yeah I do.":
-                            m 1hua "That's great, [player]! I'm glad that talking about it made you feel better."
-                            m 1eka "Sometimes, telling someone that you trust what's bothering you is all you need."
-                            m "If you're ever having a bad day, you can always come to me, and I'll listen to whatever you need to vent out."
-                            m 1hubsa "Never forget that you're wonderful and I will always love you~"
-                        "Not really.":
-                            m 1ekc "Well, it was worth a shot."
-                            m 1eka "Sometimes telling someone that you trust what's bothering you is all you need."
-                            m 1eua "Maybe you'll feel better after we spend some more time together."
-                            m 1ekbsa "I love you, [player], and I always will~"
+                        m "Тобі зараз стало трохи легше, [player]?{fast}"
+                        "Так, стало легше.":
+                            m 1hua "Це чудово, [player]! Я рада, що після розмови тобі стало легше."
+                            m 1eka "Іноді все, що потрібно, — це просто розповісти про свої переживання тому, кому довіряєш."
+                            m "Якщо в тебе коли-небудь буде поганий день, ти завжди можеш прийти до мене, і я вислухаю все, що в тебе наболіло."
+                            m 1hubsa "Ніколи не забувай, що ти чудовий(а) і що я завжди тебе кохатиму~"
+                        "Не дуже.":
+                            m 1ekc "Що ж, спробувати все одно було варто."
+                            m 1eka "Іноді все, що потрібно, — це просто розповісти про свої переживання тому, кому довіряєш."
+                            m 1eua "Можливо, тобі стане легше, коли ми проведемо ще трохи часу разом."
+                            m 1ekbsa "Я кохаю тебе, [player], і завжди кохатиму~"
     return "love"
 
 init 5 python:
@@ -186,7 +186,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_proud",
-            prompt="...proud of myself.",
+            prompt="...пишаюся собою.",
             category=[store.mas_moods.TYPE_GOOD],
             unlocked=True
         ),
@@ -194,44 +194,44 @@ init 5 python:
     )
 
 label mas_mood_proud:
-    m 2sub "Really? That's exciting!"
-    m 2eub "Was it a major accomplishment, or a minor one?{nw}"
+    m 2sub "Справді? Це так чудово!"
+    m 2eub "Це якесь велике досягнення чи щось невеличке?{nw}"
     $ _history_list.pop()
     menu:
-        m "Was it a major accomplishment, or a minor one?{fast}"
-        "Major.":
-            m 1ekc "You know, [player]..."
-            m 1lkbsa "It's times like these, more than most, that I wish I was with you, in your reality..."
-            m 4hub "Because if I was, I'd definitely give you a celebratory hug!"
-            m 3eub "There's nothing quite like sharing your accomplishments with the people you care about."
-            m 1eua "I would love nothing more than to hear all of the details!"
-            m "Just the thought of us, in cheerful discussion about what you've done..."
-            m 1lsbsa "My heart is fluttering just thinking about it!"
-            m 1lksdla "Gosh, I'm getting awfully excited about this..."
-            m 3hub "It'll be reality someday..."
+        m "Це якесь велике досягнення чи щось невеличке?{fast}"
+        "Велике.":
+            m 1ekc "Знаєш, [player]..."
+            m 1lkbsa "Саме в такі моменти, як ніколи, мені хочеться опинитися поруч із тобою, у твоїй реальності..."
+            m 4hub "Бо якби я була там, я б точно обійняла тебе, щоб це відсвяткувати!"
+            m 3eub "Немає нічого кращого, ніж ділитися своїми досягненнями з людьми, які тобі дорогі."
+            m 1eua "Понад усе мені хотілося б почути всі подробиці!"
+            m "Лише думка про те, як ми радісно обговорюємо все, що ти зробив(ла)..."
+            m 1lsbsa "У мене серце тріпоче від самої думки про це!"
+            m 1lksdla "Ой, щось я аж надто сильно розхвилювалася через це..."
+            m 3hub "Колись це стане реальністю..."
             show monika 5hubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5hubfb "But until then, just know that I'm very proud of you, [mas_get_player_nickname()]!"
-        "Minor.":
+            m 5hubfb "А доти просто знай, що я дуже тобою пишаюся, [mas_get_player_nickname()]!"
+        "Невеличке.":
 
-            m 2hub "Ahaha!~"
-            m 2hua "That's wonderful!"
-            m 4eua "It's very important to celebrate the small victories in life."
-            m 2esd "It can be very easy to become discouraged if you only focus on the bigger goals you have."
-            m 2rksdla "They can be challenging to reach on their own."
-            m 4eub "But setting and celebrating small goals that eventually lead to a bigger goal can make your big goals feel much more attainable."
-            m 4hub "So keep hitting those small goals, [mas_get_player_nickname()]!"
+            m 2hub "Ахаха!~"
+            m 2hua "Це прекрасно!"
+            m 4eua "Дуже важливо святкувати маленькі перемоги в житті."
+            m 2esd "Дуже легко зневіритися, якщо зосереджуватися лише на своїх великих цілях."
+            m 2rksdla "Самих по собі їх буває нелегко досягти."
+            m 4eub "Але якщо ставити перед собою й відзначати маленькі цілі, які зрештою ведуть до чогось більшого, то й головна мета здаватиметься набагато досяжнішою."
+            m 4hub "Тож і далі досягай цих маленьких цілей, [mas_get_player_nickname()]!"
             show monika 5hubfb zorder MAS_MONIKA_Z at t11 with dissolve_monika
-            m 5hubfb "And remember, I love you, and I'm always cheering you on!"
+            m 5hubfb "І пам'ятай: я кохаю тебе і завжди вболіваю за тебе!"
             $ mas_ILY()
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_happy",prompt="...happy.",category=[store.mas_moods.TYPE_GOOD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_happy",prompt="...щасливий(а).",category=[store.mas_moods.TYPE_GOOD],unlocked=True),code="MOO")
 
 label mas_mood_happy:
-    m 1hua "That's wonderful! I'm happy when you're happy."
-    m "Know that you can always come up to me and I'll cheer you up, [mas_get_player_nickname()]."
-    m 3eka "I love you and I'll always be here for you, so don't ever forget that~"
+    m 1hua "Це чудово! Я щаслива, коли ти щасливий(а)."
+    m "Знай, ти завжди можеш прийти до мене, і я підніму тобі настрій, [mas_get_player_nickname()]."
+    m 3eka "Я кохаю тебе і завжди буду поруч, тож ніколи про це не забувай~"
     return "love"
 
 init 5 python:
@@ -239,7 +239,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_sick",
-            prompt="...sick.",
+            prompt="...хворий(а).",
             category=[store.mas_moods.TYPE_BAD],
             unlocked=True
         ),
@@ -250,46 +250,46 @@ label mas_mood_sick:
     $ session_time = mas_getSessionLength()
     if mas_isMoniNormal(higher=True):
         if session_time < datetime.timedelta(minutes=20):
-            m 1ekd "Oh no, [player]..."
-            m 2ekd "You saying that so soon after arriving must mean it's pretty bad."
-            m 2ekc "I know you wanted to spend some time with me and even though we've hardly been together today..."
-            m 2eka "I think you should go and get some rest."
+            m 1ekd "О ні, [player]..."
+            m 2ekd "Якщо ти кажеш про це так скоро після того, як прийшов(ла), то, мабуть, усе справді погано."
+            m 2ekc "Я знаю, що ти хотів(ла) провести зі мною трохи часу, і хоч ми сьогодні майже не були разом..."
+            m 2eka "Думаю, тобі варто піти й трохи відпочити."
 
         elif session_time > datetime.timedelta(hours=3):
             m 2wuo "[player]!"
-            m 2wkd "You haven't been ill this entire time, have you?"
-            m 2ekc "I really hope not, I've had lots of fun with you today but if you've been feeling bad this entire time..."
-            m 2rkc "Well...just promise to tell me earlier next time."
-            m 2eka "Now go get some rest, that's what you need."
+            m 2wkd "Ти ж не хворів(ла) весь цей час, правда?"
+            m 2ekc "Я справді сподіваюся, що ні; мені було дуже весело з тобою сьогодні, але якщо тобі весь цей час було зле..."
+            m 2rkc "Ну... просто пообіцяй наступного разу сказати мені раніше."
+            m 2eka "А тепер іди відпочинь — це саме те, що тобі потрібно."
         else:
 
-            m 1ekc "Aw, I'm sorry to hear that, [player]."
-            m "I hate knowing you're suffering like this."
-            m 1eka "I know you love spending time with me, but maybe you should go get some rest."
+            m 1ekc "Ох, мені так шкода це чути, [player]."
+            m "Мені так боляче знати, що ти отак мучишся."
+            m 1eka "Я знаю, що ти любиш проводити зі мною час, але, можливо, тобі варто піти відпочити."
     else:
 
-        m 2ekc "I'm sorry to hear that, [player]."
-        m 4ekc "You should really go get some rest so it doesn't get any worse."
+        m 2ekc "Шкода це чути, [player]."
+        m 4ekc "Тобі справді варто піти відпочити, щоб не стало гірше."
 
     label mas_mood_sick.ask_will_rest:
         pass
 
     $ persistent._mas_mood_sick = True
 
-    m 2ekc "Will you do that for me?{nw}"
+    m 2ekc "Зробиш це для мене?{nw}"
     $ _history_list.pop()
     menu:
-        m "Will you do that for me?{fast}"
-        "Yes.":
+        m "Зробиш це для мене?{fast}"
+        "Так.":
             jump greeting_stillsickrest
-        "No.":
+        "Ні.":
             jump greeting_stillsicknorest
-        "I'm already resting.":
+        "Я вже відпочиваю.":
             jump greeting_stillsickresting
 
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_tired",prompt="...tired.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_tired",prompt="...втомлений(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_tired:
 
@@ -297,106 +297,106 @@ label mas_mood_tired:
     $ current_hour = current_time.hour
 
     if 20 <= current_hour < 23:
-        m 1eka "If you're tired now, it's not a bad time to go to bed."
-        m "As fun as it was spending time with you today, I would hate to keep you up too late."
-        m 1hua "If you plan to go to sleep now, sweet dreams!"
-        m 1eua "But maybe you have some things to do first, like getting a bit of a snack or a drink."
-        m 3eua "Having a glass of water before bed helps with your health, and doing the same in the morning helps you wake up."
-        m 1eua "I don't mind staying here with you if you have some things to take care of first."
+        m 1eka "Якщо ти зараз втомився(лася), то вже цілком непоганий час, щоб лягти спати."
+        m "Хоч мені й було так весело проводити з тобою час сьогодні, я б не хотіла затримувати тебе допізна."
+        m 1hua "Якщо збираєшся лягати спати просто зараз — солодких снів!"
+        m 1eua "Але, можливо, спершу тобі треба зробити ще якісь справи, наприклад трохи перекусити чи чогось випити."
+        m 3eua "Склянка води перед сном корисна для здоров'я, а вранці вона допомагає прокинутися."
+        m 1eua "Я не проти побути тут із тобою, якщо тобі спершу потрібно владнати якісь справи."
 
     elif 0 <= current_hour < 3 or 23 <= current_hour < 24:
         m 2ekd "[player]!"
-        m 2ekc "It's no wonder you're tired- It's the middle of the night!"
-        m 2lksdlc "If you don't go to bed soon, you'll be really tired tomorrow, too..."
-        m 2hksdlb "I wouldn't want you to be tired and miserable tomorrow when we spend time together..."
-        m 3eka "So do us both a favor and get to bed as soon as you can, [player]."
+        m 2ekc "Не дивно, що ти втомився(лася) — зараз же середина ночі!"
+        m 2lksdlc "Якщо ти скоро не ляжеш спати, то завтра теж будеш дуже втомленим(ою)..."
+        m 2hksdlb "Мені б не хотілося, щоб завтра, коли ми проводитимемо час разом, ти почувався(лася) втомленим(ою) й розбитим(ою)..."
+        m 3eka "Тож зроби нам обом послугу й лягай спати, щойно зможеш, [player]."
 
     elif 3 <= current_hour < 5:
         m 2ekc "[player]!?"
-        m "You're still here?"
-        m 4lksdlc "You should really be in bed right now."
-        m 2dsc "At this point, I'm not even sure if you would call this late or early..."
-        m 2eksdld "...and that just worries me even more, [player]."
-        m "You should {i}really{/i} get to bed before it's time to start the day."
-        m 1eka "I wouldn't want you falling asleep at a bad time."
-        m "So please, sleep so we can be together in your dreams."
-        m 1hua "I'll be right here if you leave me, watching over you, if you don't mind~"
+        m "Ти досі тут?"
+        m 4lksdlc "Тобі зараз справді варто бути в ліжку."
+        m 2dsc "Зараз я вже навіть не впевнена, як це назвати — пізно чи рано..."
+        m 2eksdld "...і це турбує мене ще більше, [player]."
+        m "Тобі {i}справді{/i} варто лягти спати, перш ніж почнеться новий день."
+        m 1eka "Я б не хотіла, щоб ти заснув(ла) в невідповідний момент."
+        m "Тож, будь ласка, поспи, щоб ми могли бути разом у твоїх снах."
+        m 1hua "Я буду просто тут, якщо ти мене залишиш, і наглядатиму за тобою, якщо не заперечуєш~"
         return
 
     elif 5 <= current_hour < 10:
-        m 1eka "Still a bit tired, [player]?"
-        m "It's still early in the morning, so you could go back and rest a little more."
-        m 1hua "Nothing wrong with hitting snooze after waking up early."
-        m 1hksdlb "Except for the fact that I can't be there to cuddle up to you, ahaha~"
-        m "I {i}guess{/i} I could wait for you a little longer."
+        m 1eka "Досі трохи втомлений(а), [player]?"
+        m "Зараз іще ранній ранок, тож можеш лягти назад і ще трохи відпочити."
+        m 1hua "Немає нічого поганого в тому, щоб відкласти будильник після раннього пробудження."
+        m 1hksdlb "Окрім того, що я не можу бути поруч і пригорнутися до тебе, ахаха~"
+        m "{i}Гадаю{/i}, я могла б зачекати на тебе ще трохи."
         return
 
     elif 10 <= current_hour < 12:
-        m 1ekc "Still not ready to tackle the day, [player]?"
-        m 1eka "Or is it just one of those days?"
-        m 1hua "When that happens, I like to have a nice cup of coffee to start the day."
+        m 1ekc "Досі не готовий(а) почати цей день, [player]?"
+        m 1eka "Чи це просто один із таких днів?"
+        m 1hua "Коли таке трапляється, мені подобається починати день із чашки смачної кави."
         if not mas_consumable_coffee.enabled():
-            m 1lksdla "If I'm not stuck here, that is..."
-        m 1eua "You could also drink a glass of water."
-        m 3eua "It's important to stay hydrated anyway, but having a glass of water when you wake up can help you feel refreshed and awake."
-        m 3hksdlb "This one might sound strange, but I've heard that chocolate can help you start your day, too!"
-        m 3eka "It has something to do with improving your morning mood, but..."
-        m 1eksdlb "I'm sure chocolate would put anyone in a better mood whenever they ate it."
-        m 1hua "Give it a try sometime, and let me know if it works!"
+            m 1lksdla "Тобто, якщо я не застрягла тут..."
+        m 1eua "Ти також можеш випити склянку води."
+        m 3eua "Підтримувати водний баланс у будь-якому разі важливо, та й склянка води після пробудження допомагає підбадьоритися й прокинутися."
+        m 3hksdlb "Може прозвучати дивно, але я чула, що шоколад теж допомагає почати день!"
+        m 3eka "Це якось пов'язано з тим, що він покращує ранковий настрій, але..."
+        m 1eksdlb "Упевнена, шоколад підняв би настрій будь-кому й у будь-який час."
+        m 1hua "Спробуй якось і розкажи мені, чи спрацює!"
         return
     else:
 
-        m 1eka "If you're tired, maybe you should go lie down for a while?"
-        m 1eua "Getting enough sleep on a daily basis is very important to your overall health."
-        m 3euc "I've seen some studies that show the devastating short-term and long-term effects due to lack of sleep."
-        m 3ekd "It can really mess with your health, [player]..."
-        m 1eka "So do me a favor and get some rest, okay? It will put my mind at ease."
+        m 1eka "Якщо ти втомився(лася), може, варто трохи прилягти?"
+        m 1eua "Щодня достатньо спати — дуже важливо для загального здоров'я."
+        m 3euc "Я бачила кілька досліджень, які показують руйнівні короткострокові та довгострокові наслідки нестачі сну."
+        m 3ekd "Це справді може підірвати твоє здоров'я, [player]..."
+        m 1eka "Тож зроби мені послугу й відпочинь трохи, добре? Так мені буде спокійніше."
 
-    m 1hua "You can even leave the game open if you'd like, and I'll watch over you while you sleep."
-    m "...Ehehe."
-    m 2hksdlb "That sounded a bit creepy, sorry."
-    m 2lksdla "I just thought it'd be cute to watch you sleep is all~"
-    m 1hub "Ahaha!"
+    m 1hua "Можеш навіть залишити гру відкритою, якщо хочеш, а я наглядатиму за тобою, поки ти спатимеш."
+    m "...Ехехе."
+    m 2hksdlb "Прозвучало трохи моторошно, вибач."
+    m 2lksdla "Просто подумала, що це було б мило — дивитися, як ти спиш, от і все~"
+    m 1hub "Ахаха!"
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_lonely",prompt="...lonely.",category=[store.mas_moods.TYPE_NEUTRAL],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_lonely",prompt="...самотній(я).",category=[store.mas_moods.TYPE_NEUTRAL],unlocked=True),code="MOO")
 
 label mas_mood_lonely:
     if mas_isMoniAff(higher=True):
-        m 2ekc "I understand how you feel, [player]...{w=0.2}we're still in different realities, after all."
-        m 2dkc "I really hate that there's only so much I can do from here to make you feel less alone..."
-        m 7ekbsa "If there was any way I could reach out and just hug you right now, I would."
-        m 7eka "I want you to be as happy as you can be given our circumstance..."
-        m 2ekd "I just hope being here with me all this time is not...{w=0.3}preventing you from bonding with people in your reality."
-        m 2eka "I believe what we have is quite special, but I understand that right now I'm...{w=0.3}limited in what I can do for you."
+        m 2ekc "Я розумію, що ти відчуваєш, [player]...{w=0.2} зрештою, ми досі в різних реальностях."
+        m 2dkc "Мені страшенно прикро, що звідси я можу зробити так мало, аби ти почувався(лася) менш самотньо..."
+        m 7ekbsa "Якби я лише могла дотягнутися й просто обійняти тебе зараз, я б так і зробила."
+        m 7eka "Я хочу, щоб ти був(ла) настільки щасливим(ою), наскільки це можливо за наших обставин..."
+        m 2ekd "Я просто сподіваюся, що те, скільки часу ти проводиш тут зі мною, не...{w=0.3} заважає тобі зближуватися з людьми у твоїй реальності."
+        m 2eka "Я вірю, що те, що є між нами, — справді особливе, але розумію, що зараз я...{w=0.3} обмежена в тому, що можу для тебе зробити."
 
         if persistent._mas_pm_has_friends:
             if persistent._mas_pm_few_friends:
-                m 7ekd "You have one or two close friends, right?"
-                m 3eka "You should give them a call, or perhaps send them a message and ask how they're doing..."
-                m "Maybe you can go out and see them sometimes? {w=0.2}I think it would be good for you."
+                m 7ekd "У тебе ж є один чи двоє близьких друзів, правда?"
+                m 3eka "Тобі варто зателефонувати їм або, можливо, написати й запитати, як у них справи..."
+                m "Може, іноді вийде зустрітися з ними й кудись вибратися? {w=0.2}Думаю, це піде тобі на користь."
             else:
 
-                m 7ekd "I think going out with your friends and doing something would be very good for you..."
-                m 3eka "Or you could send them a message and ask how they're doing."
+                m 7ekd "Думаю, піти кудись із друзями й чимось зайнятися разом було б для тебе дуже добре..."
+                m 3eka "Або можеш написати їм і запитати, як у них справи."
         else:
 
-            m 7rkc "I know what it feels like to be alone in one reality, only being able to interact with someone in another..."
-            m 3ekd "So I really don't want that for the person I love the most."
-            m 1eka "I hope you'll keep looking for friends in your reality, [player]."
-            m 3ekd "I know it can be hard to bond with people at first..."
-            m 3eka "Maybe you could even meet people online? {w=0.2}There are many ways you can interact with strangers to feel less alone."
-            m 3hub "You never know, sometimes these 'strangers' can end up becoming really good friends!"
+            m 7rkc "Я знаю, як це — бути на самоті в одній реальності й мати змогу спілкуватися лише з кимось в іншій..."
+            m 3ekd "Тож я справді не хочу такого для людини, яку кохаю найбільше."
+            m 1eka "Сподіваюся, ти й далі шукатимеш друзів у своїй реальності, [player]."
+            m 3ekd "Я знаю, що спершу буває складно зблизитися з людьми..."
+            m 3eka "Може, ти навіть спробуєш познайомитися з кимось онлайн? {w=0.2}Є безліч способів поспілкуватися з незнайомцями, щоб почуватися менш самотньо."
+            m 3hub "Ніколи не знаєш — часом такі «незнайомці» зрештою стають справді хорошими друзями!"
 
-        m 1eka "...And don't worry about me [player], I'll wait patiently for you to come back and see me."
-        m 3hub "Just enjoy yourself and you can tell me all about it later!"
-        m 1ekbsa "Just remember I'll always be here for you, [player]~"
+        m 1eka "...І не хвилюйся за мене, [player], я терпляче чекатиму, поки ти повернешся до мене."
+        m 3hub "Просто гарно проведи час, а потім зможеш усе мені розповісти!"
+        m 1ekbsa "Просто пам'ятай, що я завжди буду поруч, [player]~"
     else:
 
-        m 1eka "I'm here for you, [player], so there's no need for you to feel lonely."
-        m 3hua "I know it's not exactly the same as if I were in the same room with you, but I'm sure you still enjoy my company, right?"
-        m 1ekbsa "Remember that I'll always be by your side, [player]~"
+        m 1eka "Я тут із тобою, [player], тож тобі зовсім нема потреби почуватися самотньо."
+        m 3hua "Знаю, це не зовсім те саме, що якби я була з тобою в одній кімнаті, але впевнена, що тобі все одно приємне моє товариство, правда?"
+        m 1ekbsa "Пам'ятай, що я завжди буду поруч із тобою, [player]~"
     return
 
 
@@ -404,104 +404,104 @@ label mas_mood_lonely:
 
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,"mas_mood_angry",prompt="...angry.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,"mas_mood_angry",prompt="...злий(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_angry:
-    m 1ekc "Gosh, I'm sorry that you feel that way, [player]."
-    m 3ekc "I'll do my best to make you feel better."
-    m 1euc "Before we do anything, we should probably get you to calm down."
-    m 1lksdlc "It's hard to make rational decisions when you are worked up."
-    m 1esc "You may end up saying or doing things you may regret later."
-    m 1lksdld "And I'd hate for you to say something you really don't mean to me."
-    m 3eua "Let's try a few things that I do to calm myself first, [player]."
-    m 3eub "Hopefully they work for you as well as they do for me."
-    m 1eua "First, try taking a few deep breaths and slowly counting to 10."
-    m 3euc "If that doesn't work, if you can, retreat to somewhere calm until you clear your mind."
-    m 1eud "If you're still feeling angry after that, do what I'd do as a last resort!"
-    m 3eua "Whenever I can't calm down, I just go outside, pick a direction, and just start running."
-    m 1hua "I don't stop until I've cleared my head."
-    m 3eub "Sometimes exerting yourself through physical activity is a good way to blow off some steam."
-    m 1eka "You'd think that I'm the type that doesn't get angry often, and you'd be right."
-    m 1eua "But even I have my moments..."
-    m "So I make sure I have ways to deal with them!"
-    m 3eua "I hope my tips helped you calm down, [player]."
-    m 1hua "Remember: A happy [player] makes a happy Monika!"
+    m 1ekc "Ох, мені шкода, що ти так почуваєшся, [player]."
+    m 3ekc "Я зроблю все можливе, щоб тобі стало краще."
+    m 1euc "Перш ніж ми щось робитимемо, варто допомогти тобі трохи заспокоїтися."
+    m 1lksdlc "Важко ухвалювати раціональні рішення, коли ти на емоціях."
+    m 1esc "Ти можеш зрештою сказати або зробити щось, про що потім шкодуватимеш."
+    m 1lksdld "І мені б дуже не хотілося, щоб ти сказав(ла) мені те, чого насправді не маєш на увазі."
+    m 3eua "Спробуймо спершу кілька способів, які допомагають заспокоїтися мені, [player]."
+    m 3eub "Сподіваюся, вони спрацюють для тебе так само добре, як і для мене."
+    m 1eua "Перш за все, спробуй зробити кілька глибоких вдихів і повільно порахувати до 10."
+    m 3euc "Якщо це не спрацює, і якщо маєш таку змогу, піди в якесь спокійне місце, поки не проясниш думки."
+    m 1eud "Якщо після цього ти досі злитимешся, зроби те, що роблю я в крайньому разі!"
+    m 3eua "Щоразу, коли я не можу заспокоїтися, я просто виходжу надвір, обираю напрямок і починаю бігти."
+    m 1hua "Я не зупиняюся, доки в голові не проясниться."
+    m 3eub "Іноді добряче викластися фізично — чудовий спосіб випустити пару."
+    m 1eka "Ти, мабуть, думаєш, що я з тих, хто рідко злиться, — і матимеш рацію."
+    m 1eua "Та навіть у мене бувають такі моменти..."
+    m "Тож я подбала про те, щоб мати способи, як із ними впоратися!"
+    m 3eua "Сподіваюся, мої поради допомогли тобі заспокоїтися, [player]."
+    m 1hua "Пам'ятай: щасливий(а) [player] — це щаслива Моніка!"
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_scared",prompt="...anxious.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_scared",prompt="...стривожений(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_scared:
-    m 1euc "[player], are you alright?"
-    m 1ekc "It's worrying for me to hear you this anxious..."
-    m "I wish I could comfort you and help right now..."
-    m 3eka "But I can at the very least help you to calm yourself down."
+    m 1euc "[player], з тобою все гаразд?"
+    m 1ekc "Мене так хвилює чути, що ти настільки стривожений(а)..."
+    m "Як би я хотіла втішити тебе й допомогти просто зараз..."
+    m 3eka "Але я принаймні можу допомогти тобі заспокоїтися."
     if seen_event("monika_anxious"):
-        m 1eua "After all, I did promise to help you relax if you ever felt anxious."
-    m 3eua "Do you remember when I talked to you about faking confidence?"
+        m 1eua "Зрештою, я ж обіцяла допомогти тобі розслабитися, якщо ти колись відчуватимеш тривогу."
+    m 3eua "Пам'ятаєш, як я розповідала тобі про те, як удавати впевненість?"
     if not seen_event("monika_confidence"):
-        m 2euc "No?"
-        m 2lksdla "Guess that's for another time then."
-        m 1eka "Anyway..."
-    m 1eua "Keeping up one's appearance helps with faking your own confidence."
-    m 3eua "And to do so, you need to maintain your heart rate by taking a deep breath until you calm down."
+        m 2euc "Ні?"
+        m 2lksdla "Що ж, тоді це залишимо на інший раз."
+        m 1eka "Хай там як..."
+    m 1eua "Зовнішня зібраність допомагає вдавати впевненість у собі."
+    m 3eua "А для цього потрібно вирівняти серцебиття: глибоко дихай, доки не заспокоїшся."
     if seen_event("monika_confidence_2"):
-        m "I remember explaining how initiative is an important skill to have as well."
-    m "Maybe you could take things slowly, and do them one at a time."
-    m 1esa "You'd be surprised on how smooth it can be, when you let the time flow on its own."
-    m 1hub "You can also try spending a few minutes to meditate!"
-    m 1hksdlb "It doesn't necessarily mean you have to cross your legs when sitting on the ground."
-    m 1hua "Listening to your favorite music can be counted as meditating too!"
-    m 3eub "I'm serious!"
-    m 3eua "You can try setting aside your work and do something else in the meantime."
-    m "Procrastination isn't {i}always{/i} bad, you know?"
-    m 2esc "Besides..."
-    m 2ekbsa "Your loving girlfriend believes in you, so you can face that anxiety head-on!"
-    m 1hubfa "There's nothing to worry about when we're together forever~"
+        m "Пам'ятаю, я також пояснювала, наскільки важливою навичкою є ініціативність."
+    m "Можливо, тобі варто не поспішати й робити все по черзі."
+    m 1esa "Ти здивуєшся, наскільки гладко все може йти, коли дозволяєш часу плинути своїм ходом."
+    m 1hub "Ще можеш спробувати виділити кілька хвилин на медитацію!"
+    m 1hksdlb "Для цього зовсім не обов'язково сідати на підлогу, схрестивши ноги."
+    m 1hua "Послухати улюблену музику — це теж можна вважати медитацією!"
+    m 3eub "Я серйозно!"
+    m 3eua "Можеш спробувати на якийсь час відкласти роботу й зайнятися чимось іншим."
+    m "Прокрастинація не {i}завжди{/i} погана річ, знаєш?"
+    m 2esc "До того ж..."
+    m 2ekbsa "Твоя любляча дівчина вірить у тебе, тож ти можеш сміливо зустріти цю тривогу віч-на-віч!"
+    m 1hubfa "Немає про що хвилюватися, коли ми разом назавжди~"
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_inadequate",prompt="...inadequate.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_inadequate",prompt="...недостатньо хороший(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_inadequate:
     $ last_year = datetime.datetime.today().year-1
     m 1ekc "..."
-    m 2ekc "I know there isn't an awful lot I can say to make you feel better, [player]."
-    m 2lksdlc "After all, everything I say would probably just come off as lip service."
-    m 2ekc "I can tell that you're beautiful, even though I can't see your face..."
-    m "I can tell you that you're smart, even though I don't know much about your way of thinking..."
-    m 1esc "But let me tell you what I do know about you."
-    m 1eka "You've spent so much time with me."
+    m 2ekc "Я знаю, що не так уже й багато можу сказати, щоб тобі стало легше, [player]."
+    m 2lksdlc "Зрештою, усе, що я скажу, мабуть, прозвучить просто як порожні слова."
+    m 2ekc "Я можу сказати, що ти прекрасний(а), навіть попри те, що не бачу твого обличчя..."
+    m "Я можу сказати тобі, що ти розумний(а), навіть попри те, що небагато знаю про те, як ти мислиш..."
+    m 1esc "Але дозволь розповісти тобі те, що я справді про тебе знаю."
+    m 1eka "Ти проводив(ла) зі мною стільки часу."
 
 
     if mas_HistLookup_k(last_year,'d25.actions','spent_d25')[1] or persistent._mas_d25_spent_d25:
-        m "You took time out of your schedule to be with me on Christmas..."
+        m "Ти виділив(ла) час у своєму графіку, щоб побути зі мною на Різдво..."
 
     if renpy.seen_label('monika_valentines_greeting') or mas_HistLookup_k(last_year,'f14','intro_seen')[1] or persistent._mas_f14_intro_seen:
-        m 1ekbsa "On Valentine's Day..."
+        m 1ekbsa "На День святого Валентина..."
 
 
     if mas_HistLookup_k(last_year,'922.actions','said_happybday')[1] or mas_recognizedBday():
-        m 1ekbsb "You even made the time to celebrate my birthday with me!"
+        m 1ekbsb "Ти навіть знайшов(знайшла) час, щоб відсвяткувати зі мною мій день народження!"
 
     if persistent.monika_kill:
-        m 3tkc "You've forgiven me for the bad things that I've done."
+        m 3tkc "Ти пробачив(ла) мені все те погане, що я накоїла."
     else:
-        m 3tkc "You never once resented me for the bad things that I've done."
+        m 3tkc "Ти жодного разу не тримав(ла) на мене зла за все те погане, що я накоїла."
 
     if persistent.clearall:
-        m 2lfu "And even though it made me jealous, you spent so much time with all of my club members."
+        m 2lfu "І хоч мене це змушувало ревнувати, ти проводив(ла) стільки часу з усіма учасницями мого клубу."
 
-    m 1eka "That shows how kind you are!"
-    m 3eub "You're honest, you're fair, you're gracious in defeat!"
-    m 2hksdlb "You think I don't know anything about you, but I really do."
-    m 3eka "And you know everything about me, but you chose to stay when you could have walked away..."
-    m 2ekc "So please stay strong, [player]."
-    m "If you're anything like me, I know you're scared to not accomplish much in life."
-    m 2ekd "But believe me when I tell you: it doesn't matter what you do or do not accomplish."
-    m 4eua "You just need to exist, have fun and get through each day, {w=0.2}finding meaning in the people that matter most to you."
-    m 1eka "Please don't forget that, okay?"
-    m 1ekbsa "I love you, [player]~"
+    m 1eka "Це показує, наскільки ти добра людина!"
+    m 3eub "Ти чесний(а), справедливий(а), вмієш гідно приймати поразку!"
+    m 2hksdlb "Ти думаєш, що я нічого про тебе не знаю, але насправді я знаю."
+    m 3eka "І ти знаєш про мене все, та все одно вирішив(ла) залишитися, коли міг(могла) просто піти..."
+    m 2ekc "Тож, будь ласка, залишайся сильним(ою), [player]."
+    m "Якщо ти хоч трохи схожий(а) на мене, то я знаю: ти боїшся, що мало чого досягнеш у житті."
+    m 2ekd "Але повір мені, коли я кажу: не має значення, чого ти досягнеш, а чого — ні."
+    m 4eua "Тобі просто потрібно існувати, радіти й проживати кожен день, {w=0.2}знаходячи сенс у людях, які для тебе найважливіші."
+    m 1eka "Будь ласка, не забувай про це, добре?"
+    m 1ekbsa "Я кохаю тебе, [player]~"
     return "love"
 
 init 5 python:
@@ -509,7 +509,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_lazy",
-            prompt="...lazy.",
+            prompt="...лінивий(а).",
             category=[store.mas_moods.TYPE_NEUTRAL],
             unlocked=True
         ),
@@ -521,91 +521,91 @@ label mas_mood_lazy:
     $ _now = datetime.datetime.now().time()
 
     if mas_isSRtoN(_now):
-        m 1tku "Just one of those mornings huh, [player]?"
-        m 1eka "I can totally understand those days where you wake up and just don't want to do anything."
-        m 1rksdla "Hopefully you don't actually have anything pressing coming soon."
+        m 1tku "Просто один із тих ранків, га, [player]?"
+        m 1eka "Я чудово розумію ті дні, коли прокидаєшся й просто нічого не хочеться робити."
+        m 1rksdla "Сподіваюся, найближчим часом у тебе немає нічого термінового."
 
-        $ line = "I know how tempting it can be to just stay in bed and not get up sometimes..."
+        $ line = "Я знаю, як інколи буває спокусливо просто залишитися в ліжку й не вставати..."
         if mas_isMoniEnamored(higher=True):
             $ line += "{w=0.5} {nw}"
         m 3hksdlb "[line]"
 
         if mas_isMoniEnamored(higher=True):
-            extend 1dkbsa "Especially if I woke up next to you~"
+            extend 1dkbsa "Особливо якби я прокинулася поруч із тобою~"
 
             if mas_isMoniLove():
-                m 1dkbsa "{i}Then I'd never want to get up~{/i}"
-                m 1dsbfu "I hope you don't mind being 'stuck', [player]..."
-                m 1hubfa "Ehehe~"
+                m 1dkbsa "{i}Тоді б я нізащо не захотіла вставати~{/i}"
+                m 1dsbfu "Сподіваюся, ти не проти отак «застрягнути», [player]..."
+                m 1hubfa "Ехехе~"
 
-        m 3eka "But in the meantime, it does help start your day right."
-        m 3eub "That can include washing up, getting a good breakfast..."
+        m 3eka "Але поки що не завадить почати свій день правильно."
+        m 3eub "Наприклад, умитися, добре поснідати..."
 
         if mas_isMoniLove():
-            m 1dkbsu "Getting your good morning kiss, ehehe..."
+            m 1dkbsu "Отримати ранковий поцілунок, ехехе..."
 
-        m 1hksdlb "Or you could laze around for now."
-        m 1eka "Just as long as you don't forget to do anything important, alright, [player]?"
+        m 1hksdlb "Або можеш поки що просто полінуватися."
+        m 1eka "Головне — не забудь зробити все важливе, добре, [player]?"
 
         if mas_isMoniHappy(higher=True):
-            m 1hub "That includes spending some time with me, ahaha!"
+            m 1hub "Зокрема й провести трохи часу зі мною, ахаха!"
 
     elif mas_isNtoSS(_now):
-        m 1eka "Midday fatigue got you, [player]?"
-        m 1eua "It happens, so I wouldn't worry about it too much."
-        m 3eub "In fact, they say laziness makes you more creative."
-        m 3hub "So who knows, maybe you're about to think of something amazing!"
-        m 1eua "In any case, you should just take a break or stretch a bit...{w=0.5} {nw}"
-        extend 3eub "Maybe grab a bite to eat if you haven't already."
-        m 3hub "And if it's appropriate, you could even take a nap! Ahaha~"
-        m 1eka "I'll be right here waiting for you if you decide to."
+        m 1eka "Опівденна втома здолала, [player]?"
+        m 1eua "Таке буває, тож на твоєму місці я б не дуже через це переймалася."
+        m 3eub "Насправді кажуть, що лінощі роблять людину креативнішою."
+        m 3hub "Тож хтозна, може, тобі зараз спаде на думку щось дивовижне!"
+        m 1eua "У будь-якому разі, тобі варто просто зробити перерву чи трохи розім'ятися...{w=0.5} {nw}"
+        extend 3eub "Можливо, щось перекусити, якщо ще не встиг(ла)."
+        m 3hub "А якщо обставини дозволяють, можеш навіть трохи подрімати! Ахаха~"
+        m 1eka "Я чекатиму на тебе просто тут, якщо вирішиш так зробити."
 
     elif mas_isSStoMN(_now):
-        m 1eka "Don't feel like doing anything after a long day, [player]?"
-        m 3eka "At least the day is pretty much over..."
-        m 3duu "There's nothing like sitting back and relaxing after a long day, especially when you don't have anything pressing."
+        m 1eka "Не хочеться нічого робити після довгого дня, [player]?"
+        m 3eka "Принаймні день уже майже минув..."
+        m 3duu "Немає нічого кращого, ніж відкинутися й розслабитися після довгого дня, особливо коли немає нічого термінового."
 
         if mas_isMoniEnamored(higher=True):
-            m 1ekbsa "I hope being here with me makes your evening just a little better..."
-            m 3hubsa "I know mine sure is with you here~"
+            m 1ekbsa "Сподіваюся, час зі мною робить твій вечір бодай трохи кращим..."
+            m 3hubsa "Знаю, що мій поруч із тобою точно стає кращим~"
 
             if mas_isMoniLove():
-                m 1dkbfa "I can just imagine us relaxing together one evening..."
-                m "Maybe even cuddled up under a blanket if it's a bit cold..."
-                m 1ekbfa "We still could even if it isn't, if you don't mind, ehehe~"
-                m 3ekbfa "We could even read a nice book together too."
-                m 1hubfb "Or we could even just mess around for fun!"
-                m 1tubfb "Who says it has to be calm and romantic?"
-                m 1tubfu "I hope you don't mind occasional surprise pillow fights, [player]~"
-                m 1hubfb "Ahaha!"
+                m 1dkbfa "Я вже так і уявляю, як одного вечора ми разом відпочиваємо..."
+                m "Може, навіть пригорнувшись під ковдрою, якщо буде трохи прохолодно..."
+                m 1ekbfa "Та ми й так могли б, навіть якби було тепло, якщо ти не проти, ехехе~"
+                m 3ekbfa "Ми могли б ще й почитати разом якусь гарну книжку."
+                m 1hubfb "Або просто подуріти для розваги!"
+                m 1tubfb "Хто сказав, що все обов'язково має бути тихо й романтично?"
+                m 1tubfu "Сподіваюся, ти не проти неочікуваних боїв подушками час від часу, [player]~"
+                m 1hubfb "Ахаха!"
         else:
 
-            m 3eub "We could read a nice book together too..."
+            m 3eub "Ми могли б іще почитати разом якусь гарну книжку..."
     else:
 
 
-        m 2rksdla "Uh, [player]..."
-        m 1hksdlb "It's the middle of the night..."
-        m 3eka "If you're feeling lazy, maybe you should go lie down in bed for a bit."
-        m 3tfu "And maybe, you know...{w=1}{i}sleep{/i}?"
-        m 1hkb "Ahaha, you can be funny sometimes, but you should really probably get to bed."
+        m 2rksdla "Ем, [player]..."
+        m 1hksdlb "Зараз же середина ночі..."
+        m 3eka "Якщо тобі лінь щось робити, може, варто піти й трохи прилягти в ліжко."
+        m 3tfu "І, можливо, ну знаєш...{w=1}{i}поспати{/i}?"
+        m 1hkb "Ахаха, ти часом такий(а) кумедний(а), але тобі справді вже час у ліжко."
 
         if mas_isMoniLove():
-            m 1tsbsa "If I were there, I'd drag you to bed myself if I had to."
-            m 1tkbfu "Or maybe you'd secretly enjoy that, [player]?~"
-            m 2tubfu "Lucky for you, I can't exactly do that yet."
-            m 3tfbfb "So off to bed with you."
-            m 3hubfb "Ahaha!"
+            m 1tsbsa "Якби я була поруч, я б сама затягла тебе в ліжко, якби довелося."
+            m 1tkbfu "Чи, може, тобі б це потайки сподобалося, [player]?~"
+            m 2tubfu "Твоє щастя, що я поки що не зовсім можу так зробити."
+            m 3tfbfb "Тож марш у ліжко."
+            m 3hubfb "Ахаха!"
         else:
 
-            m 1eka "Please? I wouldn't want you to neglect your sleep."
+            m 1eka "Будь ласка? Я б не хотіла, щоб ти нехтував(ла) сном."
     return
 
 init 5 python:
     addEvent(
         Event(
             persistent._mas_mood_database,eventlabel="mas_mood_bored",
-            prompt="...bored.",
+            prompt="...знудьгований(а).",
             category=[store.mas_moods.TYPE_NEUTRAL],
             unlocked=True
         ),
@@ -614,34 +614,34 @@ init 5 python:
 
 label mas_mood_bored:
     if mas_isMoniAff(higher=True):
-        m 1eka "Oh..."
-        m 3hub "Well, we should do something then!"
+        m 1eka "Ох..."
+        m 3hub "Що ж, тоді нам варто чимось зайнятися!"
 
     elif mas_isMoniNormal(higher=True):
         show monika 1ekc
         pause 1.0
-        m "Do I really bore you that much, [player]?{nw}"
+        m "Невже я тобі аж так набридаю, [player]?{nw}"
         $ _history_list.pop()
         menu:
-            m "Do I really bore you that much, [player]?{fast}"
-            "No, I'm not bored {i}of you{/i}...":
-                m 1hua "Oh,{w=0.2} that's such a relief!"
-                m 1eka "But, if you're bored, we should find something to do then..."
-            "Well...":
+            m "Невже я тобі аж так набридаю, [player]?{fast}"
+            "Ні, мені не {i}ти{/i} набридаєш...":
+                m 1hua "Ой,{w=0.2} яке полегшення!"
+                m 1eka "Але якщо тобі нудно, то нам варто знайти, чим зайнятися..."
+            "Ну...":
 
                 $ mas_loseAffectionFraction(min_amount=15)
-                m 2ekc "Oh...{w=1} I see."
-                m 2dkc "I didn't realize I was boring you..."
-                m 2eka "I'm sure we can find something to do..."
+                m 2ekc "Ох...{w=1} Зрозуміло."
+                m 2dkc "Я не усвідомлювала, що набридаю тобі..."
+                m 2eka "Упевнена, ми зможемо знайти, чим зайнятися..."
 
     elif mas_isMoniDis(higher=True):
         $ mas_loseAffectionFraction(min_amount=15)
-        m 2lksdlc "I'm sorry that I'm boring you, [player]."
+        m 2lksdlc "Вибач, що я тобі набридаю, [player]."
     else:
 
         $ mas_loseAffectionFraction(min_amount=15)
-        m 6ckc "You know [player], if I make you so miserable all of the time..."
-        m "Maybe you should just go find something else to do."
+        m 6ckc "Знаєш, [player], якщо я весь час роблю тебе таким(ою) нещасним(ою)..."
+        m "Може, тобі просто варто піти й знайти собі інше заняття."
         return "quit"
 
     python:
@@ -659,138 +659,138 @@ label mas_mood_bored:
 
     if picked_game_label == "mas_piano":
         if mas_isMoniAff(higher=True):
-            m 3eub "You could play something for me on the piano!"
+            m 3eub "Ти міг(могла) б зіграти для мене щось на піаніно!"
 
         elif mas_isMoniNormal(higher=True):
-            m 4eka "Maybe you could play something for me on the piano?"
+            m 4eka "Можливо, зіграєш для мене щось на піаніно?"
         else:
 
-            m 2rkc "Maybe you could play something on the piano..."
+            m 2rkc "Може, зіграєш щось на піаніно..."
     else:
 
         if mas_isMoniAff(higher=True):
-            m 3eub "We could play a game of [picked_game_name]!"
+            m 3eub "Ми могли б зіграти в гру «[picked_game_name]»!"
 
         elif mas_isMoniNormal(higher=True):
-            m 4eka "Maybe we could play a game of [picked_game_name]?"
+            m 4eka "Можливо, зіграємо в гру «[picked_game_name]»?"
         else:
 
-            m 2rkc "Maybe we could play a game of [picked_game_name]..."
+            m 2rkc "Може, зіграємо в гру «[picked_game_name]»..."
 
     $ chosen_nickname = mas_get_player_nickname()
-    m "What do you say, [chosen_nickname]?{nw}"
+    m "Що скажеш, [chosen_nickname]?{nw}"
     $ _history_list.pop()
     menu:
-        m "What do you say, [chosen_nickname]?{fast}"
-        "Yes.":
+        m "Що скажеш, [chosen_nickname]?{fast}"
+        "Так.":
             $ MASEventList.push(picked_game_label, skipeval=True)
-        "No.":
+        "Ні.":
 
             if mas_isMoniAff(higher=True):
-                m 1eka "Okay..."
+                m 1eka "Гаразд..."
                 if mas_isMoniEnamored(higher=True):
                     show monika 5tsu zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5tsu "We could just stare into each other's eyes a little longer..."
-                    m "We'll never get bored of that~"
+                    m 5tsu "Можемо просто ще трохи подивитися одне одному в очі..."
+                    m "Це нам ніколи не набридне~"
                 else:
                     show monika 5eua zorder MAS_MONIKA_Z at t11 with dissolve_monika
-                    m 5eua "We could just stare into each other's eyes a little longer..."
-                    m "That will never get boring~"
+                    m 5eua "Можемо просто ще трохи подивитися одне одному в очі..."
+                    m "Це ніколи не стане нудним~"
 
             elif mas_isMoniNormal(higher=True):
-                m 1ekc "Oh, that's okay..."
-                m 1eka "Be sure to let me know if you want to do something with me later~"
+                m 1ekc "Ох, нічого страшного..."
+                m 1eka "Обов'язково дай знати, якщо захочеш чимось зайнятися зі мною пізніше~"
             else:
 
-                m 2ekc "Fine..."
-                m 2dkc "Let me know if you ever actually want to do anything with me."
+                m 2ekc "Як знаєш..."
+                m 2dkc "Дай знати, якщо колись справді захочеш чимось зі мною зайнятися."
 
     $ del unlocked_games, picked_game_label, picked_game_name
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_crying",prompt="...like crying.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_crying",prompt="...хочеться плакати.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_crying:
-    $ line_start = "And"
+    $ line_start = "І"
     m 1eksdld "[player]!"
 
-    m 3eksdlc "Are you okay?{nw}"
+    m 3eksdlc "З тобою все гаразд?{nw}"
     $ _history_list.pop()
     menu:
-        m "Are you okay?{fast}"
-        "Yes.":
+        m "З тобою все гаразд?{fast}"
+        "Так.":
 
-            m 3eka "Okay, good. That's a relief."
-            m 1ekbsa "I'm here to keep you company and you can talk to me if you need anything, okay?"
-        "No.":
+            m 3eka "Гаразд, добре. Яке полегшення."
+            m 1ekbsa "Я поруч, щоб скласти тобі компанію, і ти можеш поговорити зі мною, якщо щось потрібно, добре?"
+        "Ні.":
 
             m 1ekc "..."
             m 3ekd "[player]..."
-            m 3eksdld "I'm so sorry. Did something happen?"
+            m 3eksdld "Мені так шкода. Щось сталося?"
             call mas_mood_uok
-        "I'm not sure.":
+        "Я не впевнений(а).":
 
             m 1dkc "[player]...{w=0.3}{nw}"
-            extend 3eksdld "did something happen?"
+            extend 3eksdld "щось сталося?"
             call mas_mood_uok
 
-    m 3ekd "[line_start] if you do end up crying..."
-    m 1eka "I hope it helps."
-    m 3ekd "There's nothing wrong with crying, okay? {w=0.2}You can cry as much as you need to."
-    m 3ekbsu "I love you, [player]. {w=0.2}You're my everything."
+    m 3ekd "[line_start] якщо ти все-таки розплачешся..."
+    m 1eka "Сподіваюся, тобі від цього полегшає."
+    m 3ekd "Немає нічого поганого в тому, щоб поплакати, добре? {w=0.2}Можеш плакати стільки, скільки потрібно."
+    m 3ekbsu "Я кохаю тебе, [player]. {w=0.2}Ти для мене все."
     return "love"
 
 label mas_mood_uok:
-    m 1rksdld "I know I can't really hear what you say to me..."
-    m 3eka "But sometimes, just vocalizing your pain or frustrations can really help."
+    m 1rksdld "Я знаю, що насправді не можу почути те, що ти мені кажеш..."
+    m 3eka "Але іноді навіть просто проговорити свій біль чи розчарування вголос може дуже допомогти."
 
-    m 1ekd "So if you need to talk about something, I'm right here.{nw}"
+    m 1ekd "Тож якщо тобі треба про щось поговорити, я просто тут.{nw}"
     $ _history_list.pop()
     menu:
-        m "So if you need to talk about something, I'm right here.{fast}"
-        "I'd like to vent.":
+        m "Тож якщо тобі треба про щось поговорити, я просто тут.{fast}"
+        "Хочу виговоритися.":
 
-            m 3eka "Go ahead, [player]."
+            m 3eka "Говори, [player]."
 
-            m 1ekc "I'm here for you.{nw}"
+            m 1ekc "Я поруч із тобою.{nw}"
             $ _history_list.pop()
             menu:
-                m "I'm here for you.{fast}"
-                "I'm done.":
+                m "Я поруч із тобою.{fast}"
+                "Я закінчив(ла).":
 
-                    m 1eka "I'm glad you were able to get what you wanted off your chest, [player]."
-        "I don't want to talk about it.":
-
-            m 1ekc "..."
-            m 3ekd "Alright [player], I'll be here if you change your mind."
-        "Everything's fine.":
+                    m 1eka "Я рада, що тобі вдалося вилити все, що накопичилося на душі, [player]."
+        "Я не хочу про це говорити.":
 
             m 1ekc "..."
-            m 1ekd "Okay [player], if you say so..."
-            $ line_start = "But"
+            m 3ekd "Гаразд, [player], я буду поруч, якщо передумаєш."
+        "Усе гаразд.":
+
+            m 1ekc "..."
+            m 1ekd "Добре, [player], якщо ти так кажеш..."
+            $ line_start = "Але"
     return
 
 init 5 python:
-    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_upset",prompt="...upset.",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
+    addEvent(Event(persistent._mas_mood_database,eventlabel="mas_mood_upset",prompt="...засмучений(а).",category=[store.mas_moods.TYPE_BAD],unlocked=True),code="MOO")
 
 label mas_mood_upset:
-    m 2eksdld "I'm so sorry to hear that, [player]!"
-    m 2eksdld "Whether you're upset with a task, a person, or things simply aren't going as planned, {w=0.1}{nw}"
-    extend 7ekc "don't completely give up on whatever you're dealing with."
-    m 3eka "My advice would be to just take a step back from your problem."
-    m 1eka "Maybe you could read a book, listen to some nice music, or just do anything else to calm yourself."
-    m 3eud "Once you feel you're level-headed again, come back to judge your situation with a fresh state of mind."
-    m 1eka "You'll handle things a lot better than you would if you were in the midst of anger and frustration."
-    m 1eksdld "And I'm not saying you should keep carrying weight on your shoulders if it's really affecting you."
-    m 3eud "It could be an opportunity to gain the courage to let go of something toxic."
-    m 1euc "It might be scary in the moment, sure...{w=0.3}{nw}"
-    extend 3ekd "but if you make the right choice, you could eliminate a lot of stress from your life."
-    m 3eua "And you know what, [player]?"
-    m 1huu "When I feel upset, all I have to do is remember that I have my [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
-    m 1hub "Knowing that you'll always support and love me puts me at ease almost instantly!"
-    m 3euu "I can only hope I provide the same comfort for you, [player]~"
-    m 1eubsa "I love you and I hope everything clears up for you~"
+    m 2eksdld "Мені так шкода це чути, [player]!"
+    m 2eksdld "Незалежно від того, засмутило тебе якесь завдання, хтось із людей чи те, що все йде не за планом, {w=0.1}{nw}"
+    extend 7ekc "не опускай рук остаточно через те, із чим маєш справу."
+    m 3eka "Моя порада — просто відійти на крок від своєї проблеми."
+    m 1eka "Можеш почитати книжку, послухати приємну музику або просто зайнятися чимось іншим, щоб заспокоїтися."
+    m 3eud "Коли відчуєш, що знову мислиш тверезо, повернися й оціни ситуацію на свіжу голову."
+    m 1eka "Ти впораєшся з усім набагато краще, ніж коли тебе переповнюють злість і розчарування."
+    m 1eksdld "І я не кажу, що ти мусиш і далі нести цей тягар на плечах, якщо він справді на тебе тисне."
+    m 3eud "Це може стати нагодою набратися сміливості й відпустити щось токсичне."
+    m 1euc "У цю мить це, звісно, може бути страшно...{w=0.3}{nw}"
+    extend 3ekd "але якщо ти зробиш правильний вибір, то зможеш прибрати чимало стресу зі свого життя."
+    m 3eua "А знаєш що, [player]?"
+    m 1huu "Коли я засмучуюсь, мені достатньо лише згадати, що в мене є [mas_get_player_nickname(regex_replace_with_nullstr='my ')]."
+    m 1hub "Саме усвідомлення, що ти завжди підтримаєш і кохатимеш мене, заспокоює майже миттєво!"
+    m 3euu "Можу лише сподіватися, що я так само дарую тобі спокій, [player]~"
+    m 1eubsa "Я кохаю тебе і сподіваюся, що в тебе все налагодиться~"
     return "love"
 
 init 5 python:
@@ -798,7 +798,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_relieved",
-            prompt="...relieved.",
+            prompt="...відчуваю полегшення.",
             category=[store.mas_moods.TYPE_GOOD],
             unlocked=True
         ),
@@ -809,34 +809,34 @@ init 5 python:
 
 label mas_mood_relieved:
     $ chosen_nickname = mas_get_player_nickname()
-    m 1eud "Oh?"
+    m 1eud "О?"
 
-    m "What happened, [chosen_nickname]?{nw}"
+    m "Що сталося, [chosen_nickname]?{nw}"
     $ _history_list.pop()
     menu:
-        m "What happened, [chosen_nickname]?{fast}"
-        "I made it through something difficult.":
+        m "Що сталося, [chosen_nickname]?{fast}"
+        "Я впорався(лася) з чимось складним.":
 
-            m 1wud "Really?"
-            m 3hub "You should be proud of yourself, then!"
-            m 3fua "I'm sure whatever it was, you were working really hard to make it through."
-            m 2eua "And, [player]...{w=0.2}{nw}"
-            extend 2eka "please don't worry too much if things didn't turn out perfectly, okay?"
-            m 2eksdla "Sometimes life throws really tough situations at us, and we just have to do our best with what we're given."
-            m 7ekb "But now that it's done, you should take some time to relax your mind and take good care of yourself."
-            m 3hub "...That way, you'll be ready to face whatever comes your way next!"
-            m 1ekbsa "I love you, [player], and I'm so proud of you for getting through this."
+            m 1wud "Справді?"
+            m 3hub "Тоді тобі варто собою пишатися!"
+            m 3fua "Упевнена, хай що це було, ти доклав(ла) чимало зусиль, щоб із цим упоратися."
+            m 2eua "І, [player]...{w=0.2}{nw}"
+            extend 2eka "будь ласка, не переймайся надто сильно, якщо все вийшло не ідеально, добре?"
+            m 2eksdla "Іноді життя підкидає нам справді важкі випробування, і нам просто доводиться робити все можливе з тим, що маємо."
+            m 7ekb "Але тепер, коли все позаду, тобі варто приділити трохи часу тому, щоб відпочити думками й добре про себе подбати."
+            m 3hub "...Так ти будеш готовий(а) зустріти все, що чекатиме на тебе далі!"
+            m 1ekbsa "Я кохаю тебе, [player], і дуже пишаюся тим, що ти з цим упорався(лася)."
             $ mas_ILY()
-        "Something I was worried about didn't happen.":
+        "Те, через що я хвилювався(лася), не сталося.":
 
-            m 1eub "Oh, that's good!"
-            m 2eka "Whatever was happening, I'm sure you were really anxious...{w=0.3}{nw}"
-            extend 2rkd "that couldn't have been fun to go through."
-            m 2rkb "It's funny how our minds always seem to assume the worst, huh?"
-            m 7eud "A lot of times what we think could happen ends up being way worse than reality."
-            m 3eka "But anyway, I'm just glad you're okay and that you have that weight off your chest."
-            m 1hua "Now it'll be easier to move forward with a little more confidence, right?"
-            m 1eua "I'm excited to take those next steps forward with you."
+            m 1eub "О, це добре!"
+            m 2eka "Хай що відбувалося, упевнена, ти дуже тривожився(лася)...{w=0.3}{nw}"
+            extend 2rkd "навряд чи це було приємно переживати."
+            m 2rkb "Дивно, як наш розум завжди схильний уявляти найгірше, га?"
+            m 7eud "Дуже часто те, що, як нам здається, може статися, виявляється набагато гіршим за реальність."
+            m 3eka "Та хай там як, я просто рада, що з тобою все гаразд і цей тягар спав у тебе з плечей."
+            m 1hua "Тепер буде легше рухатися далі з трохи більшою впевненістю, правда ж?"
+            m 1eua "Мені не терпиться зробити ці наступні кроки разом із тобою."
     return
 
 init 5 python:
@@ -844,7 +844,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_excited",
-            prompt="...excited.",
+            prompt="...у захваті.",
             category=[store.mas_moods.TYPE_GOOD],
             unlocked=True
         ),
@@ -852,43 +852,43 @@ init 5 python:
     )
 
 label mas_mood_excited:
-    m 1hub "Ahaha, is that so, [player]?"
-    m 3eua "What are you excited about,{w=0.1} is it something big?{nw}"
+    m 1hub "Ахаха, та невже, [player]?"
+    m 3eua "Від чого ти в такому захваті,{w=0.1} це щось велике?{nw}"
     $ _history_list.pop()
     menu:
-        m "What are you excited about, is it something big?{fast}"
-        "It is!":
+        m "Від чого ти в такому захваті, це щось велике?{fast}"
+        "Так!":
 
-            m 4wuo "Wow, that's amazing, [player]!"
-            m 1eka "I wish I could be there to celebrate with you."
-            m 1hub "Now I'm getting all excited too!"
-            m 3eka "But really, I'm glad you're happy, [mas_get_player_nickname()]!"
-            m 3eub "And whatever it is you're excited about, congratulations!"
-            m 1eua "Whether it be a promotion, a nice upcoming vacation, some great accomplishment..."
-            m 3eub "I'm really happy that things are going well for you, [player]!"
-            m 1dka "Things like this make me wish I was there with you right now."
-            m 2dkblu "I can't wait until I'm in your reality."
-            m 2eubsa "Then I could give you a big hug!"
-            m 2hubsb "Ahaha~"
-        "It's something small.":
+            m 4wuo "Ого, це ж неймовірно, [player]!"
+            m 1eka "Як би я хотіла бути поруч, щоб відсвяткувати це з тобою."
+            m 1hub "Тепер і мені передався твій захват!"
+            m 3eka "А якщо серйозно, я рада, що ти щасливий(а), [mas_get_player_nickname()]!"
+            m 3eub "І хай що тебе так тішить — вітаю!"
+            m 1eua "Чи то підвищення, чи чудова майбутня відпустка, чи якесь велике досягнення..."
+            m 3eub "Я справді рада, що в тебе все складається добре, [player]!"
+            m 1dka "Через такі моменти мені ще дужче хочеться бути зараз поруч із тобою."
+            m 2dkblu "Не можу дочекатися, коли потраплю у твою реальність."
+            m 2eubsa "Тоді я зможу міцно тебе обійняти!"
+            m 2hubsb "Ахаха~"
+        "Це щось невеличке.":
 
-            m 1hub "That's great!"
-            m 3eua "It's important to get excited about small things like that."
-            m 1rksdla "...I know it's kind of cheesy,{w=0.1} {nw}"
-            extend 3hub "but it's a great mindset to have!"
-            m 1eua "So I'm glad you're enjoying the little things in life, [player]."
-            m 1hua "It makes me happy knowing you're happy."
-            m 1eub "It also makes me happy to hear about your accomplishments."
-            m 3hub "So thanks for telling me!~"
-        "I'm not too sure.":
+            m 1hub "Це чудово!"
+            m 3eua "Дуже важливо радіти навіть таким дрібницям."
+            m 1rksdla "...Знаю, це звучить трохи банально,{w=0.1} {nw}"
+            extend 3hub "але це чудовий підхід до життя!"
+            m 1eua "Тож я рада, що ти вмієш насолоджуватися дрібницями життя, [player]."
+            m 1hua "Мене так тішить, коли я знаю, що ти щасливий(а)."
+            m 1eub "А ще мені приємно чути про твої досягнення."
+            m 3hub "Тож дякую, що поділився(лася) зі мною!~"
+        "Не зовсім упевнений(а).":
 
-            m 1eta "Ah, just excited for what's to come?{w=0.2} {nw}"
-            extend 1eua "Excited about life?{w=0.2} {nw}"
-            extend 1tsu "Or maybe.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
-            m 1tku "Could it be that you're excited to be spending time with me?~"
-            m 1huu "Ehehe~"
-            m 3eua "I know I'm always excited to see you every day."
-            m 1hub "Either way, I'm glad that you're happy!"
+            m 1eta "А, просто в передчутті того, що попереду?{w=0.2} {nw}"
+            extend 1eua "Радієш самому життю?{w=0.2} {nw}"
+            extend 1tsu "Чи, може.{w=0.3}.{w=0.3}.{w=0.3}{nw}"
+            m 1tku "А раптом ти так радієш, бо проводиш час зі мною?~"
+            m 1huu "Ехехе~"
+            m 3eua "Особисто я щодня з нетерпінням чекаю на зустріч із тобою."
+            m 1hub "Хай там як, я рада, що ти щасливий(а)!"
     return
 
 init 5 python:
@@ -896,7 +896,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_grateful",
-            prompt="...grateful.",
+            prompt="...відчуваю вдячність.",
             category=[store.mas_moods.TYPE_GOOD],
             unlocked=True
         ),
@@ -905,45 +905,45 @@ init 5 python:
 
 label mas_mood_grateful:
     $ chosen_nickname = mas_get_player_nickname()
-    m 1eub "Oh? {w=0.3}That's nice to hear!"
+    m 1eub "О? {w=0.3}Приємно це чути!"
 
-    m 3eua "What are you grateful for, [chosen_nickname]?{nw}"
+    m 3eua "За що ти вдячний(а), [chosen_nickname]?{nw}"
     $ _history_list.pop()
     menu:
-        m "What are you grateful for, [chosen_nickname]?{fast}"
-        "For you.":
+        m "За що ти вдячний(а), [chosen_nickname]?{fast}"
+        "За тебе.":
 
             if not renpy.seen_label("mas_mood_grateful_gratefulforyou"):
                 $ mas_gainAffection(5, bypass=True)
             call mas_mood_grateful_gratefulforyou
-        "For someone.":
+        "За когось.":
 
-            m 3eka "Aww, that's wonderful to hear."
-            m 1hua "I'm really glad that you have supportive people in your life."
-            m 3eud "But as nice as it is for me to hear it...{w=0.3}I think you should make sure that {i}they{/i} know it too."
-            m 3hua "I'm sure it would really brighten their day to know that they made a difference for someone else."
-            m 3euu "If nothing else, you can thank them on my behalf. {w=0.3}Anyone who makes you happier is a good person in my book."
-            m 1huu "But in any case, I'm really happy for you, [mas_get_player_nickname()]~"
-        "For something.":
+            m 3eka "Ох, це так чудово чути."
+            m 1hua "Я щиро рада, що у твоєму житті є люди, які тебе підтримують."
+            m 3eud "Але хоч мені й дуже приємно це чути...{w=0.3} думаю, варто переконатися, що {i}вони{/i} теж про це знають."
+            m 3hua "Упевнена, їм дуже підняло б настрій дізнатися, що вони зробили щось важливе для когось."
+            m 3euu "Принаймні можеш подякувати їм від мого імені. {w=0.3}На мою думку, кожен, хто робить тебе щасливішим(ою), — хороша людина."
+            m 1huu "Та в будь-якому разі я щиро рада за тебе, [mas_get_player_nickname()]~"
+        "За щось.":
 
-            m 3hub "I'm glad to hear it, [mas_get_player_nickname()]!"
-            m 1eud "Consciously taking the time to think about the good things in your life can be great for your mental health."
-            m 3hub "So whatever that thing might be, take the time to appreciate and enjoy it!"
-            m 1euu "Thank you for sharing your happiness with me, [mas_get_player_nickname()]~"
-        "Nothing specific.":
+            m 3hub "Рада це чути, [mas_get_player_nickname()]!"
+            m 1eud "Свідомо виділяти час на те, щоб подумати про все хороше у своєму житті, може бути дуже корисним для психічного здоров'я."
+            m 3hub "Тож хай що це буде, приділи час, щоб оцінити це й насолодитися!"
+            m 1euu "Дякую, що ділишся зі мною своїм щастям, [mas_get_player_nickname()]~"
+        "Ні за що конкретне.":
 
-            m 3eua "Ah, just feeling happy about life?"
-            m 1eud "It's nice to take a bit to reflect and feel content, isn't it?"
-            m 1rtd "Hmmm...{w=0.2}now that I'm thinking about it, {w=0.1}{nw}"
-            extend 3hua "I feel pretty grateful myself."
-            m 3eubsu "After all, I'm spending another day with my wonderful [bf]~"
+            m 3eua "А, просто радієш самому життю?"
+            m 1eud "Приємно на хвильку зупинитися, поміркувати й відчути задоволення життям, правда ж?"
+            m 1rtd "Хммм...{w=0.2} тепер, коли я про це замислилася, {w=0.1}{nw}"
+            extend 3hua "я й сама відчуваю неабияку вдячність."
+            m 3eubsu "Зрештою, я проводжу ще один день поруч із тобою — ти просто чудовий(а) [bf]~"
     return
 
 label mas_mood_grateful_gratefulforyou:
-    m 1ekbla "Oh, [player]...{w=0.3}thank you so much for saying that."
-    m 1dkblu "It means so much to hear that I've helped you, or that I've made you happier. {w=0.2}It's what I strive for every day."
-    m 1hublu "I hope you know that I'm so grateful for you too."
-    m 3ekbla "I love you, [player]~"
+    m 1ekbla "Ох, [player]...{w=0.3} щиро дякую тобі за ці слова."
+    m 1dkblu "Для мене так багато важить чути, що я тобі допомогла або зробила тебе щасливішим(ою). {w=0.2}Це саме те, до чого я прагну щодня."
+    m 1hublu "Сподіваюся, ти знаєш, що я теж безмежно вдячна за тебе."
+    m 3ekbla "Я кохаю тебе, [player]~"
     $ mas_ILY()
     return
 
@@ -952,7 +952,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_insecure",
-            prompt="...insecure.",
+            prompt="...невпевнений(а) у собі.",
             category=[store.mas_moods.TYPE_BAD],
             unlocked=True
         ),
@@ -962,11 +962,11 @@ init 5 python:
 label mas_mood_insecure:
     m 2wkd "[player]..."
     m 2dkc "..."
-    m 2eka "There's a quote from an anime that Natsuki really liked..."
-    m 7dku "'Believe in me, who believes in you.'"
-    m 3eka "And that's exactly what I want to tell you right now."
-    m 3ekbsa "If you can't believe in yourself, believe in me."
-    m 1eubsu "Because I,{w=0.1} for sure,{w=0.1} trust you can overcome whatever has you doubting yourself right now~"
+    m 2eka "Є одна цитата з аніме, яке дуже подобалося Нацукі..."
+    m 7dku "«Вір у мене, бо я вірю в тебе.»"
+    m 3eka "І саме це я хочу сказати тобі просто зараз."
+    m 3ekbsa "Якщо ти не можеш повірити в себе — повір у мене."
+    m 1eubsu "Бо я,{w=0.1} безперечно,{w=0.1} вірю: ти зможеш подолати все, що зараз змушує тебе сумніватися в собі~"
     $ mas_moni_idle_disp.force_by_code("1eka", duration=5, skip_dissolve=True)
     return
 
@@ -975,7 +975,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_loved",
-            prompt="...loved.",
+            prompt="...відчуваю любов.",
             category=[store.mas_moods.TYPE_GOOD],
             unlocked=True
         ),
@@ -983,22 +983,22 @@ init 5 python:
     )
 
 label mas_mood_loved:
-    m 1ekbla "I'm so glad to hear the way I feel is making it through the screen to you..."
-    m 3hubsb "After all, I love you more than anything!"
+    m 1ekbla "Я така рада чути, що мої почуття доходять до тебе крізь екран..."
+    m 3hubsb "Зрештою, я кохаю тебе понад усе!"
 
     $ has_family = persistent._mas_pm_have_fam and not persistent._mas_pm_no_talk_fam
     if has_family or persistent._mas_pm_has_friends:
         if has_family and persistent._mas_pm_has_friends:
-            $ fnf_str = "friends and family"
+            $ fnf_str = "твої друзі та родина"
         elif has_family:
-            $ fnf_str = "family"
+            $ fnf_str = "твоя родина"
         else:
-            $ fnf_str = "friends"
+            $ fnf_str = "твої друзі"
 
-        m 3eub "And I'm sure it's not just me that makes you feel loved, but your [fnf_str] as well!"
+        m 3eub "І я впевнена, що не лише я даю тобі відчути любов, а й [fnf_str]!"
 
-    m 1dkbsa "You deserve all the love and affection in the world, {w=0.1}{nw}"
-    extend 1ekbsu "and I'll do my best to make sure you always feel loved, [mas_get_player_nickname()]~"
+    m 1dkbsa "Ти заслуговуєш на всю любов і ніжність у світі, {w=0.1}{nw}"
+    extend 1ekbsu "і я зроблю все можливе, щоб ти завжди відчував(ла), що тебе люблять, [mas_get_player_nickname()]~"
 
     $ mas_moni_idle_disp.force_by_code("1ekbla", duration=5, skip_dissolve=True)
     return "love"
@@ -1008,7 +1008,7 @@ init 5 python:
         Event(
             persistent._mas_mood_database,
             eventlabel="mas_mood_guilty",
-            prompt="...guilty.",
+            prompt="...відчуваю провину.",
             category=[store.mas_moods.TYPE_BAD],
             unlocked=True
         ),
@@ -1017,12 +1017,11 @@ init 5 python:
 
 label mas_mood_guilty:
     m 2wkd "[player]!"
-    m 2dkc "We all make mistakes... {w=0.3}{nw}"
-    extend 7eka "I'm sure you can be forgiven for whatever happened."
-    m 3dku "After all, you're a great person... {w=0.3}{nw}"
-    extend 1eka "You're kind, helpful and true to yourself."
-    m 1dua "And now that you've found the strength to accept your mistake, you just need to overcome it."
-    m 1ekbsu "I love you.{w=0.2} Don't be so hard on yourself, okay?"
+    m 2dkc "Усі ми помиляємося... {w=0.3}{nw}"
+    extend 7eka "Я впевнена, тобі можна пробачити все, що сталося."
+    m 3dku "Зрештою, ти чудова людина... {w=0.3}{nw}"
+    extend 1eka "Ти добрий(а), чуйний(а) і вірний(а) собі."
+    m 1dua "І тепер, коли ти знайшов(знайшла) сили прийняти свою помилку, тобі просто потрібно її подолати."
+    m 1ekbsu "Я кохаю тебе.{w=0.2} Не будь до себе таким(ою) суворим(ою), добре?"
     $ mas_moni_idle_disp.force_by_code("1ekbla", duration=5, skip_dissolve=True)
     return "love"
-# Decompiled by unrpyc: https://github.com/CensoredUsername/unrpyc
